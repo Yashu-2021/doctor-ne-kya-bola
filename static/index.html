@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
+  <meta name="theme-color" content="#fff7ed" />
+  <title>Doctor Ne Kya Bola</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩺</text></svg>" />
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="topbar">
+      <button class="brand" id="go-home" aria-label="Home">
+        <span class="brand-icon">🩺</span>
+        <span class="brand-text">Doctor Ne Kya Bola</span>
+      </button>
+      <button class="lang" id="lang-toggle" aria-label="Language">हिं / EN</button>
+    </header>
+
+    <div class="banner warn hidden" id="key-banner"></div>
+    <div class="banner err hidden" id="error-banner"></div>
+
+    <!-- HOME -->
+    <section class="screen" id="screen-home">
+      <button class="big-btn red" id="btn-record">
+        <span class="big-icon">🎙️</span>
+        <span class="big-label" data-t="record_btn"></span>
+      </button>
+      <button class="big-btn green" id="btn-ask">
+        <span class="big-icon">❓</span>
+        <span class="big-label" data-t="ask_btn"></span>
+      </button>
+
+      <h2 class="section-title"><span>🗓️</span> <span data-t="past_visits"></span></h2>
+      <div id="visit-list" class="visit-list"></div>
+    </section>
+
+    <!-- RECORDING -->
+    <section class="screen hidden" id="screen-recording">
+      <p class="hint" id="rec-hint"></p>
+      <div class="pulse"><span>🎙️</span></div>
+      <div class="timer" id="rec-timer">00:00</div>
+      <div class="level"><div class="level-bar" id="rec-level"></div></div>
+      <button class="big-btn dark" id="btn-stop">
+        <span class="big-icon">⏹️</span>
+        <span class="big-label" data-t="stop"></span>
+      </button>
+    </section>
+
+    <!-- PROCESSING -->
+    <section class="screen hidden" id="screen-processing">
+      <div class="spinner"></div>
+      <p class="hint big" data-t="processing"></p>
+    </section>
+
+    <!-- SUMMARY -->
+    <section class="screen hidden" id="screen-summary">
+      <div id="summary-warnings"></div>
+      <div id="summary-cards"></div>
+
+      <div id="confirm-box" class="confirm-box hidden">
+        <p class="confirm-q" data-t="is_it_right"></p>
+        <p class="listen-note hidden" id="yesno-listening">🎧 <span data-t="listening_yesno"></span></p>
+        <div class="row">
+          <button class="mid-btn green" id="btn-yes">✅ <span data-t="yes"></span></button>
+          <button class="mid-btn red" id="btn-no">❌ <span data-t="no"></span></button>
+        </div>
+      </div>
+
+      <div id="fix-box" class="confirm-box hidden">
+        <p class="confirm-q" data-t="what_wrong"></p>
+        <div class="row">
+          <button class="mid-btn orange" id="btn-fix-voice">🎙️ <span data-t="fix_voice"></span></button>
+          <button class="mid-btn grey" id="btn-fix-edit">✏️ <span data-t="fix_edit"></span></button>
+        </div>
+        <button class="mid-btn green wide hidden" id="btn-edit-done">💾 <span data-t="save_changes"></span></button>
+      </div>
+
+      <div id="saved-actions" class="saved-actions hidden">
+        <button class="mid-btn green wide" id="btn-ask-this">❓ <span data-t="ask_btn"></span></button>
+        <button class="mid-btn wa wide" id="btn-share">📲 <span data-t="share_family"></span></button>
+        <button class="mid-btn grey wide" id="btn-play-all">🔊 <span data-t="play_all"></span></button>
+        <button class="link-btn" id="btn-delete" data-t="delete_visit"></button>
+      </div>
+
+      <details class="transcript">
+        <summary data-t="transcript"></summary>
+        <p id="transcript-text"></p>
+      </details>
+    </section>
+
+    <!-- ASK -->
+    <section class="screen hidden" id="screen-ask">
+      <p class="hint big" data-t="ask_hint"></p>
+      <button class="mic-circle" id="btn-ask-mic" aria-label="Ask">
+        <span id="ask-mic-icon">🎙️</span>
+      </button>
+      <p class="hint" id="ask-status"></p>
+      <div class="level"><div class="level-bar" id="ask-level"></div></div>
+
+      <div id="ask-result" class="answer hidden">
+        <p class="q" id="ask-question"></p>
+        <p class="a" id="ask-answer"></p>
+        <button class="speaker" id="btn-replay" aria-label="Play">🔊</button>
+      </div>
+
+      <div id="clarify-box" class="hidden">
+        <div class="row">
+          <button class="mid-btn orange" id="btn-clarify-med">💊 <span data-t="about_medicine"></span></button>
+          <button class="mid-btn orange" id="btn-clarify-visit">📅 <span data-t="about_next_visit"></span></button>
+        </div>
+      </div>
+
+      <details class="type-box">
+        <summary data-t="type_instead"></summary>
+        <form id="ask-form" class="row">
+          <input id="ask-input" type="text" autocomplete="off" />
+          <button class="mid-btn green" type="submit" data-t="send"></button>
+        </form>
+      </details>
+
+      <div class="examples">
+        <p data-t="try_asking"></p>
+        <button class="chip" data-q="Khaane se pehle kaunsi goli thi?">“Khaane se pehle kaunsi goli thi?”</button>
+        <button class="chip" data-q="Doctor ne dobara kab bulaya?">“Doctor ne dobara kab bulaya?”</button>
+        <button class="chip" data-q="Kya main chai pi sakta hoon?">“Kya main chai pi sakta hoon?”</button>
+      </div>
+    </section>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
