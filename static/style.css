@@ -884,3 +884,5 @@ a.btn { text-decoration: none; }
 .sky + .now-card { margin-top: -44px; }
 .sky-cloud.c1 { top: 108px; left: 34%; }
 .sky-cloud.c2 { top: 92px; left: 70%; }
+/* Accuracy numbers are kept in eval/ and the README, not shown on the page. */
+#proof, #bench-card { display: none !important; }

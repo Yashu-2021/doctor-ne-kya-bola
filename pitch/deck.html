@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Doctor Ne Kya Bola · pitch deck</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Mukta:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi&display=swap" />
+<style>
+  @page { size: 1280px 720px; margin: 0; }
+  :root { --bg: #f7f3ea; --ink: #1d1a15; --ink2: #4b4439; --ink3: #7c7364; --red: #c23b22; --pen: #1f47a3; --green: #1d7a52; --paper: #fbf7ec; --rule: #ece2cb; --line: #e3d9c4; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; background: #ccc; }
+  body { font-family: "Mukta", sans-serif; color: var(--ink); -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .slide { width: 1280px; height: 720px; position: relative; overflow: hidden; background: var(--bg); padding: 64px 80px; page-break-after: always; break-after: page; }
+  .dark { background: #15120e; color: #f4ecdc; }
+  .kicker { font-size: 15px; font-weight: 800; letter-spacing: 2px; text-transform: uppercase; color: var(--red); margin: 0 0 14px; }
+  .dark .kicker { color: #ff9a80; }
+  h1, h2 { font-family: "Tiro Devanagari Hindi", Georgia, serif; font-weight: 400; margin: 0; line-height: 1.12; }
+  h2 { font-size: 46px; max-width: 980px; }
+  .hand { font-family: "Kalam", cursive; color: var(--pen); }
+  .dark .hand { color: #9db8ff; }
+  p, li { font-size: 22px; line-height: 1.5; color: var(--ink2); }
+  .dark p, .dark li { color: rgba(244, 236, 220, .8); }
+  .foot { position: absolute; left: 80px; right: 80px; bottom: 30px; display: flex; justify-content: space-between; font-size: 14px; color: var(--ink3); }
+  .dark .foot { color: rgba(244, 236, 220, .45); }
+  .rx { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: var(--red); color: #fff; font-family: "Tiro Devanagari Hindi", serif; font-size: 28px; padding-top: 3px; }
+  .cols { display: grid; gap: 28px; margin-top: 36px; }
+  .card { background: #fff; border-radius: 20px; padding: 24px 26px; box-shadow: 0 14px 30px -18px rgba(40, 30, 10, .35); }
+  .card h3 { margin: 0 0 8px; font-size: 24px; }
+  .card p { font-size: 19px; margin: 0; }
+  .phone { width: 250px; border-radius: 34px; border: 9px solid #1d1a15; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .6); display: block; background: #fff; }
+  .tag { display: inline-block; font-size: 15px; font-weight: 800; padding: 3px 12px; border-radius: 999px; background: #fbe7e1; color: var(--red); }
+  ul.clean { list-style: none; padding: 0; margin: 0; }
+  ul.clean li { padding: 10px 0 10px 34px; position: relative; border-bottom: 1px solid var(--line); }
+  ul.clean li::before { content: ""; position: absolute; left: 4px; top: 22px; width: 12px; height: 12px; border-radius: 50%; background: var(--red); }
+  .dark ul.clean li { border-color: rgba(255, 255, 255, .12); }
+  .step-n { font-family: "Kalam", cursive; font-size: 40px; color: var(--red); line-height: 1; }
+</style>
+</head>
+<body>
+
+<!-- 1. Title -->
+<section class="slide dark" style="display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:40px;background:radial-gradient(700px 480px at 85% 30%,rgba(194,59,34,.3),transparent 70%),radial-gradient(600px 460px at 5% 95%,rgba(31,71,163,.35),transparent 70%),#15120e">
+  <div>
+    <p style="display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;color:#f4ecdc;margin:0 0 40px"><span class="rx">℞</span> Doctor Ne Kya Bola</p>
+    <h1 style="font-size:76px">पर्ची पढ़ नहीं पाते?<br><span class="hand" style="font-size:70px">अब सुन लीजिए।</span></h1>
+    <p style="margin-top:30px;font-size:24px;max-width:560px">A Hindi, voice-first app that remembers what the doctor said, so elderly patients don't have to.</p>
+    <p style="margin-top:34px;font-size:17px;color:rgba(244,236,220,.55)">Scaler × Wispr Flow · Build for Bharat · Healthcare access<br>Yashu Mittal</p>
+  </div>
+  <div style="display:flex;justify-content:center"><img class="phone" src="s_parchi.png" style="width:290px;transform:rotate(3deg)" /></div>
+</section>
+
+<!-- 2. Problem -->
+<section class="slide">
+  <p class="kicker">The problem</p>
+  <h2>The doctor explains everything in a few minutes. The patient goes home with a parchi they can't read.</h2>
+  <div class="cols" style="grid-template-columns:1fr 1fr 1fr;margin-top:44px">
+    <div class="card"><h3>Fast, spoken, in Hinglish</h3><p>Which tablet before food, which after, what to avoid, when to come back. All said out loud, once, in a busy clinic.</p></div>
+    <div class="card"><h3>A parchi nobody can read</h3><p>Handwriting plus shorthand like <i>1-0-1, BD, AC, SOS</i>. Even family members struggle with it.</p></div>
+    <div class="card"><h3>Forgotten by evening</h3><p>Half of it is gone by the time they're home. The family ends up calling: <span class="hand" style="font-size:20px">"doctor ne kaunsi goli subah boli thi?"</span></p></div>
+  </div>
+  <p style="margin-top:36px;font-size:22px">Wrong timing, missed doses or doubled doses are a real risk for someone on BP, sugar and thyroid medicines at the same time.</p>
+  <div class="foot"><span>Doctor Ne Kya Bola</span><span>2</span></div>
+</section>
+
+<!-- 3. Users -->
+<section class="slide">
+  <p class="kicker">Who it's for</p>
+  <h2>Built for the person who can't read the parchi, but can always talk.</h2>
+  <div class="cols" style="grid-template-columns:1.3fr 1fr 1fr;margin-top:44px">
+    <div class="card" style="border-top:6px solid var(--red)"><span class="tag">Main user</span><h3 style="margin-top:12px">Elderly patients in small towns</h3><p>On several long-term medicines. Many can't read small print or English, and don't use regular apps. Most have a smartphone at home, often shared with family.</p></div>
+    <div class="card" style="border-top:6px solid var(--pen)"><span class="tag" style="background:#e6ecf8;color:var(--pen)">Also helps</span><h3 style="margin-top:12px">Family, often in another city</h3><p>Gets the parchi on WhatsApp instead of guessing over the phone.</p></div>
+    <div class="card" style="border-top:6px solid var(--green)"><span class="tag" style="background:#e0f1e8;color:var(--green)">No extra work</span><h3 style="margin-top:12px">The doctor</h3><p>Keeps talking and writing the way they already do. Nothing new to learn.</p></div>
+  </div>
+  <p style="margin-top:34px">That's why everything is by voice, in Hindi, with big buttons, and the answer is always read out loud.</p>
+  <div class="foot"><span>Doctor Ne Kya Bola</span><span>3</span></div>
+</section>
+
+<!-- 4. Solution / flow -->
+<section class="slide">
+  <p class="kicker">How it works</p>
+  <h2>Get the parchi in, check it by voice, ask about it later.</h2>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:22px;margin-top:40px">
+    <div class="card"><div class="step-n">1</div><h3 style="margin-top:8px">Three ways in</h3><p>Record the doctor, photograph the handwritten parchi, or upload a WhatsApp voice note.</p></div>
+    <div class="card"><div class="step-n">2</div><h3 style="margin-top:8px">A clear parchi</h3><p>Each medicine with timings written like doctors do (<b style="color:var(--pen)">1 — 0 — 1</b>), food, duration, what to avoid, next visit.</p></div>
+    <div class="card"><div class="step-n">3</div><h3 style="margin-top:8px">Confirm by voice</h3><p>It's read aloud in Hindi. <i>"Kya ye sahi hai?"</i> Say haan, or say what's wrong and it fixes that part.</p></div>
+    <div class="card"><div class="step-n">4</div><h3 style="margin-top:8px">Every day after</h3><p>"What to take now" with a big tick, ask questions by voice, and hold up a strip to hear which tablet it is.</p></div>
+  </div>
+  <div class="foot"><span>Doctor Ne Kya Bola</span><span>4</span></div>
+</section>
+
+<!-- 5. Product screens -->
+<section class="slide" style="padding-top:52px">
+  <p class="kicker">The prototype</p>
+  <h2 style="font-size:40px">One working flow, end to end, on a phone.</h2>
+  <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:24px;margin-top:30px;justify-items:center">
+    <div style="text-align:center"><img class="phone" src="s_home.png" style="width:220px" /><p style="font-size:17px;margin:12px 0 0">Home: what to take <b>now</b></p></div>
+    <div style="text-align:center"><img class="phone" src="s_parchi.png" style="width:220px" /><p style="font-size:17px;margin:12px 0 0">Handwritten parchi → clear one</p></div>
+    <div style="text-align:center"><img class="phone" src="s_ask.png" style="width:220px" /><p style="font-size:17px;margin:12px 0 0">Ask by voice, answer in Hindi</p></div>
+    <div style="text-align:center"><img class="phone" src="s_scan.png" style="width:220px" /><p style="font-size:17px;margin:12px 0 0">Show a strip: which one is this?</p></div>
+  </div>
+  <div class="foot"><span>Doctor Ne Kya Bola</span><span>5</span></div>
+</section>
+
+<!-- 6. Safety -->
+<section class="slide dark">
+  <p class="kicker">Safety</p>
+  <h2>It doesn't try to be the doctor.</h2>
+  <div class="cols" style="grid-template-columns:1fr 1fr;margin-top:40px;gap:20px 56px">
+    <ul class="clean">
+      <li><b style="color:#fff">Never changes the doctor's plan.</b> "BP ki goli double kar doon?" gets: only your doctor can decide that.</li>
+      <li><b style="color:#fff">Doesn't guess medicine names.</b> If it isn't sure, it asks <i>"Kya ye dawai thi?"</i> with a few choices.</li>
+      <li><b style="color:#fff">Patient confirms every parchi</b> by voice before it's saved.</li>
+    </ul>
+    <ul class="clean">
+      <li><b style="color:#fff">Everyday questions</b> get general info, clearly marked "not from your doctor", no doses, checked against their medicines, and "ask the doctor or chemist first".</li>
+      <li><b style="color:#fff">Emergency signs</b> like chest pain: call 108 now, with a call button.</li>
+      <li><b style="color:#fff">Private by default.</b> Parchis stay on the phone, not on a server.</li>
+    </ul>
+  </div>
+  <div class="foot"><span>Doctor Ne Kya Bola</span><span>6</span></div>
+</section>
+
+<!-- 7. What it depends on -->
+<section class="slide">
+  <p class="kicker">What it depends on</p>
+  <h2>A few things have to hold for this to work.</h2>
+  <div class="cols" style="grid-template-columns:1fr 1fr;gap:22px 40px;margin-top:36px">
+    <div class="card"><h3>Speech and vision model</h3><p>Gemini reads the doctor's audio and the parchi photo directly. If one model is busy it falls back to another. Real clinic audio and real handwriting will be harder than my tests, so this needs testing in actual clinics.</p></div>
+    <div class="card"><h3>A smartphone and some internet</h3><p>Chrome on an Android phone with a mic. Internet is needed while reading a parchi or answering. Reading back and the daily chart work from the phone.</p></div>
+    <div class="card"><h3>The doctor's permission to record</h3><p>The app reminds the patient to ask first. Some doctors will say no, which is why the parchi photo is a full alternative.</p></div>
+    <div class="card"><h3>Family to set it up</h3><p>Many elderly users will need a son, daughter or grandchild to install it the first time. After that, it's only speaking and tapping big buttons.</p></div>
+  </div>
+  <div class="foot"><span>Doctor Ne Kya Bola</span><span>7</span></div>
+</section>
+
+<!-- 8. Launch plan -->
+<section class="slide">
+  <p class="kicker">Launch plan</p>
+  <h2>Start with one town, a few clinics, and the families.</h2>
+  <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:24px;margin-top:40px">
+    <div class="card" style="border-top:6px solid var(--red)"><span class="tag">First</span><h3 style="margin-top:12px">Pilot in one town</h3><p>2–3 local clinics and their patients. Families install it at the visit. Collect consented recordings and parchi photos to see how it does on real ones, and fix what breaks.</p></div>
+    <div class="card" style="border-top:6px solid var(--pen)"><span class="tag" style="background:#e6ecf8;color:var(--pen)">Next</span><h3 style="margin-top:12px">Meet people where they are</h3><p>A WhatsApp number: send the doctor's voice note or a parchi photo, get the clear parchi back as a voice note. Dose-time reminders.</p></div>
+    <div class="card" style="border-top:6px solid var(--green)"><span class="tag" style="background:#e0f1e8;color:var(--green)">Later</span><h3 style="margin-top:12px">Reach more people</h3><p>A phone-call version for keypad phones. Marathi, Bhojpuri, Bengali. Clinics and chemists as the way in, since that's where the parchi starts.</p></div>
+  </div>
+  <p style="margin-top:32px">Free for patients. Clinics and pharmacy chains are the likely payers: fewer repeat questions, better follow-up visits.</p>
+  <div class="foot"><span>Doctor Ne Kya Bola</span><span>8</span></div>
+</section>
+
+<!-- 9. Close -->
+<section class="slide dark" style="display:flex;flex-direction:column;justify-content:center;background:radial-gradient(700px 480px at 85% 30%,rgba(194,59,34,.3),transparent 70%),#15120e">
+  <p style="display:flex;align-items:center;gap:12px;font-weight:800;font-size:20px;color:#f4ecdc;margin:0 0 30px"><span class="rx">℞</span> Doctor Ne Kya Bola</p>
+  <h1 style="font-size:64px">डॉक्टर की बात,<br><span class="hand">अब भूलेंगे नहीं।</span></h1>
+  <p style="margin-top:36px;font-size:22px">Code: <b style="color:#fff">github.com/Yashu-2021/doctor-ne-kya-bola</b></p>
+  <p style="font-size:18px;color:rgba(244,236,220,.55)">Yashu Mittal · Scaler × Wispr Flow Build for Bharat</p>
+</section>
+
+</body>
+</html>
