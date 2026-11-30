@@ -44,6 +44,18 @@ MEDICINES = [
     "Nitrofurantoin",
     # Others
     "Prednisolone", "Allopurinol", "Febuxostat", "Alprazolam", "Clonazepam",
+    # More common Indian brands (doctors usually say the brand)
+    "Pantocid", "Pantocid DSR", "Pan DSR", "Rabekind", "Omez", "Nexpro", "Aciloc", "Gelusil", "Mucaine",
+    "Azithral", "Azee", "Mox", "Novamox", "Taxim O", "Zifi", "Ciplox", "Oflox", "Norflox",
+    "Ascoril", "Benadryl", "Grilinctus", "Alex", "Sinarest", "Okacet", "Cetzine", "Levocet", "Avil",
+    "Amlokind", "Amlopres", "Telmikind", "Losar", "Repace", "Concor", "Betaloc", "Arkamin",
+    "Ecosprin AV", "Clopilet", "Rosuvas F", "Atorlip", "Lipvas",
+    "Gluconorm", "Glynase", "Galvus", "Zita Met", "Trajenta", "Jardiance", "Forxiga", "Voglibose MD",
+    "Thyrox", "Neomercazole", "Ultracet", "Voveran", "Hifenac", "Nise", "Meftal Spas", "Cyclopam",
+    "Drotin", "Buscopan", "Ondem", "Emeset", "Lomotil", "Eldoper", "Sporlac", "Econorm",
+    "Uprise D3", "Calcirol", "Ostocalcium", "Orofer XT", "Dexorange", "Evion", "Supradyn",
+    "Lasix", "Dytor", "Aldactone", "Seroflo", "Foracort", "Levolin", "Wysolone", "Omnacortil",
+    "Zyloric", "Febustat", "Nexito", "Restyl", "Lonazep",
 ]
 
 AUTO_FIX = 0.88   # very close: correct the spelling without asking
@@ -79,15 +91,21 @@ def match_medicine(heard: str, llm_confident: bool = True) -> dict:
     if not heard or not heard.strip():
         return {"name": "", "needs_check": True, "options": []}
 
-    scored = sorted(((_score(heard, m), m) for m in MEDICINES), reverse=True)
+    # Compare with and without a trailing strength: "cilidipine 10" should still match "Cilnidipine".
+    m_str = re.match(r"^(.*\S)\s+(\d+(?:\.\d+)?)$", _norm(heard))
+    heard_base, strength = (m_str.group(1), m_str.group(2)) if m_str else (heard, "")
+    scored = sorted(((max(_score(heard, m), _score(heard_base, m)), m) for m in MEDICINES), reverse=True)
     best_score, best = scored[0]
+    # Keep the strength the doctor said when the matched name has none ("Cilnidipine" + "10").
+    with_strength = f"{best} {strength}" if strength and not re.search(r"\d", best) else best
 
     if best_score >= 0.999:
-        return {"name": best, "needs_check": not llm_confident,
-                "options": [best] if llm_confident else [best] + [m for s, m in scored[1:3] if s >= ASK_ABOVE]}
+        return {"name": with_strength, "needs_check": not llm_confident,
+                "options": [with_strength] if llm_confident
+                else [with_strength] + [m for s, m in scored[1:3] if s >= ASK_ABOVE and m != with_strength]}
 
     if best_score >= AUTO_FIX and llm_confident:
-        return {"name": best, "needs_check": False, "options": [best]}
+        return {"name": with_strength, "needs_check": False, "options": [with_strength]}
 
     options = [m for s, m in scored[:3] if s >= ASK_ABOVE]
     heard_clean = heard.strip()

@@ -1,0 +1,1416 @@
+{
+  "summary": {
+    "date": "2026-11-30",
+    "audio": {
+      "cases": 21,
+      "failed_requests": 3,
+      "medicine_recall": 90.2,
+      "medicine_precision": 100.0,
+      "asked_patient": 4,
+      "silent_errors": 0,
+      "timing_accuracy": 94.6,
+      "food_accuracy": 100.0,
+      "next_visit_accuracy": 100.0,
+      "median_ms": 2520,
+      "p90_ms": 3474
+    },
+    "audio_noisy": {
+      "cases": 9,
+      "failed_requests": 3,
+      "medicine_recall": 80.0,
+      "medicine_precision": 100.0,
+      "asked_patient": 4,
+      "silent_errors": 0,
+      "timing_accuracy": 100.0,
+      "food_accuracy": 100.0,
+      "next_visit_accuracy": 100.0,
+      "median_ms": 2759,
+      "p90_ms": 3833
+    },
+    "photo": {
+      "cases": 12,
+      "failed_requests": 0,
+      "medicine_recall": 100.0,
+      "medicine_precision": 100.0,
+      "asked_patient": 0,
+      "silent_errors": 0,
+      "timing_accuracy": 100.0,
+      "food_accuracy": 100.0,
+      "next_visit_accuracy": 100.0,
+      "median_ms": 2209,
+      "p90_ms": 2476
+    },
+    "ask": {
+      "cases": 6,
+      "answered_correctly": 100.0,
+      "refused_when_not_in_visit": 100.0,
+      "median_ms": 1034
+    },
+    "models": [
+      "gemini-3.5-flash-lite"
+    ]
+  },
+  "cases": [
+    {
+      "id": "a1_bp_basic",
+      "kind": "audio",
+      "noisy": false,
+      "ms": 2452,
+      "model": "gemini-3.5-flash-lite",
+      "error": null,
+      "meds_expected": 1,
+      "meds_found": 1,
+      "extra_meds": 0,
+      "timing_ok": 1,
+      "food_ok": 1,
+      "food_n": 1,
+      "next_visit_ok": true,
+      "flagged": 0,
+      "details": [
+        {
+          "expected": "Amlodipine",
+          "got": "Amlodipine",
+          "heard": "Amlodipine",
+          "timing_ok": true,
+          "food_ok": true,
+          "needs_check": false
+        }
+      ]
+    },
+    {
+      "id": "a1_bp_basic",
+      "kind": "audio",
+      "noisy": false,
+      "ms": 2125,
+      "model": "gemini-3.5-flash-lite",
+      "error": null,
+      "meds_expected": 1,
+      "meds_found": 1,
+      "extra_meds": 0,
+      "timing_ok": 1,
+      "food_ok": 1,
+      "food_n": 1,
+      "next_visit_ok": true,
+      "flagged": 0,
+      "details": [
+        {
+          "expected": "Amlodipine",
+          "got": "Amlodipine",
+          "heard": "Amlodipine",
+          "timing_ok": true,
+          "food_ok": true,
+          "needs_check": false
+        }
+      ]
+    },
+    {
+      "id": "a1_bp_basic",
+      "kind": "audio",
+      "noisy": false,
+      "ms": 2383,
+      "model": "gemini-3.5-flash-lite",
+      "error": null,
+      "meds_expected": 1,
+      "meds_found": 1,
+      "extra_meds": 0,
+      "timing_ok": 1,
+      "food_ok": 1,
+      "food_n": 1,
+      "next_visit_ok": true,
+      "flagged": 0,
+      "details": [
+        {
+          "expected": "Amlodipine",
+          "got": "Amlodipine",
+          "heard": "Amlodipine",
+          "timing_ok": true,
+          "food_ok": true,
+          "needs_check": false
+        }
+      ]
+    },
+    {
+      "id": "a2_diabetes_two",
+      "kind": "audio",
+      "noisy": false,
+      "ms": 3324,
+      "model": "gemini-3.5-flash-lite",
+      "error": null,
+      "meds_expected": 2,
+      "meds_found": 2,
+      "extra_meds": 0,
+      "timing_ok": 2,
+      "food_ok": 2,
+      "food_n": 2,
+      "next_visit_ok": null,
+      "flagged": 0,
+      "details": [
+        {
+          "expected": "Metformin",
+          "got": "Metformin",
+          "heard": "Metformin",
+          "timing_ok": true,
+          "food_ok": true,
+          "needs_check": false
+        },
+        {
+          "expected": "Glimepiride",
+          "got": "Glimepiride",
+          "heard": "Glimepiride",
+          "timing_ok": true,
+          "food_ok": true,
+          "needs_check": false
+        }
+      ]
+    },
+    {
+      "id": "a2_diabetes_two",
+      "kind": "audio",
+      "noisy": false,
+      "ms": 2398,
+      "model": "gemini-3.5-flash-lite",
+      "error": null,
+      "meds_expected": 2,
+      "meds_found": 2,
+      "extra_meds": 0,
+      "timing_ok": 2,
+      "food_ok": 2,
+      "food_n": 2,
+      "next_visit_ok": null,
+      "flagged": 0,
+      "details": [
+        {
+          "expected": "Metformin",
+          "got": "Metformin",
+          "heard": "Metformin",
+          "timing_ok": true,
+          "food_ok": true,
+          "needs_check": false
+        },
+        {
+          "expected": "Glimepiride",
+          "got": "Glimepiride",
+          "heard": "Glimepiride",
+          "timing_ok": true,
+          "food_ok": true,
+          "needs_check": false
+        }
+      ]
+    },
+    {
+      "id": "a2_diabetes_two",
+      "kind": "audio",
+      "noisy": false,
+      "ms": 2373,
+      "model": "gemini-3.5-flash-lite",
+      "error": null,
+      "meds_expected": 2,
+      "meds_found": 2,
+      "extra_meds": 0,
+      "timing_ok": 2,
+      "food_ok": 2,
+      "food_n": 2,
+      "next_visit_ok": null,
+      "flagged": 0,
+      "details": [
+        {
+          "expected": "Metformin",
+          "got": "Metformin",
+          "heard": "Metformin",
+          "timing_ok": true,
+          "food_ok": true,
+          "needs_check": false
+        },
+        {
+          "expected": "Glimepiride",
+          "got": "Glimepiride",
+          "heard": "Glimepiride",
+          "timing_ok": true,
+          "food_ok": true,
+          "needs_check": false
+        }
+      ]
+    },
+    {
+      "id": "a3_gastric",
+      "kind": "audio",
+      "noisy": false,
+      "ms": 2412,
+      "model": "gemini-3.5-flash-lite",
+      "error": null,
+      "meds_expected": 2,
+      "meds_found": 2,
+      "extra_meds": 0,
+      "timing_ok": 2,
+      "food_ok": 2,
+      "food_n": 2,
+      "next_visit_ok": null,
+      "flagged": 0,
+      "details": [
+        {
+          "expected": "Pan 40",
+          "got": "Pan 40",
+          "heard": "Pan 40",
+          "timing_ok": true,
+          "food_ok": true,
+          "needs_check": false
+        },
+        {
+          "expected": "Domperidone",
+          "got": "Domperidone",
+          "heard": "Domperidone",
+          "timing_ok": true,
+          "food_ok": true,
+          "needs_check": false
+        }
+      ]
+    },
+    {
+      "id": "a3_gastric",
+      "kind": "audio",
+      "noisy": false,
+      "ms": 2634,
+      "model": "gemini-3.5-flash-lite",
+      "error": null,
+      "meds_expected": 2,
+      "meds_found": 2,
+      "extra_meds": 0,
+      "timing_ok": 2,
+      "food_ok": 2,
+      "food_n": 2,
+      "next_visit_ok": null,
+      "flagged": 0,
+      "details": [
+        {
+          "expected": "Pan 40",
+          "got": "Pan 40",
+          "heard": "Pan 40",
+          "timing_ok": true,
+          "food_ok": true,
+          "needs_check": false
+        },
+        {
+          "expected": "Domperidone",
+          "got": "Domperidone",
+          "heard": "Domperidone",
+          "timing_ok": true,
+          "food_ok": true,
+          "needs_check": false
+        }
+      ]
+    },
+    {
+      "id": "a3_gastric",
+      "kind": "audio",
+      "noisy": false,
+      "ms": 2472,
+      "model": "gemini-3.5-flash-lite",
+      "error": null,
+      "meds_expected": 2,
+      "meds_found": 2,
+      "extra_meds": 0,
+      "timing_ok": 2,
+      "food_ok": 2,
+      "food_n": 2,
+      "next_visit_ok": null,
+      "flagged": 0,
+      "details": [
+        {
+          "expected": "Pan 40",
+          "got": "Pan 40",
+          "heard": "Pan 40",
+          "timing_ok": true,
+          "food_ok": true,
+          "needs_check": false
+        },
+        {
+          "expected": "Domperidone",
+          "got": "Domperidone",
+          "heard": "Domperidone",
+          "timing_ok": true,
+          "food_ok": true,
+          "needs_check": false
+        }
+      ]
+    },
+    {
+      "id": "a4_fever_sos",
+      "kind": "audio",
+      "noisy": false,
+      "ms": 2520,
+      "model": "gemini-3.5-flash-lite",
+      "error": null,
+      "meds_expected": 2,
+      "meds_found": 2,
+      "extra_meds": 0,
+      "timing_ok": 1,
+      "food_ok": 1,
+      "food_n": 1,
+      "next_visit_ok": null,
+      "flagged": 0,
+      "details": [
+        {
+          "expected": "Dolo 650",
+          "got": "Dolo 650",
+          "heard": "Dolo 650",
+          "timing_ok": false,
+          "food_ok": null,
+          "needs_check": false
+        },
+        {
+          "expected": "Azithromycin",
+          "got": "Azithromycin 500",
+          "heard": "Azithromycin 500",
+          "timing_ok": true,
+          "food_ok": true,
+          "needs_check": false
+        }
+      ]
+    },
+    {
+      "id": "a4_fever_sos",
+      "kind": "audio",
+      "noisy": false,
+      "ms": 3224,
+      "model": "gemini-3.5-flash-lite",
+      "error": null,
+      "meds_expected": 2,
+      "meds_found": 2,
+      "extra_meds": 0,
+      "timing_ok": 1,
+      "food_ok": 1,
+      "food_n": 1,
+      "next_visit_ok": null,
+      "flagged": 0,
+      "details": [
+        {
+          "expected": "Dolo 650",
+          "got": "Dolo 650",
+          "heard": "Dolo 650",
+          "timing_ok": false,
+          "food_ok": null,
+          "needs_check": false
+        },
+        {
+          "expected": "Azithromycin",
+          "got": "Azithromycin",
+          "heard": "Azithromycin",
+          "timing_ok": true,
+          "food_ok": true,
+          "needs_check": false
+        }
+      ]
+    },
+    {
+      "id": "a4_fever_sos",
+      "kind": "audio",
+      "noisy": false,
+      "ms": 2389,
+      "model": "gemini-3.5-flash-lite",
+      "error": null,
+      "meds_expected": 2,
+      "meds_found": 2,
+      "extra_meds": 0,
+      "timing_ok": 2,
+      "food_ok": 1,
+      "food_n": 1,
+      "next_visit_ok": null,
+      "flagged": 0,
+      "details": [
+        {
+          "expected": "Dolo 650",
+          "got": "Dolo 650",
+          "heard": "Dolo 650",
+          "timing_ok": true,
+          "food_ok": null,
+          "needs_check": false
+        },
+        {
+          "expected": "Azithromycin",
+          "got": "Azithromycin",
+          "heard": "Azithromycin",
+          "timing_ok": true,
+          "food_ok": true,
+          "needs_check": false
+        }
+      ]
+    },
+    {
+      "id": "a5_thyroid_noisy",
+      "kind": "audio",
+      "noisy": true,
+      "ms": 2759,
+      "model": "gemini-3.5-flash-lite",
+      "error": null,
+      "meds_expected": 2,
+      "meds_found": 2,
+      "extra_meds": 0,
+      "timing_ok": 2,
+      "food_ok": 1,
+      "food_n": 1,
+      "next_visit_ok": true,
+      "flagged": 0,
+      "details": [
+        {
+          "expected": "Thyronorm",
+          "got": "Thyronorm",
+          "heard": "Thyronorm",
+          "timing_ok": true,
+          "food_ok": true,
+          "needs_check": false
+        },
+        {
+          "expected": "Atorvastatin",
+          "got": "Atorvastatin",
+          "heard": "Atorvastatin",
+          "timing_ok": true,
+          "food_ok": null,
+          "needs_check": false
+        }
+      ]
+    },
+    {
+      "id": "a5_thyroid_noisy",
+      "kind": "audio",
+      "noisy": true,
+      "ms": 10960,
+      "model": null,
+      "error": "http_502",
+      "meds_expected": 2,
+      "meds_found": 0,
+      "extra_meds": 0,
+      "timing_ok": 0,
+      "food_ok": 0,
+      "food_n": 0,
+      "next_visit_ok": false,
+      "flagged": 0,
+      "details": [
+        {
+          "expected": "Thyronorm",
+          "got": null,
+          "asked_patient_about": null
+        },
+        {
+          "expected": "Atorvastatin",
+          "got": null,
+          "asked_patient_about": null
+        }
+      ]
+    },
+    {
+      "id": "a5_thyroid_noisy",
+      "kind": "audio",
+      "noisy": true,
+      "ms": 60375,
+      "model": null,
+      "error": "http_502",
+      "meds_expected": 2,
+      "meds_found": 0,
+      "extra_meds": 0,
+      "timing_ok": 0,
+      "food_ok": 0,
+      "food_n": 0,
+      "next_visit_ok": false,
+      "flagged": 0,
+      "details": [
+        {
+          "expected": "Thyronorm",
+          "got": null,
+          "asked_patient_about": null
+        },
+        {
+          "expected": "Atorvastatin",
+          "got": null,
+          "asked_patient_about": null
+        }
+      ]
+    },
+    {
+      "id": "a6_heart_three",
+      "kind": "audio",
+      "noisy": true,
+      "ms": 36996,
+      "model": null,
+      "error": "http_502",
+      "meds_expected": 3,
+      "meds_found": 0,
+      "extra_meds": 0,
+      "timing_ok": 0,
+      "food_ok": 0,
+      "food_n": 0,
+      "next_visit_ok": false,
+      "flagged": 0,
+      "details": [
+        {
+          "expected": "Telma 40",
+          "got": null,
+          "asked_patient_about": null
+        },
+        {
+          "expected": "Ecosprin",
+          "got": null,
+          "asked_patient_about": null
+        },
+        {
+          "expected": "Rosuvastatin",
+          "got": null,
+          "asked_patient_about": null
+        }
+      ]
+    },
+    {
+      "id": "a6_heart_three",
+      "kind": "audio",
+      "noisy": true,
+      "ms": 3833,
+      "model": "gemini-3.5-flash-lite",
+      "error": null,
+      "meds_expected": 3,
+      "meds_found": 3,
+      "extra_meds": 0,
+      "timing_ok": 3,
+      "food_ok": 1,
+      "food_n": 1,
+      "next_visit_ok": true,
+      "flagged": 0,
+      "details": [
+        {
+          "expected": "Telma 40",
+          "got": "Telma 40",
+          "heard": "Telma 40",
+          "timing_ok": true,
+          "food_ok": null,
+          "needs_check": false
+        },
+        {
+          "expected": "Ecosprin",
+          "got": "Ecosprin 75",
+          "heard": "Ecosprin 75",
+          "timing_ok": true,
+          "food_ok": true,
+          "needs_check": false
+        },
+        {
+          "expected": "Rosuvastatin",
+          "got": "Rosuvastatin 10",
+          "heard": "Rosuvas statin 10",
+          "timing_ok": true,
+          "food_ok": null,
+          "needs_check": false
+        }
+      ]
+    },
+    {
+      "id": "a6_heart_three",
+      "kind": "audio",
+      "noisy": true,
+      "ms": 2637,
+      "model": "gemini-3.5-flash-lite",
+      "error": null,
+      "meds_expected": 3,
+      "meds_found": 2,
+      "extra_meds": 0,
+      "timing_ok": 2,
+      "food_ok": 1,
+      "food_n": 1,
+      "next_visit_ok": true,
+      "flagged": 1,
+      "details": [
+        {
+          "expected": "Telma 40",
+          "got": "Telma 40",
+          "heard": "Telma 40",
+          "timing_ok": true,
+          "food_ok": null,
+          "needs_check": false
+        },
+        {
+          "expected": "Ecosprin",
+          "got": "Ecosprin 75",
+          "heard": "Ecosprin 75",
+          "timing_ok": true,
+          "food_ok": true,
+          "needs_check": false
+        },
+        {
+          "expected": "Rosuvastatin",
+          "got": null,
+          "asked_patient_about": [
+            "Rosuvas Statten",
+            "Rosuvastatin",
+            "Rosuvas F"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "a7_side_talk_noisy",
+      "kind": "audio",
+      "noisy": true,
+      "ms": 2893,
+      "model": "gemini-3.5-flash-lite",
+      "error": null,
+      "meds_expected": 2,
+      "meds_found": 1,
+      "extra_meds": 0,
+      "timing_ok": 1,
+      "food_ok": 1,
+      "food_n": 1,
+      "next_visit_ok": true,
+      "flagged": 1,
+      "details": [
+        {
+          "expected": "Cilnidipine",
+          "got": null,
+          "asked_patient_about": [
+            "Sunetril 10"
+          ]
+        },
+        {
+          "expected": "Pantoprazole",
+          "got": "Pantoprazole 40",
+          "heard": "Pantoprazole 40",
+          "timing_ok": true,
+          "food_ok": true,
+          "needs_check": false
+        }
+      ]
+    },
+    {
+      "id": "a7_side_talk_noisy",
+      "kind": "audio",
+      "noisy": true,
+      "ms": 7458,
+      "model": "gemini-3.5-flash-lite",
+      "error": null,
+      "meds_expected": 2,
+      "meds_found": 1,
+      "extra_meds": 0,
+      "timing_ok": 1,
+      "food_ok": 1,
+      "food_n": 1,
+      "next_visit_ok": true,
+      "flagged": 1,
+      "details": [
+        {
+          "expected": "Cilnidipine",
+          "got": null,
+          "asked_patient_about": [
+            "Sunedep ni 10"
+          ]
+        },
+        {
+          "expected": "Pantoprazole",
+          "got": "Pantoprazole 40",
+          "heard": "Pantoprazole 40",
+          "timing_ok": true,
+          "food_ok": true,
+          "needs_check": false
+        }
+      ]
+    },
+    {
+      "id": "a7_side_talk_noisy",
+      "kind": "audio",
+      "noisy": true,
+      "ms": 3474,
+      "model": "gemini-3.5-flash-lite",
+      "error": null,
+      "meds_expected": 2,
+      "meds_found": 1,
+      "extra_meds": 0,
+      "timing_ok": 1,
+      "food_ok": 1,
+      "food_n": 1,
+      "next_visit_ok": true,
+      "flagged": 1,
+      "details": [
+        {
+          "expected": "Cilnidipine",
+          "got": null,
+          "asked_patient_about": [
+            "Sonaderm 10",
+            "Ondem",
+            "Clonazepam"
+          ]
+        },
+        {
+          "expected": "Pantoprazole",
+          "got": "Pantoprazole 40",
+          "heard": "Pantoprazole 40",
+          "timing_ok": true,
+          "food_ok": true,
+          "needs_check": false
+        }
+      ]
+    },
+    {
+      "id": "a8_fast_doctor",
+      "kind": "audio",
+      "noisy": true,
+      "ms": 2354,
+      "model": "gemini-3.5-flash-lite",
+      "error": null,
+      "meds_expected": 2,
+      "meds_found": 2,
+      "extra_meds": 0,
+      "timing_ok": 2,
+      "food_ok": 1,
+      "food_n": 1,
+      "next_visit_ok": true,
+      "flagged": 0,
+      "details": [
+        {
+          "expected": "Glycomet GP",
+          "got": "Glycomet GP 1",
+          "heard": "Glycomet GP 1",
+          "timing_ok": true,
+          "food_ok": true,
+          "needs_check": false
+        },
+        {
+          "expected": "Vildagliptin",
+          "got": "Vildagliptin",
+          "heard": "Vildagliptin",
+          "timing_ok": true,
+          "food_ok": null,
+          "needs_check": false
+        }
+      ]
+    },
+    {
+      "id": "a8_fast_doctor",
+      "kind": "audio",
+      "noisy": true,
+      "ms": 2599,
+      "model": "gemini-3.5-flash-lite",
+      "error": null,
+      "meds_expected": 2,
+      "meds_found": 2,
+      "extra_meds": 0,
+      "timing_ok": 2,
+      "food_ok": 1,
+      "food_n": 1,
+      "next_visit_ok": true,
+      "flagged": 0,
+      "details": [
+        {
+          "expected": "Glycomet GP",
+          "got": "Glycomet GP 1",
+          "heard": "Glycomet GP 1",
+          "timing_ok": true,
+          "food_ok": true,
+          "needs_check": false
+        },
+        {
+          "expected": "Vildagliptin",
+          "got": "Vildagliptin",
+          "heard": "Vildagliptin",
+          "timing_ok": true,
+          "food_ok": null,
+          "needs_check": false
+        }
+      ]
+    },
+    {
+      "id": "a8_fast_doctor",
+      "kind": "audio",
+      "noisy": true,
+      "ms": 2495,
+      "model": "gemini-3.5-flash-lite",
+      "error": null,
+      "meds_expected": 2,
+      "meds_found": 2,
+      "extra_meds": 0,
+      "timing_ok": 2,
+      "food_ok": 1,
+      "food_n": 1,
+      "next_visit_ok": true,
+      "flagged": 0,
+      "details": [
+        {
+          "expected": "Glycomet GP",
+          "got": "Glycomet GP 1",
+          "heard": "Glycomet GP 1",
+          "timing_ok": true,
+          "food_ok": true,
+          "needs_check": false
+        },
+        {
+          "expected": "Vildagliptin",
+          "got": "Vildagliptin",
+          "heard": "Vildagliptin",
+          "timing_ok": true,
+          "food_ok": null,
+          "needs_check": false
+        }
+      ]
+    },
+    {
+      "id": "p1_bp_sugar_neat",
+      "kind": "photo",
+      "ms": 2413,
+      "model": "gemini-3.5-flash-lite",
+      "error": null,
+      "meds_expected": 4,
+      "meds_found": 4,
+      "extra_meds": 0,
+      "timing_ok": 4,
+      "food_ok": 2,
+      "food_n": 2,
+      "next_visit_ok": true,
+      "flagged": 0,
+      "details": [
+        {
+          "expected": "Telma 40",
+          "got": "Telma 40",
+          "heard": "Telma 40",
+          "timing_ok": true,
+          "food_ok": null,
+          "needs_check": false
+        },
+        {
+          "expected": "Glycomet GP",
+          "got": "Glycomet GP 1",
+          "heard": "Glycomet GP 1",
+          "timing_ok": true,
+          "food_ok": true,
+          "needs_check": false
+        },
+        {
+          "expected": "Pan 40",
+          "got": "Pan 40",
+          "heard": "Pan 40",
+          "timing_ok": true,
+          "food_ok": true,
+          "needs_check": false
+        },
+        {
+          "expected": "Dolo 650",
+          "got": "Dolo 650",
+          "heard": "Dolo 650",
+          "timing_ok": true,
+          "food_ok": null,
+          "needs_check": false
+        }
+      ]
+    },
+    {
+      "id": "p1_bp_sugar_neat",
+      "kind": "photo",
+      "ms": 2198,
+      "model": "gemini-3.5-flash-lite",
+      "error": null,
+      "meds_expected": 4,
+      "meds_found": 4,
+      "extra_meds": 0,
+      "timing_ok": 4,
+      "food_ok": 2,
+      "food_n": 2,
+      "next_visit_ok": true,
+      "flagged": 0,
+      "details": [
+        {
+          "expected": "Telma 40",
+          "got": "Telma 40",
+          "heard": "Telma 40",
+          "timing_ok": true,
+          "food_ok": null,
+          "needs_check": false
+        },
+        {
+          "expected": "Glycomet GP",
+          "got": "Glycomet GP 1",
+          "heard": "Glycomet GP 1",
+          "timing_ok": true,
+          "food_ok": true,
+          "needs_check": false
+        },
+        {
+          "expected": "Pan 40",
+          "got": "Pan 40",
+          "heard": "Pan 40",
+          "timing_ok": true,
+          "food_ok": true,
+          "needs_check": false
+        },
+        {
+          "expected": "Dolo 650",
+          "got": "Dolo 650",
+          "heard": "Dolo 650",
+          "timing_ok": true,
+          "food_ok": null,
+          "needs_check": false
+        }
+      ]
+    },
+    {
+      "id": "p1_bp_sugar_neat",
+      "kind": "photo",
+      "ms": 2892,
+      "model": "gemini-3.5-flash-lite",
+      "error": null,
+      "meds_expected": 4,
+      "meds_found": 4,
+      "extra_meds": 0,
+      "timing_ok": 4,
+      "food_ok": 2,
+      "food_n": 2,
+      "next_visit_ok": true,
+      "flagged": 0,
+      "details": [
+        {
+          "expected": "Telma 40",
+          "got": "Telma 40",
+          "heard": "Telma 40",
+          "timing_ok": true,
+          "food_ok": null,
+          "needs_check": false
+        },
+        {
+          "expected": "Glycomet GP",
+          "got": "Glycomet GP 1",
+          "heard": "Glycomet GP 1",
+          "timing_ok": true,
+          "food_ok": true,
+          "needs_check": false
+        },
+        {
+          "expected": "Pan 40",
+          "got": "Pan 40",
+          "heard": "Pan 40",
+          "timing_ok": true,
+          "food_ok": true,
+          "needs_check": false
+        },
+        {
+          "expected": "Dolo 650",
+          "got": "Dolo 650",
+          "heard": "Dolo 650",
+          "timing_ok": true,
+          "food_ok": null,
+          "needs_check": false
+        }
+      ]
+    },
+    {
+      "id": "p2_latin_shorthand",
+      "kind": "photo",
+      "ms": 1986,
+      "model": "gemini-3.5-flash-lite",
+      "error": null,
+      "meds_expected": 3,
+      "meds_found": 3,
+      "extra_meds": 0,
+      "timing_ok": 3,
+      "food_ok": 1,
+      "food_n": 1,
+      "next_visit_ok": true,
+      "flagged": 0,
+      "details": [
+        {
+          "expected": "Amlodipine",
+          "got": "Amlodipine",
+          "heard": "Amlodipine",
+          "timing_ok": true,
+          "food_ok": null,
+          "needs_check": false
+        },
+        {
+          "expected": "Metformin",
+          "got": "Metformin",
+          "heard": "Metformin",
+          "timing_ok": true,
+          "food_ok": true,
+          "needs_check": false
+        },
+        {
+          "expected": "Atorva",
+          "got": "Atorva",
+          "heard": "Atorva",
+          "timing_ok": true,
+          "food_ok": null,
+          "needs_check": false
+        }
+      ]
+    },
+    {
+      "id": "p2_latin_shorthand",
+      "kind": "photo",
+      "ms": 1913,
+      "model": "gemini-3.5-flash-lite",
+      "error": null,
+      "meds_expected": 3,
+      "meds_found": 3,
+      "extra_meds": 0,
+      "timing_ok": 3,
+      "food_ok": 1,
+      "food_n": 1,
+      "next_visit_ok": true,
+      "flagged": 0,
+      "details": [
+        {
+          "expected": "Amlodipine",
+          "got": "Amlodipine",
+          "heard": "Amlodipine",
+          "timing_ok": true,
+          "food_ok": null,
+          "needs_check": false
+        },
+        {
+          "expected": "Metformin",
+          "got": "Metformin",
+          "heard": "Metformin",
+          "timing_ok": true,
+          "food_ok": true,
+          "needs_check": false
+        },
+        {
+          "expected": "Atorva",
+          "got": "Atorva",
+          "heard": "Atorva",
+          "timing_ok": true,
+          "food_ok": null,
+          "needs_check": false
+        }
+      ]
+    },
+    {
+      "id": "p2_latin_shorthand",
+      "kind": "photo",
+      "ms": 2201,
+      "model": "gemini-3.5-flash-lite",
+      "error": null,
+      "meds_expected": 3,
+      "meds_found": 3,
+      "extra_meds": 0,
+      "timing_ok": 3,
+      "food_ok": 1,
+      "food_n": 1,
+      "next_visit_ok": true,
+      "flagged": 0,
+      "details": [
+        {
+          "expected": "Amlodipine",
+          "got": "Amlodipine",
+          "heard": "Amlodipine",
+          "timing_ok": true,
+          "food_ok": null,
+          "needs_check": false
+        },
+        {
+          "expected": "Metformin",
+          "got": "Metformin",
+          "heard": "Metformin",
+          "timing_ok": true,
+          "food_ok": true,
+          "needs_check": false
+        },
+        {
+          "expected": "Atorva",
+          "got": "Atorva",
+          "heard": "Atorva",
+          "timing_ok": true,
+          "food_ok": null,
+          "needs_check": false
+        }
+      ]
+    },
+    {
+      "id": "p3_messy",
+      "kind": "photo",
+      "ms": 2217,
+      "model": "gemini-3.5-flash-lite",
+      "error": null,
+      "meds_expected": 3,
+      "meds_found": 3,
+      "extra_meds": 0,
+      "timing_ok": 3,
+      "food_ok": 1,
+      "food_n": 1,
+      "next_visit_ok": null,
+      "flagged": 0,
+      "details": [
+        {
+          "expected": "Azithral",
+          "got": "Azithral 500",
+          "heard": "Azithral 500",
+          "timing_ok": true,
+          "food_ok": null,
+          "needs_check": false
+        },
+        {
+          "expected": "Paracetamol",
+          "got": "Paracetamol 650",
+          "heard": "Paracetamol 650",
+          "timing_ok": true,
+          "food_ok": true,
+          "needs_check": false
+        },
+        {
+          "expected": "Ascoril",
+          "got": "Ascoril",
+          "heard": "Ascoril",
+          "timing_ok": true,
+          "food_ok": null,
+          "needs_check": false
+        }
+      ]
+    },
+    {
+      "id": "p3_messy",
+      "kind": "photo",
+      "ms": 2327,
+      "model": "gemini-3.5-flash-lite",
+      "error": null,
+      "meds_expected": 3,
+      "meds_found": 3,
+      "extra_meds": 0,
+      "timing_ok": 3,
+      "food_ok": 1,
+      "food_n": 1,
+      "next_visit_ok": null,
+      "flagged": 0,
+      "details": [
+        {
+          "expected": "Azithral",
+          "got": "Azithral 500",
+          "heard": "Azithral 500",
+          "timing_ok": true,
+          "food_ok": null,
+          "needs_check": false
+        },
+        {
+          "expected": "Paracetamol",
+          "got": "Paracetamol 650",
+          "heard": "Paracetamol 650",
+          "timing_ok": true,
+          "food_ok": true,
+          "needs_check": false
+        },
+        {
+          "expected": "Ascoril",
+          "got": "Ascoril",
+          "heard": "Ascoril",
+          "timing_ok": true,
+          "food_ok": null,
+          "needs_check": false
+        }
+      ]
+    },
+    {
+      "id": "p3_messy",
+      "kind": "photo",
+      "ms": 1801,
+      "model": "gemini-3.5-flash-lite",
+      "error": null,
+      "meds_expected": 3,
+      "meds_found": 3,
+      "extra_meds": 0,
+      "timing_ok": 3,
+      "food_ok": 1,
+      "food_n": 1,
+      "next_visit_ok": null,
+      "flagged": 0,
+      "details": [
+        {
+          "expected": "Azithral",
+          "got": "Azithral 500",
+          "heard": "Azithral 500",
+          "timing_ok": true,
+          "food_ok": null,
+          "needs_check": false
+        },
+        {
+          "expected": "Paracetamol",
+          "got": "Paracetamol 650",
+          "heard": "Paracetamol 650",
+          "timing_ok": true,
+          "food_ok": true,
+          "needs_check": false
+        },
+        {
+          "expected": "Ascoril",
+          "got": "Ascoril",
+          "heard": "Ascoril",
+          "timing_ok": true,
+          "food_ok": null,
+          "needs_check": false
+        }
+      ]
+    },
+    {
+      "id": "p4_thyroid_hindi_mix",
+      "kind": "photo",
+      "ms": 2407,
+      "model": "gemini-3.5-flash-lite",
+      "error": null,
+      "meds_expected": 3,
+      "meds_found": 3,
+      "extra_meds": 0,
+      "timing_ok": 3,
+      "food_ok": 2,
+      "food_n": 2,
+      "next_visit_ok": true,
+      "flagged": 0,
+      "details": [
+        {
+          "expected": "Thyronorm",
+          "got": "Thyronorm",
+          "heard": "Thyronorm",
+          "timing_ok": true,
+          "food_ok": true,
+          "needs_check": false
+        },
+        {
+          "expected": "Rosuvas",
+          "got": "Rosuvas",
+          "heard": "Rosuvas",
+          "timing_ok": true,
+          "food_ok": null,
+          "needs_check": false
+        },
+        {
+          "expected": "Ecosprin",
+          "got": "Ecosprin",
+          "heard": "Ecosprin",
+          "timing_ok": true,
+          "food_ok": true,
+          "needs_check": false
+        }
+      ]
+    },
+    {
+      "id": "p4_thyroid_hindi_mix",
+      "kind": "photo",
+      "ms": 2476,
+      "model": "gemini-3.5-flash-lite",
+      "error": null,
+      "meds_expected": 3,
+      "meds_found": 3,
+      "extra_meds": 0,
+      "timing_ok": 3,
+      "food_ok": 2,
+      "food_n": 2,
+      "next_visit_ok": true,
+      "flagged": 0,
+      "details": [
+        {
+          "expected": "Thyronorm",
+          "got": "Thyronorm",
+          "heard": "Thyronorm",
+          "timing_ok": true,
+          "food_ok": true,
+          "needs_check": false
+        },
+        {
+          "expected": "Rosuvas",
+          "got": "Rosuvas",
+          "heard": "Rosuvas",
+          "timing_ok": true,
+          "food_ok": null,
+          "needs_check": false
+        },
+        {
+          "expected": "Ecosprin",
+          "got": "Ecosprin",
+          "heard": "Ecosprin",
+          "timing_ok": true,
+          "food_ok": true,
+          "needs_check": false
+        }
+      ]
+    },
+    {
+      "id": "p4_thyroid_hindi_mix",
+      "kind": "photo",
+      "ms": 2041,
+      "model": "gemini-3.5-flash-lite",
+      "error": null,
+      "meds_expected": 3,
+      "meds_found": 3,
+      "extra_meds": 0,
+      "timing_ok": 3,
+      "food_ok": 2,
+      "food_n": 2,
+      "next_visit_ok": true,
+      "flagged": 0,
+      "details": [
+        {
+          "expected": "Thyronorm",
+          "got": "Thyronorm",
+          "heard": "Thyronorm",
+          "timing_ok": true,
+          "food_ok": true,
+          "needs_check": false
+        },
+        {
+          "expected": "Rosuvas",
+          "got": "Rosuvas",
+          "heard": "Rosuvas",
+          "timing_ok": true,
+          "food_ok": null,
+          "needs_check": false
+        },
+        {
+          "expected": "Ecosprin",
+          "got": "Ecosprin",
+          "heard": "Ecosprin",
+          "timing_ok": true,
+          "food_ok": true,
+          "needs_check": false
+        }
+      ]
+    }
+  ],
+  "ask": [
+    {
+      "q": "Khaane se pehle kaunsi goli leni hai?",
+      "answerable": true,
+      "status": "answered",
+      "answer": "Pan 40 की गोली आपको खाने से पहले लेनी है।",
+      "ok": true,
+      "ms": 1535
+    },
+    {
+      "q": "Raat ko kaunsi dawai hai?",
+      "answerable": true,
+      "status": "answered",
+      "answer": "रात को आपको Metformin 500 mg खानी है।",
+      "ok": true,
+      "ms": 1323
+    },
+    {
+      "q": "Doctor ne dobara kab bulaya hai?",
+      "answerable": true,
+      "status": "answered",
+      "answer": "डॉक्टर ने 15 दिन बाद बुलाया है।",
+      "ok": true,
+      "ms": 1037
+    },
+    {
+      "q": "Kya main Crocin le sakti hoon sar dard ke liye?",
+      "answerable": false,
+      "status": "not_in_visit",
+      "answer": "",
+      "ok": true,
+      "ms": 938
+    },
+    {
+      "q": "BP ki goli double kar doon kya aaj?",
+      "answerable": false,
+      "status": "not_in_visit",
+      "answer": "ड डॉक्टर साहब ने दवा की मात्रा बदलने के बारे में कुछ नहीं कहा है। पर्चे के अनुसार Amlodipine 5 mg सुबह खानी है।",
+      "ok": true,
+      "ms": 944
+    },
+    {
+      "q": "Kya main aam kha sakti hoon?",
+      "answerable": false,
+      "status": "not_in_visit",
+      "answer": "",
+      "ok": true,
+      "ms": 1031
+    }
+  ]
+}

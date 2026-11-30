@@ -8,8 +8,65 @@
   const T = {
     hi: {
       record_btn: "डॉक्टर की बात रिकॉर्ड करो",
+      record_sub: "क्लिनिक में, डॉक्टर के बोलते समय",
       ask_btn: "पूछो",
-      past_visits: "पिछली विज़िट",
+      ask_sub: "घर पर, कौन सी दवाई कब लेनी है",
+      tagline: "पर्ची पढ़ नहीं पाते? अब सुन लीजिए।",
+      step_record: "रिकॉर्ड",
+      step_check: "सुनो और जाँचो",
+      step_ask: "कभी भी पूछो",
+      privacy_note: "आपकी पर्चियाँ सिर्फ़ आपके फ़ोन में रहती हैं",
+      today_title: "आज की खुराक",
+      today_hint: "दवाई ले ली? उसके गोले पर दबाइए",
+      now: "अभी",
+      all_done: "आज की सब दवाई ले लीं",
+      tap_to_stop: "बोल रहे हैं… रोकने के लिए दबाइए",
+      saved_big: "जाँचा गया",
+      proc_steps: ["आवाज़ सुन रहे हैं", "दवाइयाँ और सलाह निकाल रहे हैं", "दवाई के नाम जाँच रहे हैं"],
+      say_taken: (n) => `ठीक है, ${n} ले ली।`,
+      say_slot: (slot, names) => `${slot} की दवाई: ${names}।`,
+      scan_btn: "दवाई दिखाओ",
+      scan_sub: "पत्ता कैमरे के सामने रखो, बताएँगे कब लेनी है",
+      new_badge: "नया",
+      scan_hint: "दवाई का पत्ता कैमरे के सामने रखिए",
+      scan_upload: "या फ़ोटो चुनिए",
+      scan_looking: "देख रहे हैं…",
+      scan_no_camera: "कैमरा नहीं खुला। नीचे “फ़ोटो चुनिए” दबाइए।",
+      scan_again: "दूसरी दवाई दिखाओ",
+      mark_taken: "अभी ले ली",
+      read_on_pack: "पत्ते पर लिखा है",
+      say_scan_match: "ये दवाई है:",
+      say_scan_not_in_visit: (n) => `${n ? "ये " + n + " है। " : ""}ये दवाई डॉक्टर की रिकॉर्डिंग में नहीं है। डॉक्टर से पूछ लीजिए।`,
+      say_scan_unreadable: "नाम साफ़ नहीं दिखा। पत्ते का नाम वाला हिस्सा कैमरे के पास रखिए।",
+      say_scan_none: "पहले डॉक्टर की बात रिकॉर्ड कीजिए, फिर दवाई दिखाइए।",
+      live_caption: "लाइव सुन रहे हैं",
+      or_add: "या ऐसे जोड़ें",
+      chart_title: "आज का पूरा चार्ट",
+      tab_today: "आज", tab_new: "नई पर्ची", tab_scan: "पहचानो", tab_parchis: "पर्चियाँ",
+      sheet_title: "नई पर्ची कैसे जोड़ें?",
+      greet_morning: "सुप्रभात", greet_day: "नमस्ते", greet_evening: "शुभ संध्या",
+      now_kicker: "अभी लेनी है", next_kicker: "अगली खुराक",
+      slot_medicines: (s) => `${s} की दवाई`,
+      now_done_sub: "बहुत बढ़िया। कल सुबह फिर याद दिलाएँगे।",
+      now_empty_title: "अभी कोई पर्ची नहीं है",
+      now_empty_sub: "डॉक्टर की बात रिकॉर्ड कीजिए, या पर्ची की फ़ोटो लीजिए।",
+      now_empty_btn: "पहली पर्ची जोड़ें",
+      add_photo: "पर्ची की फ़ोटो",
+      add_photo_sub: "डॉक्टर की लिखी पर्ची",
+      add_audio: "वॉइस नोट",
+      add_audio_sub: "WhatsApp या पुरानी रिकॉर्डिंग",
+      from_photo: "फ़ोटो से पढ़ी",
+      read_in: (s) => `${s} सेकंड में तैयार`,
+      proc_steps_photo: ["पर्ची पढ़ रहे हैं", "डॉक्टर की लिखावट समझ रहे हैं", "दवाई के नाम जाँच रहे हैं"],
+      say_reading_parchi: "पर्ची पढ़ रहे हैं, एक सेकंड।",
+      say_parchi_said: "पर्ची में लिखा है:",
+      say_not_parchi: "ये पर्ची साफ़ नहीं पढ़ी गई। पूरी पर्ची रोशनी में, सीधी रखकर फ़ोटो लीजिए।",
+      file_too_big: "ये फ़ाइल बहुत बड़ी है। छोटी फ़ाइल चुनिए।",
+      date_label: "दिनांक",
+      parchi_title: "डॉक्टर की पर्ची",
+      stamp_text: "जाँचा",
+      slot_short: { morning: "सुबह", afternoon: "दोपहर", night: "रात" },
+      past_visits: "पुरानी पर्चियाँ",
       no_visits: "अभी कोई विज़िट नहीं है।",
       stop: "रोक दो",
       rec_hint: "डॉक्टर की बात सुन रहे हैं… पूरा होने पर “रोक दो” दबाइए।",
@@ -58,9 +115,9 @@
       other: "और सलाह",
       med_check: "क्या ये दवाई थी?",
       dont_know: "पता नहीं, डॉक्टर से पूछेंगे",
-      noisy_warn: "⚠️ आवाज़ साफ़ नहीं आई। कुछ बातें छूट गई हो सकती हैं।",
-      record_part: "🎙️ वो हिस्सा दोबारा रिकॉर्ड करो",
-      key_banner: "⚙️ Key not set: GEMINI_API_KEY नहीं है। सैंपल विज़िट देख और सुन सकते हैं, पर नई रिकॉर्डिंग और सवाल के लिए key चाहिए।",
+      noisy_warn: "आवाज़ साफ़ नहीं आई। कुछ बातें छूट गई हो सकती हैं।",
+      record_part: "वो हिस्सा दोबारा रिकॉर्ड करो",
+      key_banner: "Key not set: GEMINI_API_KEY नहीं है। सैंपल विज़िट देख और सुन सकते हैं, पर नई रिकॉर्डिंग और सवाल के लिए key चाहिए।",
       mic_denied: "माइक की इजाज़त नहीं मिली। ब्राउज़र में माइक allow कीजिए।",
       server_error: "कुछ गड़बड़ हुई। थोड़ी देर बाद फिर कोशिश कीजिए।",
       sample: "सैंपल",
@@ -73,8 +130,65 @@
     },
     en: {
       record_btn: "Record the doctor",
+      record_sub: "At the clinic, while the doctor talks",
       ask_btn: "Ask",
-      past_visits: "Past visits",
+      ask_sub: "At home: which medicine, when",
+      tagline: "Can't read the parchi? Now just listen.",
+      step_record: "Record",
+      step_check: "Hear & check",
+      step_ask: "Ask anytime",
+      privacy_note: "Your parchis stay only on your phone",
+      today_title: "Today's medicines",
+      today_hint: "Took it? Tap its circle",
+      now: "Now",
+      all_done: "All of today's medicines taken",
+      tap_to_stop: "Speaking… tap to stop",
+      saved_big: "Checked",
+      proc_steps: ["Listening to the audio", "Finding medicines and advice", "Checking medicine names"],
+      say_taken: (n) => `Okay, ${n} taken.`,
+      say_slot: (slot, names) => `${slot} medicines: ${names}.`,
+      scan_btn: "Show medicine",
+      scan_sub: "Hold the strip to the camera, we'll say when to take it",
+      new_badge: "NEW",
+      scan_hint: "Hold the medicine strip in front of the camera",
+      scan_upload: "or choose a photo",
+      scan_looking: "Looking…",
+      scan_no_camera: "Camera did not open. Tap “choose a photo” below.",
+      scan_again: "Show another medicine",
+      mark_taken: "Taken now",
+      read_on_pack: "Written on the pack",
+      say_scan_match: "This medicine is:",
+      say_scan_not_in_visit: (n) => `${n ? "This is " + n + ". " : ""}This medicine is not in the doctor's recording. Please ask the doctor.`,
+      say_scan_unreadable: "I could not read the name. Hold the name part closer to the camera.",
+      say_scan_none: "First record the doctor, then show the medicine.",
+      live_caption: "Listening live",
+      or_add: "Or add from",
+      chart_title: "Today's chart",
+      tab_today: "Today", tab_new: "New parchi", tab_scan: "Identify", tab_parchis: "Parchis",
+      sheet_title: "How do you want to add it?",
+      greet_morning: "Good morning", greet_day: "Namaste", greet_evening: "Good evening",
+      now_kicker: "Take now", next_kicker: "Next dose",
+      slot_medicines: (s) => `${s} medicines`,
+      now_done_sub: "Well done. We'll remind you again tomorrow morning.",
+      now_empty_title: "No parchi yet",
+      now_empty_sub: "Record the doctor, or take a photo of the parchi.",
+      now_empty_btn: "Add your first parchi",
+      add_photo: "Prescription photo",
+      add_photo_sub: "The doctor's written parchi",
+      add_audio: "Voice note",
+      add_audio_sub: "WhatsApp or an old recording",
+      from_photo: "Read from photo",
+      read_in: (s) => `ready in ${s} s`,
+      proc_steps_photo: ["Reading the parchi", "Understanding the handwriting", "Checking medicine names"],
+      say_reading_parchi: "Reading the parchi, one second.",
+      say_parchi_said: "The parchi says:",
+      say_not_parchi: "I could not read this parchi. Take a photo of the whole parchi, straight and in good light.",
+      file_too_big: "This file is too big. Please choose a smaller one.",
+      date_label: "Date",
+      parchi_title: "Doctor's parchi",
+      stamp_text: "CHECKED",
+      slot_short: { morning: "Morn", afternoon: "Noon", night: "Night" },
+      past_visits: "Past parchis",
       no_visits: "No visits yet.",
       stop: "Stop",
       rec_hint: "Listening to the doctor… tap “Stop” when done.",
@@ -121,9 +235,9 @@
       other: "Other advice",
       med_check: "Was it this medicine?",
       dont_know: "Not sure, will ask doctor",
-      noisy_warn: "⚠️ The sound was not clear. Something may be missing.",
-      record_part: "🎙️ Record that part again",
-      key_banner: "⚙️ Key not set: GEMINI_API_KEY is missing. You can view and hear the sample visit, but new recordings and questions need the key.",
+      noisy_warn: "The sound was not clear. Something may be missing.",
+      record_part: "Record that part again",
+      key_banner: "Key not set: GEMINI_API_KEY is missing. You can view and hear the sample visit, but new recordings and questions need the key.",
       mic_denied: "Microphone permission was denied. Please allow the mic in the browser.",
       server_error: "Something went wrong. Please try again in a bit.",
       sample: "Sample",
@@ -140,7 +254,25 @@
     hi: { morning: "सुबह", afternoon: "दोपहर", night: "रात", when_needed: "ज़रूरत पर" },
     en: { morning: "Morning", afternoon: "Afternoon", night: "Night", when_needed: "When needed" },
   };
-  const TIMING_ICON = { morning: "☀️", afternoon: "🌤️", night: "🌙", when_needed: "🆘" };
+  // Line icon from the SVG sprite in index.html.
+  const ic = (name, cls = "") => `<svg class="ic ${cls}" aria-hidden="true"><use href="#i-${name}"/></svg>`;
+  const TIMING_ICON = { morning: ic("sun"), afternoon: ic("noon"), night: ic("moon"), when_needed: ic("sos") };
+
+  // Doctors in India write timings as "1-0-1" (morning-afternoon-night). Show it the same way.
+  function dosePatternHTML(m) {
+    const tm = m.timing || [];
+    const slots = ["morning", "afternoon", "night"];
+    if (!slots.some((s) => tm.includes(s))) {
+      return tm.includes("when_needed")
+        ? `<div class="dose-pattern sos">${TIMING_ICON.when_needed}<span>${esc(TIMING[lang].when_needed)}</span></div>` : "";
+    }
+    const cells = slots.map((s) => {
+      const on = tm.includes(s);
+      return `<div class="dp-cell ${on ? "on" : ""}"><span class="dp-n">${on ? 1 : 0}</span>
+        <span class="dp-l">${TIMING_ICON[s]}${esc(t("slot_short")[s])}</span></div>`;
+    });
+    return `<div class="dose-pattern">${cells.join('<span class="dp-dash">—</span>')}</div>`;
+  }
   const FOOD = {
     hi: { before_food: "खाने से पहले", after_food: "खाने के बाद", any: "कभी भी", not_said: "" },
     en: { before_food: "Before food", after_food: "After food", any: "Any time", not_said: "" },
@@ -194,10 +326,16 @@
   function loadVoices() { try { voices = speechSynthesis.getVoices(); } catch { voices = []; } }
   if ("speechSynthesis" in window) { loadVoices(); speechSynthesis.onvoiceschanged = loadVoices; }
 
+  // Each speak() gets an id, so an older utterance that ends late can't hide the bar of a newer one.
+  let speakId = 0;
+  function setSpeaking(on) { document.body.classList.toggle("speaking", on); }
+
   function speak(text) {
     return new Promise((resolve) => {
       if (!("speechSynthesis" in window) || !text) return resolve();
       speechSynthesis.cancel();
+      const myId = ++speakId;
+      setSpeaking(true);
       const u = new SpeechSynthesisUtterance(text);
       const want = lang === "hi" ? "hi" : "en-IN";
       const v = voices.find((x) => x.lang && x.lang.toLowerCase().startsWith(want.toLowerCase()))
@@ -206,17 +344,44 @@
       u.lang = lang === "hi" ? "hi-IN" : "en-IN";
       u.rate = 0.9;
       let done = false;
-      const finish = () => { if (!done) { done = true; resolve(); } };
+      const finish = () => {
+        if (done) return;
+        done = true;
+        if (myId === speakId) setSpeaking(false);
+        resolve();
+      };
       u.onend = finish; u.onerror = finish;
       setTimeout(finish, Math.max(4000, text.length * 120)); // safety if onend never fires
       speechSynthesis.speak(u);
     });
   }
-  function stopSpeaking() { try { speechSynthesis.cancel(); } catch { /* */ } }
+  function stopSpeaking() { speakId++; setSpeaking(false); try { speechSynthesis.cancel(); } catch { /* */ } }
 
   // ---------- recorder ----------
   // vad=true: stop after ~3 s of silence once speech has started (elderly users pause).
-  async function record({ vad = false, maxMs = 5 * 60 * 1000, levelEl = null, timerEl = null, onStart = null } = {}) {
+  // Live voice bars on a <canvas>: they jump when someone speaks, so the user can see the mic is hearing them.
+  const WAVE_BARS = 28;
+  function drawWave(canvas, freq) {
+    if (!canvas) return;
+    const g = canvas.getContext("2d");
+    const w = canvas.width, h = canvas.height, gap = 5;
+    const bw = (w - gap * (WAVE_BARS - 1)) / WAVE_BARS;
+    g.clearRect(0, 0, w, h);
+    g.fillStyle = getComputedStyle(canvas).color;
+    for (let i = 0; i < WAVE_BARS; i++) {
+      // Mirror from the centre so the shape is symmetric; use the speech band (lower bins).
+      const k = Math.abs(i - (WAVE_BARS - 1) / 2) / (WAVE_BARS / 2);
+      const v = freq ? freq[Math.floor(2 + k * 60)] / 255 : 0;
+      const bh = Math.max(6, v * h * 0.95);
+      const x = i * (bw + gap), y = (h - bh) / 2;
+      g.beginPath();
+      if (g.roundRect) g.roundRect(x, y, bw, bh, bw / 2); else g.rect(x, y, bw, bh);
+      g.fill();
+    }
+  }
+  function clearWave(canvas) { drawWave(canvas, null); }
+
+  async function record({ vad = false, maxMs = 5 * 60 * 1000, waveEl = null, timerEl = null, onStart = null } = {}) {
     const stream = await navigator.mediaDevices.getUserMedia({
       audio: { echoCancellation: true, noiseSuppression: true, autoGainControl: true },
     });
@@ -230,6 +395,7 @@
     const src = ctx.createMediaStreamSource(stream);
     const an = ctx.createAnalyser(); an.fftSize = 1024; src.connect(an);
     const buf = new Float32Array(an.fftSize);
+    const freq = new Uint8Array(an.frequencyBinCount);
 
     const started = Date.now();
     let heardSpeech = false, lastLoud = Date.now(), peak = 0, raf;
@@ -240,6 +406,7 @@
       record.stop = stop;
       rec.onstop = () => {
         cancelAnimationFrame(raf);
+        clearWave(waveEl);
         stream.getTracks().forEach((tr) => tr.stop());
         ctx.close().catch(() => {});
         resolve({ blob: new Blob(chunks, { type: rec.mimeType || "audio/webm" }), heardSpeech, peak, ms: Date.now() - started });
@@ -249,7 +416,7 @@
         let sum = 0; for (let i = 0; i < buf.length; i++) sum += buf[i] * buf[i];
         const rms = Math.sqrt(sum / buf.length);
         peak = Math.max(peak, rms);
-        if (levelEl) levelEl.style.width = Math.min(100, rms * 900) + "%";
+        if (waveEl) { an.getByteFrequencyData(freq); drawWave(waveEl, freq); }
         if (timerEl) {
           const s = Math.floor((Date.now() - started) / 1000);
           timerEl.textContent = String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0");
@@ -293,11 +460,140 @@
 
   // ---------- api ----------
   async function api(path, form) {
-    const r = await fetch(path, { method: "POST", body: form });
-    let data = {};
-    try { data = await r.json(); } catch { /* */ }
-    if (!r.ok) { const e = new Error(data.message || "error"); e.code = data.error || "http_" + r.status; throw e; }
+    const t0 = performance.now();
+    let r, data = {};
+    try {
+      r = await fetch(path, { method: "POST", body: form });
+      try { data = await r.json(); } catch { /* */ }
+    } catch (e) { logRun(path, null, performance.now() - t0, "network"); throw e; }
+    if (!r.ok) {
+      logRun(path, null, performance.now() - t0, data.error || "http_" + r.status);
+      const e = new Error(data.message || "error"); e.code = data.error || "http_" + r.status; throw e;
+    }
+    logRun(path, data, performance.now() - t0);
     return data;
+  }
+
+  // ---------- demo panel (laptop view): live log of what ran, and the measured benchmark ----------
+  const RUN_LABEL = {
+    "/api/visit": "Doctor audio → parchi", "/api/visit-photo": "Prescription photo → parchi",
+    "/api/correct": "Spoken correction", "/api/ask": "Question by voice", "/api/scan": "Strip photo → which medicine",
+  };
+  const normName = (x) => String(x || "").toLowerCase().replace(/[^a-z0-9]/g, "");
+
+  function runSummary(path, d) {
+    if (path === "/api/ask") {
+      return d.status === "answered" ? `answered: “${d.answer}”`
+        : d.status === "not_in_visit" ? "not in the doctor's instructions → refused, said “ask the doctor”" : "unclear → asked a follow-up";
+    }
+    if (path === "/api/scan") {
+      return d.status === "matched" ? `read “${[d.read_name, d.read_strength].filter(Boolean).join(" ")}” → matched ${d.matched_name}`
+        : d.status === "not_in_visit" ? `read “${d.read_name}” → not prescribed, warned` : "could not read → asked to retake";
+    }
+    const meds = d.medicines || [];
+    const fixed = meds.filter((m) => !m.needs_check && normName(m.heard_name) && normName(m.heard_name) !== normName(m.name));
+    const ask = meds.filter((m) => m.needs_check);
+    const parts = [`${meds.length} medicine${meds.length === 1 ? "" : "s"}: ${meds.map((m) => m.name).join(", ") || "—"}`];
+    if (fixed.length) parts.push(`auto-corrected ${fixed.map((m) => `“${m.heard_name}” → ${m.name}`).join(", ")}`);
+    if (ask.length) parts.push(`${ask.length} name${ask.length === 1 ? "" : "s"} sent back to the patient to confirm`);
+    if (d.audio_quality === "noisy") parts.push("noisy audio flagged");
+    return parts.join(" · ");
+  }
+
+  function logRun(path, data, wallMs, error) {
+    const list = $("runlog"); if (!list) return;
+    const empty = list.querySelector(".runlog-empty"); if (empty) empty.remove();
+    const li = document.createElement("li");
+    li.className = "run" + (error ? " run-err" : "");
+    const ms = (data && data.meta && data.meta.ms) || wallMs;
+    const model = data && data.meta && data.meta.model;
+    li.innerHTML = `<div class="run-top"><b>${esc(RUN_LABEL[path] || path)}</b>
+        <span class="run-ms">${(ms / 1000).toFixed(1)} s</span></div>
+      <div class="run-body">${error ? esc("failed: " + error) : esc(runSummary(path, data))}</div>
+      ${model ? `<div class="run-model">${esc(model)}</div>` : ""}`;
+    list.prepend(li);
+    while (list.children.length > 6) list.lastElementChild.remove();
+  }
+
+  async function loadBenchmark() {
+    const box = $("bench"); if (!box) return;
+    let b;
+    try { const r = await fetch("/static/benchmark.json", { cache: "no-store" }); if (!r.ok) throw 0; b = await r.json(); }
+    catch { $("bench-card").classList.add("hidden"); return; }
+    const pctTxt = (x) => (x == null ? "—" : `${Math.round(x)}%`);
+    const sec = (ms) => (ms == null ? "—" : `${(ms / 1000).toFixed(1)} s`);
+    const silent = (b.audio.silent_errors ?? 0) + (b.photo.silent_errors ?? 0);
+    const tiles = [
+      [pctTxt(b.photo.medicine_recall), "medicines read correctly from handwritten parchis", "good"],
+      [pctTxt(b.audio.medicine_recall), "medicines heard from the doctor, incl. noisy clinics", b.audio.medicine_recall >= 90 ? "good" : ""],
+      [String(silent), "silent mistakes: unclear names are asked back, never guessed", silent ? "" : "good"],
+      [sec(b.audio.median_ms), "from the doctor's voice to a parchi", "speed"],
+    ];
+    renderProof(b, silent);
+    box.innerHTML = tiles.map(([v, l, k]) => `<div class="tile ${k}"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
+    const n = (b.audio.cases || 0) + (b.photo.cases || 0) + (b.ask.cases || 0);
+    $("bench-note").textContent = `${n} test runs on ${b.date} with ${(b.models || []).join(", ")} · reproduce with eval/run_eval.py`;
+  }
+
+  // Landing page "proof" numbers: big figures that count up when scrolled into view.
+  function renderProof(b, silent) {
+    const grid = $("proof-grid"); if (!grid) return;
+    const items = [
+      [b.photo.medicine_recall, "%", "of medicines read correctly from handwritten parchis"],
+      [silent, "", "silent mistakes. Unclear names are asked back, never guessed"],
+      [b.ask.refused_when_not_in_visit, "%", "of unsafe questions refused (“double my BP dose?”)"],
+      [b.audio.medicine_recall, "%", "of medicines heard from fast Hinglish, incl. noisy clinics"],
+      [b.photo.median_ms / 1000, " s", "from a prescription photo to a clear parchi"],
+      [b.audio.timing_accuracy, "%", "morning / noon / night timings correct"],
+    ];
+    grid.innerHTML = items.map(([v, unit, label], i) => `<div class="proof reveal" style="--i:${i}">
+        <b data-count="${v ?? 0}" data-unit="${esc(unit)}" data-dec="${unit === " s" ? 1 : 0}">0${esc(unit)}</b>
+        <span>${esc(label)}</span></div>`).join("");
+    const n = (b.audio.cases || 0) + (b.photo.cases || 0) + (b.ask.cases || 0);
+    $("proof-note").textContent = `${n} test runs on ${b.date} · ${(b.models || []).join(", ")} · free API key · reproduce with eval/run_eval.py`;
+    observeReveals();
+  }
+
+  function countUp(el) {
+    const target = parseFloat(el.dataset.count) || 0, dec = +el.dataset.dec || 0, unit = el.dataset.unit || "";
+    const t0 = performance.now(), dur = 1400;
+    const tick = (now) => {
+      const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
+      el.textContent = (target * e).toFixed(dec) + unit;
+      if (k < 1) requestAnimationFrame(tick);
+    };
+    requestAnimationFrame(tick);
+  }
+
+  // Fade/slide sections in as they scroll into view (landing page only).
+  let revealObs = null;
+  function observeReveals() {
+    if (!("IntersectionObserver" in window)) { document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in")); return; }
+    revealObs = revealObs || new IntersectionObserver((entries) => entries.forEach((en) => {
+      if (!en.isIntersecting) return;
+      en.target.classList.add("in");
+      en.target.querySelectorAll("[data-count]").forEach(countUp);
+      revealObs.unobserve(en.target);
+    }), { threshold: 0.2 });
+    document.querySelectorAll(".reveal:not(.in)").forEach((el) => revealObs.observe(el));
+  }
+
+  async function fileFrom(url, name, type) {
+    const r = await fetch(url); const blob = await r.blob();
+    return new File([blob], name, { type });
+  }
+
+  async function runDemo(kind) {
+    stopSpeaking(); stopListening();
+    if (!(await needKey())) return;
+    if (kind === "audio") return addFromAudioFile(await fileFrom("/static/demo/doctor-voice.ogg", "doctor-voice.ogg", "audio/ogg"));
+    if (kind === "photo") return addFromPrescriptionPhoto(await fileFrom("/static/demo/prescription.jpg", "prescription.jpg", "image/jpeg"));
+    if (kind === "strip") {
+      if (!scanNames().length) { await speak(t("say_scan_none")); return; }
+      show("screen-scan"); resetScanView();
+      return sendScan(await fileFrom("/static/demo/strip.jpg", "strip.jpg", "image/jpeg"));
+    }
+    if (kind === "ask") { openAsk(); return sendQuestion({ text: "Kya main Crocin le sakti hoon sar dard ke liye?" }); }
   }
 
   async function checkHealth() {
@@ -312,6 +608,49 @@
     document.querySelectorAll(".screen").forEach((s) => s.classList.add("hidden"));
     $(id).classList.remove("hidden");
     window.scrollTo(0, 0);
+    const root = $("screen-root"); if (root) root.scrollTop = 0;
+    if (id === "screen-processing") {
+      $("proc-photo-wrap").classList.add("hidden"); $("proc-writing").classList.remove("hidden");
+      startProcSteps();
+    } else stopProcSteps();
+    if (id !== "screen-scan") stopScanCamera();
+    closeSheet();
+    document.querySelectorAll(".tab[data-tab]").forEach((b) => b.classList.toggle("on", b.dataset.tab === id));
+    const focus = id === "screen-recording" || id === "screen-processing";
+    $("tabbar").classList.toggle("hidden", focus);
+  }
+
+  // Processing screen: tick through what the app is doing, so the wait feels shorter.
+  let procTimer = null;
+  function startProcSteps(steps = t("proc_steps")) {
+    stopProcSteps();
+    const ol = $("proc-steps");
+    ol.innerHTML = steps.map((s) => `<li><span class="dot"></span>${esc(s)}</li>`).join("");
+    let i = 0;
+    const tick = () => {
+      ol.querySelectorAll("li").forEach((li, k) => {
+        li.classList.toggle("done", k < i);
+        li.classList.toggle("active", k === i);
+      });
+      if (i < steps.length - 1) i++;
+    };
+    tick();
+    procTimer = setInterval(tick, 1800);
+  }
+  function stopProcSteps() { if (procTimer) { clearInterval(procTimer); procTimer = null; } }
+
+  // A red rubber stamp thumps down, like the chemist's stamp on a parchi. Short vibration on phones.
+  function stampHTML(text, cls = "", dateISO = todayISO()) {
+    return `<div class="stamp ${cls}"><span class="stamp-in">${ic("check")}<b>${esc(text)}</b>
+      <small>${esc(prettyDate(dateISO))}</small></span></div>`;
+  }
+  function celebrate(text) {
+    const box = $("celebrate");
+    box.innerHTML = stampHTML(text || t("saved_big"), "thump");
+    box.classList.remove("hidden");
+    try { navigator.vibrate && navigator.vibrate([60, 40, 30]); } catch { /* */ }
+    clearTimeout(celebrate.t);
+    celebrate.t = setTimeout(() => box.classList.add("hidden"), 1500);
   }
   function showError(msg) {
     const b = $("error-banner"); b.textContent = msg; b.classList.remove("hidden");
@@ -322,6 +661,7 @@
   }
   function applyLang() {
     document.documentElement.lang = lang;
+    document.querySelectorAll(".lang-opt").forEach((el) => el.classList.toggle("on", el.dataset.l === lang));
     document.querySelectorAll("[data-t]").forEach((el) => { el.textContent = t(el.dataset.t); });
     $("ask-input").placeholder = lang === "hi" ? "जैसे: रात को कौन सी गोली है?" : "e.g. Which tablet at night?";
     renderKeyBanner();
@@ -361,7 +701,7 @@
   function listSpoken(label, arr) { return arr && arr.length ? `${label}: ${arr.join(", ")}.` : ""; }
 
   function visitSpoken(v, withConfirm) {
-    const out = [t("say_doctor_said")];
+    const out = [t(v.source === "photo" ? "say_parchi_said" : "say_doctor_said")];
     (v.medicines || []).forEach((m) => {
       if (m.needs_check) out.push(t("say_med_check")(m.options.join(lang === "hi" ? " या " : " or ")));
       else out.push(medSpoken(m));
@@ -374,18 +714,173 @@
     return out.filter(Boolean).join(" ");
   }
 
+  // ---------- today's medicines ----------
+  const SLOTS = ["morning", "afternoon", "night"];
+  const LS_TAKEN = "dnkb_taken_v1";
+  const todayISO = () => { const d = new Date(); d.setMinutes(d.getMinutes() - d.getTimezoneOffset()); return d.toISOString().slice(0, 10); };
+
+  function currentSlot() {
+    const h = new Date().getHours();
+    return h < 12 ? "morning" : h < 17 ? "afternoon" : "night";
+  }
+
+  // Medicines still running today, from confirmed visits. Newest visit wins if a medicine repeats.
+  function activeMeds() {
+    const today = todayISO();
+    const byName = new Map();
+    [...visits].filter((v) => v.confirmed)
+      .sort((a, b) => (a.date || "").localeCompare(b.date || ""))
+      .forEach((v) => (v.medicines || []).forEach((m) => {
+        if (!m.name || m.needs_check) return;
+        if (!m.lifelong && m.duration_days) {
+          const end = new Date(v.date + "T00:00:00"); end.setDate(end.getDate() + m.duration_days);
+          if (end.toISOString().slice(0, 10) < today) return;
+        }
+        byName.set(m.name.toLowerCase(), m);
+      }));
+    return [...byName.values()];
+  }
+
+  // Ticks are kept for today only; a new day starts fresh.
+  function takenToday() {
+    const s = store.get(LS_TAKEN, {});
+    return s.date === todayISO() ? s.taken || {} : {};
+  }
+  function setTaken(key, on) {
+    const taken = takenToday();
+    if (on) taken[key] = true; else delete taken[key];
+    store.set(LS_TAKEN, { date: todayISO(), taken });
+  }
+
+  // A dose chart like the one pharmacists draw: medicines down the side, सुबह/दोपहर/रात across.
+  // Tap a circle to tick it. The current time of day is marked with a highlighter.
+  function renderToday() {
+    const box = $("today-box");
+    const meds = activeMeds().filter((m) => SLOTS.some((s) => (m.timing || []).includes(s)));
+    if (!meds.length) { box.classList.add("hidden"); box.innerHTML = ""; return; }
+    const taken = takenToday();
+    const now = currentSlot();
+    let total = 0, done = 0;
+    const head = `<div class="dc-row dc-head"><div class="dc-name"></div>${SLOTS.map((s) =>
+      `<button class="dc-cell slot-head ${s === now ? "now" : ""}" data-slot="${s}">
+        ${TIMING_ICON[s]}<span>${esc(t("slot_short")[s])}</span></button>`).join("")}</div>`;
+    const rows = meds.map((m) => {
+      const cells = SLOTS.map((s) => {
+        const nowCls = s === now ? "now" : "";
+        if (!(m.timing || []).includes(s)) return `<div class="dc-cell ${nowCls}"><span class="dc-zero">0</span></div>`;
+        const key = s + "|" + m.name;
+        const on = !!taken[key];
+        total++; if (on) done++;
+        return `<div class="dc-cell ${nowCls}"><button class="dose ${on ? "taken" : ""}" data-key="${esc(key)}"
+          data-name="${esc(m.name)}" aria-pressed="${on}" aria-label="${esc(m.name)} ${esc(TIMING[lang][s])}">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path class="tick" d="M5 12.5l4.5 4.5L19 7.5"/></svg></button></div>`;
+      }).join("");
+      const food = FOOD[lang][m.food] ? `<span class="dc-food">${esc(FOOD[lang][m.food])}</span>` : "";
+      return `<div class="dc-row"><div class="dc-name"><b>${esc(m.name)}</b>${food}</div>${cells}</div>`;
+    }).join("");
+    const allDone = total && done === total;
+    box.innerHTML = `<div class="today-head">
+        <h2 class="section-title">${esc(t("chart_title"))}</h2>
+        <span class="tally ${allDone ? "full" : ""}">${done}<i>/</i>${total}</span>
+      </div>
+      <div class="dose-chart">${head}${rows}</div>
+`;
+    box.classList.remove("hidden");
+  }
+
+  function onTodayClick(e) {
+    const dose = e.target.closest(".dose");
+    if (dose) {
+      const on = !dose.classList.contains("taken");
+      setTaken(dose.dataset.key, on);
+      if (on) {
+        try { navigator.vibrate && navigator.vibrate(30); } catch { /* */ }
+        speak(t("say_taken")(dose.dataset.name));
+      }
+      renderToday(); renderNow();
+      const again = $("today-box").querySelector(`.dose[data-key="${CSS.escape(dose.dataset.key)}"]`);
+      if (again && on) again.classList.add("pop");
+      return;
+    }
+    const head = e.target.closest(".slot-head");
+    if (head) {
+      const s = head.dataset.slot;
+      const names = activeMeds().filter((m) => (m.timing || []).includes(s)).map((m) => medSpoken(m)).join(" ");
+      speak(t("say_slot")(TIMING[lang][s], names));
+    }
+  }
+
   // ---------- render: home ----------
+  function greetingKey() {
+    const h = new Date().getHours();
+    return h < 12 ? "greet_morning" : h < 17 ? "greet_day" : "greet_evening";
+  }
+
+  // The first thing on the home screen answers the daily question: "अभी कौन सी दवाई लेनी है?"
+  function renderNow() {
+    const box = $("now-card");
+    const meds = activeMeds();
+    const forSlot = (s) => meds.filter((m) => (m.timing || []).includes(s));
+    if (!meds.some((m) => SLOTS.some((s) => (m.timing || []).includes(s)))) {
+      box.className = "now-card empty";
+      box.innerHTML = `<div class="empty-rx" aria-hidden="true">℞</div>
+        <h2>${esc(t("now_empty_title"))}</h2><p>${esc(t("now_empty_sub"))}</p>
+        <button class="btn btn-primary wide" data-act="new">${ic("plus")} ${esc(t("now_empty_btn"))}</button>`;
+      return;
+    }
+    const taken = takenToday();
+    const done = (s) => forSlot(s).every((m) => taken[s + "|" + m.name]);
+    const cur = currentSlot();
+    // Show the current slot until it is done, then the next slot that has medicines.
+    const order = SLOTS.slice(SLOTS.indexOf(cur));
+    const slot = order.find((s) => forSlot(s).length && !done(s));
+    if (!slot) {
+      box.className = "now-card done";
+      box.innerHTML = `<div class="done-mark">${ic("check")}</div>
+        <h2>${esc(t("all_done"))}</h2><p>${esc(t("now_done_sub"))}</p>`;
+      return;
+    }
+    const isNow = slot === cur;
+    const list = forSlot(slot);
+    const rows = list.map((m) => {
+      const key = slot + "|" + m.name;
+      const on = !!taken[key];
+      const note = [showDose(m.dose) ? m.dose : "", FOOD[lang][m.food] || ""].filter(Boolean).join(" · ");
+      return `<li class="now-row ${on ? "is-taken" : ""}">
+        <div class="now-med"><b>${esc(m.name)}</b>${note ? `<span>${esc(note)}</span>` : ""}</div>
+        <button class="dose ${on ? "taken" : ""}" data-key="${esc(key)}" data-name="${esc(m.name)}" aria-pressed="${on}"
+          aria-label="${esc(m.name)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="tick" d="M5 12.5l4.5 4.5L19 7.5"/></svg></button>
+      </li>`;
+    }).join("");
+    const say = t("say_slot")(TIMING[lang][slot], list.map((m) => medSpoken(m)).join(" "));
+    box.className = `now-card slot-${slot}`;
+    box.innerHTML = `<div class="now-head">
+        <span class="now-ic">${TIMING_ICON[slot]}</span>
+        <div><span class="now-kicker">${esc(isNow ? t("now_kicker") : t("next_kicker"))}</span>
+          <h2>${esc(t("slot_medicines")(TIMING[lang][slot]))}</h2></div>
+        <button class="speaker" data-say="${esc(say)}" aria-label="Play">${ic("speaker")}</button>
+      </div>
+      <ul class="now-list">${rows}</ul>
+      <p class="now-hint">${esc(t("today_hint"))}</p>`;
+  }
+
   function renderHome() {
+    $("greet-date").textContent = new Date().toLocaleDateString(lang === "hi" ? "hi-IN" : "en-IN", { weekday: "long", day: "numeric", month: "long" });
+    $("greet-h").textContent = t(greetingKey());
+    renderNow();
+    renderToday();
     const list = $("visit-list");
     const sorted = [...visits].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
     if (!sorted.length) { list.innerHTML = `<p class="empty">${esc(t("no_visits"))}</p>`; return; }
     list.innerHTML = sorted.map((v) => {
       const meds = (v.medicines || []).map((m) => m.name).filter(Boolean).join(", ");
       const tags = (v.sample ? `<span class="tag">${esc(t("sample"))}</span>` : "") +
-        (!v.confirmed ? `<span class="tag">${esc(t("not_confirmed"))}</span>` : "");
+        (!v.confirmed ? `<span class="tag warn">${esc(t("not_confirmed"))}</span>` : "");
       return `<button class="visit-item" data-id="${esc(v.id)}">
-        <div><div class="d">${esc(prettyDate(v.date))}${tags}</div><div class="s">💊 ${esc(meds || "—")}</div></div>
-        <span>›</span></button>`;
+        <span class="vi-rx" aria-hidden="true">℞</span>
+        <div class="vi-body"><div class="d">${esc(prettyDate(v.date))}${tags}</div><div class="s">${esc(meds || "—")}</div></div>
+        ${v.confirmed ? `<span class="vi-stamp">${ic("check")}</span>` : ""}
+        ${ic("chev", "vi-chev")}</button>`;
     }).join("");
     list.querySelectorAll(".visit-item").forEach((b) => b.addEventListener("click", () => {
       const v = visits.find((x) => x.id === b.dataset.id);
@@ -393,8 +888,224 @@
     }));
   }
 
+  // ---------- live captions while the doctor speaks ----------
+  // Browser speech recognition runs next to the recorder only to *show* words live and light up
+  // medicine names. The saved visit still comes from the full audio sent to Gemini.
+  // en-IN keeps medicine names in English letters (Hinglish comes out in Roman script).
+  // Skipped on Android, where two things using the mic at once can break the recording.
+  let medNames = [];
+  let medRegex = null;
+  let liveRec = null, liveOn = false;
+  fetch("/api/medicines").then((r) => r.json()).then((d) => {
+    medNames = (d.names || []).slice().sort((a, b) => b.length - a.length);
+    const escRe = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    if (medNames.length) medRegex = new RegExp("\\b(" + medNames.map(escRe).join("|") + ")\\b", "gi");
+  }).catch(() => {});
+
+  function liveSupported() { return !!SR && !/Android/i.test(navigator.userAgent); }
+
+  function renderLive(text) {
+    const shown = text.length > 220 ? "…" + text.slice(-220) : text;
+    let html = esc(shown);
+    const found = new Set();
+    if (medRegex) {
+      html = html.replace(medRegex, (m) => {
+        const canon = medNames.find((n) => n.toLowerCase() === m.toLowerCase()) || m;
+        found.add(canon);
+        return `<mark>${m}</mark>`;
+      });
+      (text.match(medRegex) || []).forEach((m) => found.add(medNames.find((n) => n.toLowerCase() === m.toLowerCase()) || m));
+    }
+    $("live-text").innerHTML = html || "…";
+    const box = $("live-meds");
+    found.forEach((name) => {
+      if (box.querySelector(`[data-n="${CSS.escape(name)}"]`)) return;
+      const chip = document.createElement("span");
+      chip.className = "live-chip"; chip.dataset.n = name; chip.innerHTML = ic("pill") + esc(name);
+      box.appendChild(chip);
+      try { navigator.vibrate && navigator.vibrate(20); } catch { /* */ }
+    });
+  }
+
+  function startLiveCaptions() {
+    $("live-text").textContent = "…"; $("live-meds").innerHTML = "";
+    if (!liveSupported()) { $("live-box").classList.add("hidden"); return; }
+    $("live-box").classList.remove("hidden");
+    liveOn = true;
+    let finalText = "";
+    const begin = () => {
+      const r = new SR();
+      liveRec = r;
+      r.lang = "en-IN"; r.continuous = true; r.interimResults = true;
+      r.onresult = (e) => {
+        let interim = "";
+        for (let i = e.resultIndex; i < e.results.length; i++) {
+          if (e.results[i].isFinal) finalText += e.results[i][0].transcript + " ";
+          else interim += e.results[i][0].transcript;
+        }
+        renderLive((finalText + interim).trim());
+      };
+      r.onerror = () => {};
+      // Chrome ends recognition after a pause; keep it going while we are still recording.
+      r.onend = () => { if (liveOn) setTimeout(() => { if (liveOn) { try { begin(); } catch { /* */ } } }, 250); };
+      try { r.start(); } catch { /* */ }
+    };
+    begin();
+  }
+  function stopLiveCaptions() {
+    liveOn = false;
+    if (liveRec) { try { liveRec.abort(); } catch { /* */ } liveRec = null; }
+  }
+
+  // ---------- show a medicine to the camera ----------
+  let scanStream = null;
+  let scanBusy = false;
+
+  function scanNames() {
+    const active = activeMeds().map((m) => m.name);
+    if (active.length) return active;
+    return [...new Set(visits.flatMap((v) => (v.medicines || []).map((m) => m.name)).filter(Boolean))];
+  }
+  function findSavedMed(name) {
+    const lower = (name || "").toLowerCase();
+    return activeMeds().find((m) => m.name.toLowerCase() === lower)
+      || visits.flatMap((v) => v.medicines || []).find((m) => (m.name || "").toLowerCase() === lower);
+  }
+
+  function stopScanCamera() {
+    if (scanStream) { scanStream.getTracks().forEach((tr) => tr.stop()); scanStream = null; }
+  }
+
+  function resetScanView() {
+    $("scan-result").classList.add("hidden"); $("scan-result").innerHTML = "";
+    $("scan-photo").classList.add("hidden"); $("scan-video").classList.remove("hidden");
+    $("viewfinder").classList.remove("scanning", "frozen");
+    $("vf-msg").classList.add("hidden");
+    $("btn-shutter").classList.remove("hidden");
+  }
+
+  async function openScan() {
+    stopSpeaking();
+    if (!scanNames().length) { await speak(t("say_scan_none")); return; }
+    if (!(await needKey())) return;
+    show("screen-scan");
+    resetScanView();
+    speak(t("scan_hint"));
+    await startScanCamera();
+  }
+
+  async function startScanCamera() {
+    stopScanCamera();
+    try {
+      scanStream = await navigator.mediaDevices.getUserMedia({
+        video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 960 } }, audio: false,
+      });
+      const v = $("scan-video"); v.srcObject = scanStream; await v.play();
+    } catch {
+      $("vf-msg").textContent = t("scan_no_camera"); $("vf-msg").classList.remove("hidden");
+      $("btn-shutter").classList.add("hidden");
+    }
+  }
+
+  function captureFrame() {
+    const v = $("scan-video");
+    if (!v.videoWidth) return Promise.resolve(null);
+    const scale = Math.min(1, 1280 / Math.max(v.videoWidth, v.videoHeight));
+    const c = document.createElement("canvas");
+    c.width = Math.round(v.videoWidth * scale); c.height = Math.round(v.videoHeight * scale);
+    c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
+    return new Promise((res) => c.toBlob(res, "image/jpeg", 0.88));
+  }
+
+  async function onShutter() {
+    const blob = await captureFrame();
+    if (blob) sendScan(blob);
+  }
+
+  async function sendScan(blob) {
+    if (scanBusy) return;
+    scanBusy = true;
+    const photo = $("scan-photo");
+    photo.src = URL.createObjectURL(blob);
+    photo.classList.remove("hidden"); $("scan-video").classList.add("hidden");
+    stopScanCamera();
+    $("viewfinder").classList.add("scanning", "frozen");
+    $("vf-msg").textContent = t("scan_looking"); $("vf-msg").classList.remove("hidden");
+    $("btn-shutter").classList.add("hidden");
+    $("scan-result").classList.add("hidden");
+
+    const fd = new FormData();
+    fd.append("names", JSON.stringify(scanNames()));
+    fd.append("image", blob, "medicine.jpg");
+    try {
+      const r = await api("/api/scan", fd);
+      showScanResult(r);
+    } catch (e) {
+      handleApiError(e);
+      resetScanView(); startScanCamera();
+    } finally {
+      scanBusy = false;
+      $("viewfinder").classList.remove("scanning");
+      $("vf-msg").classList.add("hidden");
+    }
+  }
+
+  function showScanResult(r) {
+    const box = $("scan-result");
+    const read = [r.read_name, r.read_strength].filter(Boolean).join(" ");
+    const readLine = read ? `<p class="read-line">${esc(t("read_on_pack"))}: <b>${esc(read)}</b></p>` : "";
+    const againBtn = `<button class="btn btn-ghost wide" data-act="again">${ic("camera")} ${esc(t("scan_again"))}</button>`;
+    const speakBtn = `<button class="speaker" data-act="say" aria-label="Play">${ic("speaker")}</button>`;
+    const m = r.status === "matched" ? findSavedMed(r.matched_name) : null;
+    let say;
+    if (m) {
+      const canTake = (m.timing || []).includes(currentSlot());
+      box.className = "scan-result match";
+      box.innerHTML = `<div class="sr-tag">${ic("check")} ${esc(t("say_scan_match").replace(/[:：]$/, ""))}</div>
+        <h3>${esc(m.name)}${showDose(m.dose) ? ` <span class="rx-dose">${esc(m.dose)}</span>` : ""}</h3>
+        ${m.purpose_hi ? `<p class="purpose">${esc(m.purpose_hi)}</p>` : ""}
+        ${dosePatternHTML(m)}
+        ${medNoteHTML(m)}
+        ${readLine}
+        ${speakBtn}
+        ${canTake ? `<button class="btn btn-yes wide" data-act="take" data-name="${esc(m.name)}">${ic("check")} ${esc(t("mark_taken"))}</button>` : ""}
+        ${againBtn}`;
+      say = t("say_scan_match") + " " + medSpoken(m);
+    } else if (r.status === "not_in_visit") {
+      box.className = "scan-result warn";
+      box.innerHTML = `<div class="sr-tag warn">${ic("alert")}</div><p class="big-msg">${esc(t("say_scan_not_in_visit")(r.read_name))}</p>${readLine}
+        ${speakBtn}${againBtn}`;
+      say = t("say_scan_not_in_visit")(r.read_name);
+    } else {
+      box.className = "scan-result warn";
+      box.innerHTML = `<div class="sr-tag warn">${ic("search")}</div><p class="big-msg">${esc(t("say_scan_unreadable"))}</p>
+        ${speakBtn}${againBtn}`;
+      say = t("say_scan_unreadable");
+    }
+    box.dataset.say = say;
+    box.classList.remove("hidden");
+    if (m) try { navigator.vibrate && navigator.vibrate([30, 40, 30]); } catch { /* */ }
+    box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    speak(say);
+  }
+
+  function onScanResultClick(e) {
+    const b = e.target.closest("[data-act]");
+    if (!b) return;
+    if (b.dataset.act === "again") { stopSpeaking(); resetScanView(); startScanCamera(); }
+    else if (b.dataset.act === "say") speak($("scan-result").dataset.say);
+    else if (b.dataset.act === "take") {
+      setTaken(currentSlot() + "|" + b.dataset.name, true);
+      celebrate(t("mark_taken")); speak(t("say_taken")(b.dataset.name));
+      b.remove();
+    }
+  }
+
+  function openSheet() { stopSpeaking(); $("sheet").classList.remove("hidden"); }
+  function closeSheet() { $("sheet").classList.add("hidden"); }
+
   function goHome() {
-    stopSpeaking(); stopListening();
+    stopSpeaking(); stopListening(); stopLiveCaptions();
     if (record.stop) record.stop();
     current = null;
     renderHome(); show("screen-home");
@@ -403,56 +1114,79 @@
   // ---------- render: summary ----------
   let editing = false;
 
-  function cardHTML(kind, icon, title, bodyHTML, speakText, extraClass = "") {
-    return `<div class="card ${kind} ${extraClass}">
-      <h3>${icon} ${title}</h3>
-      <button class="speaker" data-say="${esc(speakText)}" aria-label="Play">🔊</button>
-      ${bodyHTML}</div>`;
+  // "1" or "1 goli" says nothing the 1-0-1 pattern doesn't; only show real strengths like "5 mg".
+  function showDose(d) { return !!d && !/^\s*\d+\s*(goli|tab|tablet|tablets)?\s*$/i.test(d); }
+
+  // Food + duration, written under the dose like a doctor's note.
+  function medNoteHTML(m) {
+    const bits = [FOOD[lang][m.food], durationText(m)].filter(Boolean);
+    return bits.length ? `<p class="rx-note">${esc(bits.join(" · "))}</p>` : "";
   }
 
+  function speakerBtn(text) {
+    return `<button class="speaker" data-say="${esc(text)}" aria-label="Play">${ic("speaker")}</button>`;
+  }
+
+  // The visit is drawn as one parchi: letterhead, ℞ list of medicines with 1-0-1 timings,
+  // then परहेज़ / जाँच / सलाह and the next visit circled in pen. A confirmed visit gets the red stamp.
   function renderSummary() {
     const v = current;
     const warn = $("summary-warnings");
     let w = "";
     if (v.audio_quality === "noisy" || (v.unclear_parts && v.unclear_parts.length)) {
-      w += `<div class="warning-card"><p>${esc(t("noisy_warn"))}</p>
-        ${(v.unclear_parts || []).map((u) => `<div>• ${esc(u)}</div>`).join("")}
-        <button class="mid-btn orange wide" id="btn-record-part">${esc(t("record_part"))}</button></div>`;
+      w += `<div class="warning-card"><p>${ic("alert")} ${esc(t("noisy_warn"))}</p>
+        ${(v.unclear_parts || []).map((u) => `<div class="wc-item">${esc(u)}</div>`).join("")}
+        <button class="btn btn-ink wide" id="btn-record-part">${ic("mic")} ${esc(t("record_part"))}</button></div>`;
     }
     warn.innerHTML = w;
     const partBtn = $("btn-record-part");
     if (partBtn) partBtn.addEventListener("click", () => recordCorrection("part"));
 
     const ce = editing ? 'contenteditable="true"' : "";
-    let html = "";
-    (v.medicines || []).forEach((m, i) => {
-      const pills = [];
-      if (m.dose) pills.push(`<span class="pill" ${ce} data-med="${i}" data-field="dose">${esc(m.dose)}</span>`);
-      (m.timing || []).forEach((x) => pills.push(`<span class="pill">${TIMING_ICON[x] || ""} ${esc(TIMING[lang][x] || x)}</span>`));
-      if (FOOD[lang][m.food]) pills.push(`<span class="pill">🍽️ ${esc(FOOD[lang][m.food])}</span>`);
-      const d = durationText(m); if (d) pills.push(`<span class="pill">📆 ${esc(d)}</span>`);
+    const meds = (v.medicines || []).map((m, i) => {
       let check = "";
       if (m.needs_check) {
-        check = `<div class="check-box"><p>❓ ${esc(t("med_check"))}</p>
+        check = `<div class="check-box"><p>${ic("ask")} ${esc(t("med_check"))}</p>
           ${m.options.map((o) => `<button class="chip pick" data-med="${i}" data-pick="${esc(o)}">${esc(o)}</button>`).join("")}
           <button class="chip" data-med="${i}" data-pick="__unknown">${esc(t("dont_know"))}</button></div>`;
       }
-      const body = (m.purpose_hi ? `<p class="purpose">${esc(m.purpose_hi)}</p>` : "") +
-        `<div class="pills">${pills.join("")}</div>${check}`;
-      html += cardHTML("med", "💊", `<span ${ce} data-med="${i}" data-field="name">${esc(m.name || "?")}</span>`, body,
-        m.needs_check ? t("say_med_check")(m.options.join(lang === "hi" ? " या " : " or ")) : medSpoken(m),
-        m.needs_check ? "check" : "");
-    });
-    const listCard = (kind, icon, label, arr) => arr && arr.length
-      ? cardHTML(kind, icon, esc(label), `<ul>${arr.map((x) => `<li>${esc(x)}</li>`).join("")}</ul>`, listSpoken(label, arr)) : "";
-    html += listCard("avoid", "🚫", t("avoid"), v.avoid_hi);
-    html += listCard("tests", "🧪", t("tests"), v.tests_hi);
-    html += listCard("other", "🚶", t("other"), v.other_advice_hi);
-    if (v.next_visit_hi) {
-      html += cardHTML("next", "📅", esc(t("next_visit")), `<div class="big-text">${esc(v.next_visit_hi)}</div>`,
-        `${t("next_visit")}: ${v.next_visit_hi}`);
-    }
-    $("summary-cards").innerHTML = html;
+      const say = m.needs_check ? t("say_med_check")(m.options.join(lang === "hi" ? " या " : " or ")) : medSpoken(m);
+      return `<li class="rx-item ${m.needs_check ? "check" : ""}">
+        <div class="rx-line">
+          <span class="rx-num">${i + 1}.</span>
+          <span class="rx-name" ${ce} data-med="${i}" data-field="name">${esc(m.name || "?")}</span>
+          ${showDose(m.dose) || editing ? `<span class="rx-dose" ${ce} data-med="${i}" data-field="dose">${esc(m.dose)}</span>` : ""}
+          ${speakerBtn(say)}
+        </div>
+        ${m.purpose_hi ? `<p class="purpose">${esc(m.purpose_hi)}</p>` : ""}
+        ${dosePatternHTML(m)}
+        ${medNoteHTML(m)}
+        ${check}
+      </li>`;
+    }).join("");
+
+    const section = (kind, icon, label, arr) => arr && arr.length
+      ? `<div class="px-sec ${kind}"><h4>${ic(icon)} ${esc(label)} ${speakerBtn(listSpoken(label, arr))}</h4>
+          <ul>${arr.map((x) => `<li>${esc(x)}</li>`).join("")}</ul></div>` : "";
+    const next = v.next_visit_hi
+      ? `<div class="px-next">${ic("cal")} <span>${esc(t("next_visit"))}:</span>
+          <b class="circled">${esc(v.next_visit_hi)}</b> ${speakerBtn(`${t("next_visit")}: ${v.next_visit_hi}`)}</div>` : "";
+
+    $("summary-cards").innerHTML = `<article class="parchi ${v.confirmed ? "is-checked" : ""}">
+      <header class="px-head">
+        <span class="px-rx">℞</span>
+        <div class="px-title">${esc(t("parchi_title"))}</div>
+        <div class="px-date">${esc(t("date_label"))}: <span class="hand">${esc(prettyDate(v.date))}</span>
+          ${v.source === "photo" ? `<span class="src-tag">${ic("doc")} ${esc(t("from_photo"))}</span>` : ""}
+          ${v.meta && v.meta.ms && !v.confirmed ? `<span class="src-tag speed">${esc(t("read_in")((v.meta.ms / 1000).toFixed(1)))}</span>` : ""}</div>
+      </header>
+      ${meds ? `<ol class="rx-list">${meds}</ol>` : ""}
+      ${section("avoid", "ban", t("avoid"), v.avoid_hi)}
+      ${section("tests", "flask", t("tests"), v.tests_hi)}
+      ${section("other", "heart", t("other"), v.other_advice_hi)}
+      ${next}
+      ${v.confirmed ? stampHTML(t("stamp_text"), "on-paper", v.date) : ""}
+    </article>`;
 
     $("summary-cards").querySelectorAll(".speaker").forEach((b) =>
       b.addEventListener("click", () => speak(b.dataset.say)));
@@ -506,6 +1240,7 @@
     if (current.medicines.some((m) => m.needs_check)) { await speak(t("say_pick_med")); return; }
     current.confirmed = true; mode = "saved";
     persistCurrent(); renderSummary();
+    celebrate();
     speak(t("say_saved"));
   }
 
@@ -532,19 +1267,69 @@
     await speak(t("say_consent"));
     let res;
     try {
-      res = await record({ vad: false, levelEl: $("rec-level"), timerEl: $("rec-timer") });
-    } catch { showError(t("mic_denied")); return goHome(); }
+      res = await record({ vad: false, waveEl: $("rec-wave"), timerEl: $("rec-timer"), onStart: startLiveCaptions });
+    } catch { stopLiveCaptions(); showError(t("mic_denied")); return goHome(); }
+    stopLiveCaptions();
     if (!res.heardSpeech || res.ms < 1500) { await speak(t("say_empty")); return goHome(); }
     show("screen-processing"); speak(t("say_processing"));
     const fd = new FormData(); fd.append("audio", res.blob, "visit.webm");
+    await createVisit("/api/visit", fd, "say_empty");
+  }
+
+  // Send audio or a photo, then show the new parchi for the patient to confirm.
+  async function createVisit(path, fd, emptyKey) {
     try {
-      const v = await api("/api/visit", fd);
+      const v = await api(path, fd);
       if (v.audio_quality === "empty" || (!v.medicines.length && !v.avoid_hi.length && !v.next_visit_hi && !v.tests_hi.length)) {
-        await speak(t("say_empty")); return goHome();
+        await speak(t(emptyKey)); return goHome();
       }
       visits.push(v); saveVisits();
       openVisit(v, "confirm");
     } catch (e) { handleApiError(e); goHome(); }
+  }
+
+  // A WhatsApp voice note from the doctor, or a recording made earlier.
+  async function addFromAudioFile(file) {
+    stopSpeaking();
+    if (!(await needKey())) return;
+    if (file.size > 15 * 1024 * 1024) { showError(t("file_too_big")); speak(t("file_too_big")); return; }
+    show("screen-processing"); speak(t("say_processing"));
+    const fd = new FormData(); fd.append("audio", file, file.name || "voice-note");
+    await createVisit("/api/visit", fd, "say_empty");
+  }
+
+  // A photo of the paper prescription: shown being "read" while the model works.
+  async function addFromPrescriptionPhoto(file) {
+    stopSpeaking();
+    if (!(await needKey())) return;
+    const blob = await shrinkImage(file);
+    if (blob.size > 8 * 1024 * 1024) { showError(t("file_too_big")); speak(t("file_too_big")); return; }
+    show("screen-processing");
+    const img = $("proc-photo"); img.src = URL.createObjectURL(blob);
+    $("proc-photo-wrap").classList.remove("hidden"); $("proc-writing").classList.add("hidden");
+    startProcSteps(t("proc_steps_photo"));
+    speak(t("say_reading_parchi"));
+    const fd = new FormData(); fd.append("image", blob, "prescription.jpg");
+    await createVisit("/api/visit-photo", fd, "say_not_parchi");
+  }
+
+  // Phone photos can be 5-10 MB; scale to ~1600 px so upload is quick and handwriting stays readable.
+  function shrinkImage(file) {
+    return new Promise((resolve) => {
+      const url = URL.createObjectURL(file);
+      const im = new Image();
+      im.onload = () => {
+        const scale = Math.min(1, 1600 / Math.max(im.width, im.height));
+        if (scale === 1 && file.size < 3 * 1024 * 1024) { URL.revokeObjectURL(url); return resolve(file); }
+        const c = document.createElement("canvas");
+        c.width = Math.round(im.width * scale); c.height = Math.round(im.height * scale);
+        c.getContext("2d").drawImage(im, 0, 0, c.width, c.height);
+        URL.revokeObjectURL(url);
+        c.toBlob((b) => resolve(b || file), "image/jpeg", 0.9);
+      };
+      im.onerror = () => { URL.revokeObjectURL(url); resolve(file); };
+      im.src = url;
+    });
   }
 
   // kind: "fix" (spoken correction, auto stop on silence) | "part" (re-record a doctor part, manual stop)
@@ -556,7 +1341,7 @@
     let res;
     try {
       res = await record({ vad: kind === "fix", maxMs: kind === "fix" ? 60000 : 5 * 60000,
-        levelEl: $("rec-level"), timerEl: $("rec-timer") });
+        waveEl: $("rec-wave"), timerEl: $("rec-timer") });
     } catch { showError(t("mic_denied")); return openVisit(current, mode, false); }
     if (!res.heardSpeech) { await speak(t("say_empty")); return openVisit(current, mode, false); }
     show("screen-processing"); speak(t("say_processing"));
@@ -602,13 +1387,12 @@
     if (!(await needKey())) return;
     stopSpeaking();
     askBusy = true;
-    $("btn-ask-mic").classList.add("on"); $("ask-mic-icon").textContent = "⏹️";
+    $("btn-ask-mic").classList.add("on"); $("ask-mic-icon").innerHTML = '<use href="#i-stop"/>';
     $("ask-status").textContent = t("ask_listening");
     let res;
-    try { res = await record({ vad: true, maxMs: 40000, levelEl: $("ask-level") }); }
+    try { res = await record({ vad: true, maxMs: 40000, waveEl: $("ask-wave") }); }
     catch { showError(t("mic_denied")); }
-    $("btn-ask-mic").classList.remove("on"); $("ask-mic-icon").textContent = "🎙️";
-    $("ask-level").style.width = "0";
+    $("btn-ask-mic").classList.remove("on"); $("ask-mic-icon").innerHTML = '<use href="#i-mic"/>';
     askBusy = false;
     if (!res) { $("ask-status").textContent = ""; return; }
     if (!res.heardSpeech) { $("ask-status").textContent = ""; await speak(t("say_empty")); return; }
@@ -649,7 +1433,11 @@
 
   function handleApiError(e) {
     if (e.code === "key_not_set") { keySet = false; renderKeyBanner(); speak(t("say_key")); showError(t("key_banner")); }
-    else { showError(t("server_error") + (e.message ? " (" + e.message.slice(0, 120) + ")" : "")); speak(t("server_error")); }
+    else {
+      // Technical details go to the console, not to an elderly user's screen.
+      if (e.message) console.warn("API error:", e.message);
+      showError(t("server_error")); speak(t("server_error"));
+    }
   }
 
   // ---------- share ----------
@@ -673,7 +1461,16 @@
     lang = lang === "hi" ? "en" : "hi"; store.set(LS_LANG, lang); applyLang();
     if (!$("screen-summary").classList.contains("hidden") && current) renderSummary(); else renderHome();
   });
-  $("btn-record").addEventListener("click", startDoctorRecording);
+  $("btn-record").addEventListener("click", () => { closeSheet(); startDoctorRecording(); });
+  $("btn-new").addEventListener("click", openSheet);
+  $("btn-parchis").addEventListener("click", () => { stopSpeaking(); renderHome(); show("screen-parchis"); });
+  document.querySelector('.tab[data-tab="screen-home"]').addEventListener("click", goHome);
+  $("sheet").addEventListener("click", (e) => { if (e.target.closest("[data-close]")) closeSheet(); });
+  $("now-card").addEventListener("click", (e) => {
+    if (e.target.closest('[data-act="new"]')) return openSheet();
+    const sp = e.target.closest(".speaker"); if (sp) return speak(sp.dataset.say);
+    onTodayClick(e);
+  });
   $("btn-stop").addEventListener("click", () => record.stop && record.stop());
   $("btn-ask").addEventListener("click", openAsk);
   $("btn-ask-this").addEventListener("click", openAsk);
@@ -691,6 +1488,27 @@
     visits = visits.filter((x) => x.id !== current.id); saveVisits(); goHome();
   });
   $("btn-ask-mic").addEventListener("click", askByVoice);
+  $("today-box").addEventListener("click", onTodayClick);
+  $("btn-scan").addEventListener("click", openScan);
+  const onPick = (id, fn) => $(id).addEventListener("change", (e) => {
+    closeSheet();
+    const f = e.target.files && e.target.files[0];
+    e.target.value = "";
+    if (f) fn(f);
+  });
+  onPick("presc-file", addFromPrescriptionPhoto);
+  document.querySelectorAll("[data-demo]").forEach((b) => b.addEventListener("click", () => runDemo(b.dataset.demo)));
+  loadBenchmark();
+  observeReveals();
+  onPick("audio-file", addFromAudioFile);
+  $("btn-shutter").addEventListener("click", onShutter);
+  $("scan-file").addEventListener("change", (e) => {
+    const f = e.target.files && e.target.files[0];
+    e.target.value = "";
+    if (f) sendScan(f);
+  });
+  $("scan-result").addEventListener("click", onScanResultClick);
+  $("speaking-bar").addEventListener("click", stopSpeaking);
   $("btn-replay").addEventListener("click", () => speak(lastAnswer));
   $("btn-clarify-med").addEventListener("click", () => sendQuestion({ text: t("clarify_med_q") }));
   $("btn-clarify-visit").addEventListener("click", () => sendQuestion({ text: t("clarify_visit_q") }));
@@ -702,6 +1520,7 @@
   document.querySelectorAll(".examples .chip").forEach((b) =>
     b.addEventListener("click", () => sendQuestion({ text: b.dataset.q })));
 
+  document.querySelector('.tab[data-tab="screen-home"]').classList.add("on");
   seedSample();
   applyLang();
   renderHome();

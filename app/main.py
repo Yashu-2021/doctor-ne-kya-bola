@@ -2,15 +2,18 @@
 
 Endpoints
   GET  /api/health   -> is the Gemini key set?
-  POST /api/visit    -> doctor's audio  -> structured visit (medicines, avoid, tests, next visit)
+  POST /api/visit    -> doctor's audio (recorded live or an uploaded voice note) -> structured visit
+  POST /api/visit-photo -> photo of a paper prescription -> structured visit
   POST /api/correct  -> patient's spoken correction / re-recorded part -> updated visit
   POST /api/ask      -> patient's spoken question + saved visits -> short answer
+  POST /api/scan     -> photo of a medicine strip + saved medicine names -> which one it is
 
 All visits are stored on the user's phone (browser localStorage), not on the server.
 """
 
 import datetime as dt
 import json
+import time
 import uuid
 from pathlib import Path
 
@@ -19,12 +22,21 @@ from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
 from . import gemini
-from .medicines import match_medicine
+from .medicines import MEDICINES, match_medicine
 from .prompts import (ASK_PROMPT, ASK_SCHEMA, CORRECT_PROMPT, LANG_RULES,
-                      VISIT_PROMPT, VISIT_SCHEMA)
+                      PHOTO_VISIT_PROMPT, SCAN_PROMPT, SCAN_SCHEMA, VISIT_PROMPT, VISIT_SCHEMA)
 
 STATIC = Path(__file__).resolve().parent.parent / "static"
 MAX_AUDIO_BYTES = 15 * 1024 * 1024
+MAX_IMAGE_BYTES = 8 * 1024 * 1024
+
+# Spelling hint for the model: common Indian medicine names. Speech models often mishear an English
+# drug name inside a Hindi sentence ("pan forty" -> "Tenpa"); knowing the real names fixes most of that.
+VOCAB_HINT = (
+    "\n\nCommon medicine names in Indian clinics, to help you spell what you hear or read. "
+    "Do NOT add a medicine just because it is in this list; only what the doctor actually said or wrote:\n"
+    + ", ".join(MEDICINES)
+)
 
 app = FastAPI(title="Doctor Ne Kya Bola")
 
@@ -74,6 +86,7 @@ def postprocess_visit(raw: dict, keep: dict | None = None) -> dict:
         "next_visit_days": raw.get("next_visit_days"),
         "unclear_parts": raw.get("unclear_parts", []),
         "confirmed": False,
+        "meta": raw.get("meta"),
     }
 
 
@@ -95,9 +108,15 @@ def visit_for_model(v: dict) -> dict:
     }
 
 
-async def call_model(prompt, schema, audio=None, text=None):
+async def call_model(prompt, schema, audio=None, text=None, image=None, image_mime="image/jpeg", accurate=False):
+    """Call the model and attach meta = {model, ms} so the demo can show what ran and how fast."""
+    started = time.perf_counter()
     try:
-        return await gemini.generate_json(prompt, schema, audio=audio, text=text), None
+        raw = await gemini.generate_json(prompt, schema, audio=audio, text=text,
+                                         image=image, image_mime=image_mime, accurate=accurate)
+        raw["meta"] = {"model": raw.pop("_model", gemini.model_name(accurate)),
+                       "ms": round((time.perf_counter() - started) * 1000)}
+        return raw, None
     except gemini.KeyNotSet:
         return None, err("key_not_set", "GEMINI_API_KEY is not set. Add it to .env and restart.", 503)
     except gemini.GeminiError as e:
@@ -106,7 +125,8 @@ async def call_model(prompt, schema, audio=None, text=None):
 
 @app.get("/api/health")
 def health():
-    return {"ok": True, "key_set": bool(gemini.api_key()), "model": gemini.model_name()}
+    return {"ok": True, "key_set": bool(gemini.api_key()),
+            "model": gemini.model_name(), "model_accurate": gemini.model_name(accurate=True)}
 
 
 @app.post("/api/visit")
@@ -118,10 +138,27 @@ async def new_visit(audio: UploadFile = File(...)):
     if not raw_audio:
         return err("empty_audio", "No audio received.", 400)
 
-    raw, e = await call_model(VISIT_PROMPT, VISIT_SCHEMA, audio=raw_audio)
+    raw, e = await call_model(VISIT_PROMPT + VOCAB_HINT, VISIT_SCHEMA, audio=raw_audio, accurate=True)
     if e:
         return e
     return postprocess_visit(raw)
+
+
+@app.post("/api/visit-photo")
+async def visit_from_photo(image: UploadFile = File(...)):
+    """Read a photo of a paper prescription (often handwritten) into the same visit structure."""
+    raw_image = await image.read()
+    if not raw_image:
+        return err("empty_image", "No photo received.", 400)
+    if len(raw_image) > MAX_IMAGE_BYTES:
+        return err("image_too_large", "Photo is too large.", 413)
+    mime = image.content_type if (image.content_type or "").startswith("image/") else "image/jpeg"
+    raw, e = await call_model(PHOTO_VISIT_PROMPT + VOCAB_HINT, VISIT_SCHEMA, image=raw_image, image_mime=mime)
+    if e:
+        return e
+    visit = postprocess_visit(raw)
+    visit["source"] = "photo"
+    return visit
 
 
 @app.post("/api/correct")
@@ -135,8 +172,8 @@ async def correct_visit(visit: str = Form(...), audio: UploadFile | None = File(
     if not raw_audio and not text:
         return err("empty_audio", "No audio received.", 400)
 
-    prompt = CORRECT_PROMPT.format(visit_json=json.dumps(visit_for_model(current), ensure_ascii=False))
-    raw, e = await call_model(prompt, VISIT_SCHEMA, audio=raw_audio, text=text)
+    prompt = CORRECT_PROMPT.format(visit_json=json.dumps(visit_for_model(current), ensure_ascii=False)) + VOCAB_HINT
+    raw, e = await call_model(prompt, VISIT_SCHEMA, audio=raw_audio, text=text, accurate=bool(raw_audio))
     if e:
         return e
     return postprocess_visit(raw, keep=current)
@@ -165,6 +202,41 @@ async def ask(visits: str = Form(...), lang: str = Form("hi"),
     if e:
         return e
     return raw
+
+
+@app.get("/api/medicines")
+def medicines():
+    """Known medicine names, used by the browser to highlight names in live captions."""
+    return {"names": MEDICINES}
+
+
+@app.post("/api/scan")
+async def scan(names: str = Form(...), image: UploadFile = File(...)):
+    """Which saved medicine is this pack? The browser builds the spoken answer from the saved visit,
+    so the timing always comes from the doctor's instructions, never from the model."""
+    try:
+        saved_names = [str(n) for n in json.loads(names) if str(n).strip()]
+    except (json.JSONDecodeError, TypeError):
+        return err("bad_input", "Bad medicine list.", 400)
+    raw_image = await image.read()
+    if not raw_image:
+        return err("empty_image", "No photo received.", 400)
+    if len(raw_image) > MAX_IMAGE_BYTES:
+        return err("image_too_large", "Photo is too large.", 413)
+    mime = image.content_type if (image.content_type or "").startswith("image/") else "image/jpeg"
+
+    prompt = SCAN_PROMPT.format(names_json=json.dumps(saved_names, ensure_ascii=False))
+    raw, e = await call_model(prompt, SCAN_SCHEMA, image=raw_image, image_mime=mime)
+    if e:
+        return e
+    # Only accept a match that really is one of the saved names (case-insensitive).
+    by_lower = {n.lower(): n for n in saved_names}
+    matched = by_lower.get((raw.get("matched_name") or "").strip().lower(), "")
+    status = raw.get("status", "unreadable")
+    if status == "matched" and not matched:
+        status = "not_in_visit" if raw.get("read_name") else "unreadable"
+    return {"status": status, "matched_name": matched if status == "matched" else "", "meta": raw.get("meta"),
+            "read_name": raw.get("read_name", ""), "read_strength": raw.get("read_strength", "")}
 
 
 app.mount("/static", StaticFiles(directory=STATIC), name="static")

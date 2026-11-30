@@ -2,85 +2,258 @@
 <html lang="hi">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1" />
-  <meta name="theme-color" content="#fff7ed" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#f7f3ea" />
   <title>Doctor Ne Kya Bola</title>
-  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🩺</text></svg>" />
-  <link rel="stylesheet" href="/static/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23c23b22'/><text x='50' y='74' font-size='66' text-anchor='middle' fill='white' font-family='serif'>℞</text></svg>" />
+  <!-- Mukta: clear Devanagari + Latin. Tiro Devanagari: printed letterhead. Kalam: the doctor's handwriting. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Mukta:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi&display=swap" />
+  <!-- Bump ?v= whenever style.css or app.js changes, so browsers don't use an old cached copy. -->
+  <link rel="stylesheet" href="/static/style.css?v=31" />
 </head>
 <body>
+  <!-- Line icons (one sprite, used as <svg><use href="#i-name"/></svg>) -->
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4M8 22h8"/></symbol>
+      <symbol id="i-ask" viewBox="0 0 24 24"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.1A8.5 8.5 0 1 1 21 12z"/><path d="M9.6 9.3a2.5 2.5 0 0 1 4.8.9c0 1.7-2.4 2.3-2.4 2.3M12 15.6h.01"/></symbol>
+      <symbol id="i-camera" viewBox="0 0 24 24"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3.5"/></symbol>
+      <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+      <symbol id="i-noon" viewBox="0 0 24 24"><path d="M12 2v2M4.9 4.9l1.4 1.4M20 12h2M19.1 4.9l-1.4 1.4"/><path d="M15.9 13A4 4 0 0 0 8.3 9.6"/><path d="M13 22H7a5 5 0 1 1 4.9-6H13a3 3 0 0 1 0 6z"/></symbol>
+      <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9z"/></symbol>
+      <symbol id="i-sos" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 7v6M12 16.5h.01"/></symbol>
+      <symbol id="i-pill" viewBox="0 0 24 24"><path d="M10.5 20.5a5 5 0 0 1-7-7l10-10a5 5 0 0 1 7 7z"/><path d="M8.5 8.5l7 7"/></symbol>
+      <symbol id="i-speaker" viewBox="0 0 24 24"><path d="M11 5L6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></symbol>
+      <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6L6 18M6 6l12 12"/></symbol>
+      <symbol id="i-pen" viewBox="0 0 24 24"><path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5z"/></symbol>
+      <symbol id="i-share" viewBox="0 0 24 24"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13"/></symbol>
+      <symbol id="i-stop" viewBox="0 0 24 24"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
+      <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+      <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M4.9 4.9l14.2 14.2"/></symbol>
+      <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3"/><path d="M7 15h10"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4l13 8-13 8z"/></symbol>
+      <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 18l6-6-6-6"/></symbol>
+      <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+      <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12h2M6 8v8M10 5v14M14 9v6M18 7v10M22 12h-2"/></symbol>
+      <symbol id="i-redo" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-list" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8.5 13.5l2 2 4-4"/></symbol>
+      <symbol id="i-scanpill" viewBox="0 0 24 24"><path d="M3 7V5a2 2 0 0 1 2-2h2M17 3h2a2 2 0 0 1 2 2v2M21 17v2a2 2 0 0 1-2 2h-2M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M10 15.5a2.5 2.5 0 0 1-3.5-3.5l4-4a2.5 2.5 0 0 1 3.5 3.5z"/><path d="M8.5 10l3.5 3.5"/></symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    </defs>
+  </svg>
+
+  <!-- ================= LANDING (laptop / projector only; phones go straight to the app) ================= -->
+  <div class="landing" id="landing">
+    <header class="ld-nav">
+      <div class="ld-brand"><span class="rx-mark sm" aria-hidden="true">℞</span> Doctor Ne Kya Bola</div>
+      <nav class="ld-links">
+        <a href="#how">How it works</a><a href="#proof">Accuracy</a><a href="#safety">Safety</a>
+        <a href="#demo" class="ld-cta-sm">Live demo</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="hero-kicker reveal">Voice-first · Hindi · for elderly patients in Bharat</p>
+        <h1 class="hero-h1 reveal">पर्ची पढ़ नहीं पाते?<br><em>अब सुन लीजिए।</em></h1>
+        <p class="hero-sub reveal">The doctor speaks fast and writes faster. The app listens to the doctor, reads the handwriting, and turns it into a parchi that grandparents can <b>hear</b>, <b>confirm by voice</b> and <b>ask about</b> at home.</p>
+        <div class="hero-ctas reveal">
+          <a href="#demo" class="hero-btn">Try the live demo</a>
+          <a href="#how" class="hero-link">How it works →</a>
+        </div>
+      </div>
+
+      <!-- messy parchi → scan → clean digital parchi (loops) -->
+      <div class="morph" aria-hidden="true">
+        <div class="morph-photo">
+          <img src="/static/demo/prescription.jpg" alt="" />
+          <div class="morph-beam"></div>
+        </div>
+        <div class="morph-flow"><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="morph-card">
+          <div class="mc-head"><span class="mc-rx">℞</span><div><b>डॉक्टर की पर्ची</b><small>फ़ोटो से पढ़ी · 2.2 s</small></div></div>
+          <div class="mc-row" style="--d:0"><b>Telma 40</b><span class="mc-p"><i class="on">1</i>—<i>0</i>—<i>0</i></span></div>
+          <div class="mc-row" style="--d:1"><b>Glycomet GP 1</b><span class="mc-p"><i class="on">1</i>—<i>0</i>—<i class="on">1</i></span><small>खाने के बाद · लगातार</small></div>
+          <div class="mc-row" style="--d:2"><b>Pan 40</b><span class="mc-p"><i class="on">1</i>—<i>0</i>—<i>0</i></span><small>खाने से पहले · 15 दिन</small></div>
+          <div class="mc-row" style="--d:3"><b>Dolo 650</b><span class="mc-sos">ज़रूरत पर (बुखार)</span></div>
+          <div class="mc-next" style="--d:4">दोबारा दिखाना: <span>15 दिन बाद</span></div>
+          <div class="mc-stamp"><span>✓</span><b>जाँचा</b></div>
+          <div class="mc-voice"><span class="eq"><i></i><i></i><i></i><i></i></span> “Telma 40, सुबह…”</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true"><div class="marquee-track">
+      <span>subah khaane ke baad</span><span>1-0-1</span><span>khaali pet</span><span>SOS</span><span>raat ko sote waqt</span><span>15 din baad dikhana</span><span>BD · PC</span><span>namak kam</span><span>cont.</span><span>dopahar ko</span><span>x 5 days</span><span>mithai band</span>
+      <span>subah khaane ke baad</span><span>1-0-1</span><span>khaali pet</span><span>SOS</span><span>raat ko sote waqt</span><span>15 din baad dikhana</span><span>BD · PC</span><span>namak kam</span><span>cont.</span><span>dopahar ko</span><span>x 5 days</span><span>mithai band</span>
+    </div></div>
+
+    <section class="ld-sec" id="how">
+      <p class="ld-kicker reveal">How it works</p>
+      <h2 class="ld-h2 reveal">Three ways in. One clear parchi. Always by voice.</h2>
+      <div class="how-grid">
+        <article class="how-card reveal" style="--i:0">
+          <span class="how-n">01</span>
+          <div class="how-ic"><svg class="ic"><use href="#i-mic"/></svg><svg class="ic"><use href="#i-doc"/></svg><svg class="ic"><use href="#i-wave"/></svg></div>
+          <h3>Capture what the doctor said</h3>
+          <p>Record at the clinic, photograph the handwritten parchi, or upload the doctor's WhatsApp voice note.</p>
+        </article>
+        <article class="how-card reveal" style="--i:1">
+          <span class="how-n">02</span>
+          <div class="how-ic big">1 — 0 — 1</div>
+          <h3>Turned into a parchi you can read</h3>
+          <p>Medicines, morning/noon/night, before or after food, what to avoid, tests, next visit. Read aloud in Hindi. The patient says <i>“haan”</i> to confirm.</p>
+        </article>
+        <article class="how-card reveal" style="--i:2">
+          <span class="how-n">03</span>
+          <div class="how-ic"><svg class="ic"><use href="#i-ask"/></svg><svg class="ic"><use href="#i-scanpill"/></svg></div>
+          <h3>Ask anytime, show any strip</h3>
+          <p><i>“Khaane se pehle kaunsi goli thi?”</i> answered in one sentence. Hold up a strip and hear when to take it.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="ld-sec proof" id="proof">
+      <p class="ld-kicker reveal">Measured, not claimed</p>
+      <h2 class="ld-h2 reveal">Tested on noisy Hinglish audio and real-world handwriting styles.</h2>
+      <div class="proof-grid" id="proof-grid"></div>
+      <p class="proof-note reveal" id="proof-note"></p>
+    </section>
+
+    <section class="ld-sec" id="safety">
+      <p class="ld-kicker reveal">Built to be safe</p>
+      <h2 class="ld-h2 reveal">It never plays doctor.</h2>
+      <div class="safe-grid">
+        <div class="safe reveal" style="--i:0"><svg class="ic"><use href="#i-ban"/></svg><b>No medical advice of its own</b><p>Only answers from what this doctor said. “BP ki goli double kar doon?” → “Doctor se poochiye.”</p></div>
+        <div class="safe reveal" style="--i:1"><svg class="ic"><use href="#i-ask"/></svg><b>Never guesses a medicine</b><p>An unclear name is shown with <i>“Kya ye dawai thi?”</i> and choices, never silently corrected.</p></div>
+        <div class="safe reveal" style="--i:2"><svg class="ic"><use href="#i-lock"/></svg><b>Stays on the phone</b><p>Parchis live in the phone's own storage. Audio is only sent to be understood.</p></div>
+      </div>
+    </section>
+
+    <div class="demo-head" id="demo">
+      <p class="ld-kicker reveal">Live demo</p>
+      <h2 class="ld-h2 reveal">Try it. Every click is a real request.</h2>
+    </div>
+  </div>
+
+  <div class="stage">
+  <!-- Demo panel: next to the phone on laptops / projectors only -->
+  <aside class="pitch" aria-label="About this demo">
+
+    <div class="bench" id="bench-card"><div class="bench-row" id="bench"></div><p class="pitch-note" id="bench-note"></p></div>
+
+    <h2 class="pitch-h2">Try it, one click each</h2>
+    <div class="demo-list">
+      <button class="demo-btn" data-demo="audio"><span class="demo-ic"><svg class="ic"><use href="#i-wave"/></svg></span><span class="demo-tx"><b>Doctor speaking in a noisy clinic</b><small>Hinglish voice note, 3 medicines</small></span><svg class="ic demo-go"><use href="#i-arrow"/></svg></button>
+      <button class="demo-btn" data-demo="photo"><span class="demo-ic"><svg class="ic"><use href="#i-doc"/></svg></span><span class="demo-tx"><b>Handwritten prescription</b><small>1-0-1, AC/PC, SOS shorthand</small></span><svg class="ic demo-go"><use href="#i-arrow"/></svg></button>
+      <button class="demo-btn" data-demo="strip"><span class="demo-ic"><svg class="ic"><use href="#i-scanpill"/></svg></span><span class="demo-tx"><b>Which medicine is this strip?</b><small>Brand “Amlokind-5” → doctor's Amlodipine</small></span><svg class="ic demo-go"><use href="#i-arrow"/></svg></button>
+      <button class="demo-btn" data-demo="ask"><span class="demo-ic"><svg class="ic"><use href="#i-ask"/></svg></span><span class="demo-tx"><b>An unsafe question</b><small>“Kya main Crocin le sakti hoon?” → refused</small></span><svg class="ic demo-go"><use href="#i-arrow"/></svg></button>
+    </div>
+
+    <h2 class="pitch-h2">Under the hood <span class="live-pill"><span class="live-dot"></span> live</span></h2>
+    <ol class="runlog" id="runlog"><li class="runlog-empty">Each request shows here: what ran, which model, how long, what it found.</li></ol>
+  </aside>
+
+  <div class="device"><div class="device-screen" id="screen-root">
   <div class="app">
     <header class="topbar">
       <button class="brand" id="go-home" aria-label="Home">
-        <span class="brand-icon">🩺</span>
-        <span class="brand-text">Doctor Ne Kya Bola</span>
+        <span class="rx-mark" aria-hidden="true">℞</span>
+        <span class="brand-hi">डॉक्टर ने क्या बोला</span>
       </button>
-      <button class="lang" id="lang-toggle" aria-label="Language">हिं / EN</button>
+      <button class="lang" id="lang-toggle" aria-label="Change language / भाषा बदलें">
+        <span class="lang-opt" data-l="hi">हिं</span><span class="lang-opt" data-l="en">EN</span>
+      </button>
     </header>
 
     <div class="banner warn hidden" id="key-banner"></div>
     <div class="banner err hidden" id="error-banner"></div>
 
-    <!-- HOME -->
+    <!-- HOME: what to take now -->
     <section class="screen" id="screen-home">
-      <button class="big-btn red" id="btn-record">
-        <span class="big-icon">🎙️</span>
-        <span class="big-label" data-t="record_btn"></span>
-      </button>
-      <button class="big-btn green" id="btn-ask">
-        <span class="big-icon">❓</span>
-        <span class="big-label" data-t="ask_btn"></span>
-      </button>
+      <div class="greet">
+        <p class="greet-date" id="greet-date"></p>
+        <h1 class="greet-h" id="greet-h"></h1>
+      </div>
+      <div id="now-card" class="now-card"></div>
+      <div id="today-box" class="today hidden"></div>
+      <p class="privacy"><svg class="ic"><use href="#i-lock"/></svg> <span data-t="privacy_note"></span></p>
+    </section>
 
-      <h2 class="section-title"><span>🗓️</span> <span data-t="past_visits"></span></h2>
+    <!-- ALL PARCHIS -->
+    <section class="screen hidden" id="screen-parchis">
+      <h2 class="page-title" data-t="past_visits"></h2>
       <div id="visit-list" class="visit-list"></div>
     </section>
 
     <!-- RECORDING -->
     <section class="screen hidden" id="screen-recording">
       <p class="hint" id="rec-hint"></p>
-      <div class="pulse"><span>🎙️</span></div>
+      <div class="rec-orb"><svg class="ic"><use href="#i-mic"/></svg></div>
       <div class="timer" id="rec-timer">00:00</div>
-      <div class="level"><div class="level-bar" id="rec-level"></div></div>
-      <button class="big-btn dark" id="btn-stop">
-        <span class="big-icon">⏹️</span>
-        <span class="big-label" data-t="stop"></span>
+      <canvas class="wave" id="rec-wave" width="440" height="90" aria-hidden="true"></canvas>
+      <div class="live hidden" id="live-box">
+        <div class="live-head"><span class="live-dot"></span> <span data-t="live_caption"></span></div>
+        <div class="live-meds" id="live-meds"></div>
+        <p class="live-text" id="live-text"></p>
+      </div>
+      <button class="act act-stop" id="btn-stop">
+        <span class="act-icon"><svg class="ic"><use href="#i-stop"/></svg></span>
+        <span class="act-label" data-t="stop"></span>
       </button>
     </section>
 
-    <!-- PROCESSING -->
+    <!-- PROCESSING: the app "writes" the parchi -->
     <section class="screen hidden" id="screen-processing">
-      <div class="spinner"></div>
+      <div class="proc-photo hidden" id="proc-photo-wrap">
+        <img id="proc-photo" alt="" />
+        <div class="vf-laser"></div>
+      </div>
+      <svg class="writing" id="proc-writing" viewBox="0 0 300 90" aria-hidden="true">
+        <path d="M10 60 C 30 20, 45 20, 52 55 S 75 80, 85 45 S 110 15, 120 50 S 140 75, 155 40 S 185 20, 195 55 S 220 70, 235 40 S 265 30, 290 50" />
+      </svg>
       <p class="hint big" data-t="processing"></p>
+      <ol class="proc-steps" id="proc-steps"></ol>
     </section>
 
-    <!-- SUMMARY -->
+    <!-- SUMMARY: the visit as a clean parchi -->
     <section class="screen hidden" id="screen-summary">
       <div id="summary-warnings"></div>
       <div id="summary-cards"></div>
 
       <div id="confirm-box" class="confirm-box hidden">
         <p class="confirm-q" data-t="is_it_right"></p>
-        <p class="listen-note hidden" id="yesno-listening">🎧 <span data-t="listening_yesno"></span></p>
+        <p class="listen-note hidden" id="yesno-listening"><span class="live-dot"></span> <span data-t="listening_yesno"></span></p>
         <div class="row">
-          <button class="mid-btn green" id="btn-yes">✅ <span data-t="yes"></span></button>
-          <button class="mid-btn red" id="btn-no">❌ <span data-t="no"></span></button>
+          <button class="btn btn-yes" id="btn-yes"><svg class="ic"><use href="#i-check"/></svg> <span data-t="yes"></span></button>
+          <button class="btn btn-no" id="btn-no"><svg class="ic"><use href="#i-x"/></svg> <span data-t="no"></span></button>
         </div>
       </div>
 
       <div id="fix-box" class="confirm-box hidden">
         <p class="confirm-q" data-t="what_wrong"></p>
         <div class="row">
-          <button class="mid-btn orange" id="btn-fix-voice">🎙️ <span data-t="fix_voice"></span></button>
-          <button class="mid-btn grey" id="btn-fix-edit">✏️ <span data-t="fix_edit"></span></button>
+          <button class="btn btn-ink" id="btn-fix-voice"><svg class="ic"><use href="#i-mic"/></svg> <span data-t="fix_voice"></span></button>
+          <button class="btn btn-ghost" id="btn-fix-edit"><svg class="ic"><use href="#i-pen"/></svg> <span data-t="fix_edit"></span></button>
         </div>
-        <button class="mid-btn green wide hidden" id="btn-edit-done">💾 <span data-t="save_changes"></span></button>
+        <button class="btn btn-yes wide hidden" id="btn-edit-done"><svg class="ic"><use href="#i-check"/></svg> <span data-t="save_changes"></span></button>
       </div>
 
       <div id="saved-actions" class="saved-actions hidden">
-        <button class="mid-btn green wide" id="btn-ask-this">❓ <span data-t="ask_btn"></span></button>
-        <button class="mid-btn wa wide" id="btn-share">📲 <span data-t="share_family"></span></button>
-        <button class="mid-btn grey wide" id="btn-play-all">🔊 <span data-t="play_all"></span></button>
+        <button class="btn btn-ask wide" id="btn-ask-this"><svg class="ic"><use href="#i-ask"/></svg> <span data-t="ask_btn"></span></button>
+        <div class="row">
+          <button class="btn btn-wa" id="btn-share"><svg class="ic"><use href="#i-share"/></svg> <span data-t="share_family"></span></button>
+          <button class="btn btn-ghost" id="btn-play-all"><svg class="ic"><use href="#i-play"/></svg> <span data-t="play_all"></span></button>
+        </div>
         <button class="link-btn" id="btn-delete" data-t="delete_visit"></button>
       </div>
 
@@ -90,25 +263,44 @@
       </details>
     </section>
 
+    <!-- SCAN A MEDICINE -->
+    <section class="screen hidden" id="screen-scan">
+      <p class="hint big" data-t="scan_hint"></p>
+      <div class="viewfinder" id="viewfinder">
+        <video id="scan-video" playsinline muted></video>
+        <img id="scan-photo" class="hidden" alt="" />
+        <div class="vf-corners"><i></i><i></i><i></i><i></i></div>
+        <div class="vf-laser"></div>
+        <div class="vf-msg hidden" id="vf-msg"></div>
+      </div>
+      <button class="shutter" id="btn-shutter" aria-label="Take photo"><span></span></button>
+      <label class="link-btn upload-link">
+        <span data-t="scan_upload"></span>
+        <input type="file" accept="image/*" capture="environment" id="scan-file" hidden />
+      </label>
+
+      <div id="scan-result" class="scan-result hidden"></div>
+    </section>
+
     <!-- ASK -->
     <section class="screen hidden" id="screen-ask">
       <p class="hint big" data-t="ask_hint"></p>
       <button class="mic-circle" id="btn-ask-mic" aria-label="Ask">
-        <span id="ask-mic-icon">🎙️</span>
+        <svg class="ic" id="ask-mic-icon"><use href="#i-mic"/></svg>
       </button>
       <p class="hint" id="ask-status"></p>
-      <div class="level"><div class="level-bar" id="ask-level"></div></div>
+      <canvas class="wave" id="ask-wave" width="440" height="70" aria-hidden="true"></canvas>
 
       <div id="ask-result" class="answer hidden">
         <p class="q" id="ask-question"></p>
         <p class="a" id="ask-answer"></p>
-        <button class="speaker" id="btn-replay" aria-label="Play">🔊</button>
+        <button class="speaker" id="btn-replay" aria-label="Play"><svg class="ic"><use href="#i-speaker"/></svg></button>
       </div>
 
       <div id="clarify-box" class="hidden">
         <div class="row">
-          <button class="mid-btn orange" id="btn-clarify-med">💊 <span data-t="about_medicine"></span></button>
-          <button class="mid-btn orange" id="btn-clarify-visit">📅 <span data-t="about_next_visit"></span></button>
+          <button class="btn btn-ink" id="btn-clarify-med"><svg class="ic"><use href="#i-pill"/></svg> <span data-t="about_medicine"></span></button>
+          <button class="btn btn-ink" id="btn-clarify-visit"><svg class="ic"><use href="#i-cal"/></svg> <span data-t="about_next_visit"></span></button>
         </div>
       </div>
 
@@ -116,7 +308,7 @@
         <summary data-t="type_instead"></summary>
         <form id="ask-form" class="row">
           <input id="ask-input" type="text" autocomplete="off" />
-          <button class="mid-btn green" type="submit" data-t="send"></button>
+          <button class="btn btn-ask" type="submit" data-t="send"></button>
         </form>
       </details>
 
@@ -127,8 +319,52 @@
         <button class="chip" data-q="Kya main chai pi sakta hoon?">“Kya main chai pi sakta hoon?”</button>
       </div>
     </section>
+
+  </div><!-- /app -->
+
+  <!-- Bottom navigation, like the apps people already use -->
+  <nav class="tabbar" id="tabbar" aria-label="Main">
+    <button class="tab" data-tab="screen-home"><svg class="ic"><use href="#i-home"/></svg><span data-t="tab_today"></span></button>
+    <button class="tab" id="btn-ask" data-tab="screen-ask"><svg class="ic"><use href="#i-ask"/></svg><span data-t="ask_btn"></span></button>
+    <button class="tab tab-new" id="btn-new"><span class="tab-new-dot"><svg class="ic"><use href="#i-plus"/></svg></span><span data-t="tab_new"></span></button>
+    <button class="tab" id="btn-scan" data-tab="screen-scan"><svg class="ic"><use href="#i-scanpill"/></svg><span data-t="tab_scan"></span></button>
+    <button class="tab" id="btn-parchis" data-tab="screen-parchis"><svg class="ic"><use href="#i-list"/></svg><span data-t="tab_parchis"></span></button>
+  </nav>
+
+  <!-- "New parchi" sheet: the three ways in -->
+  <div class="sheet-wrap hidden" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+    <div class="sheet-backdrop" data-close></div>
+    <div class="sheet">
+      <div class="sheet-grip" data-close></div>
+      <h3 id="sheet-title" data-t="sheet_title"></h3>
+      <button class="sheet-opt primary" id="btn-record">
+        <span class="so-ic"><svg class="ic"><use href="#i-mic"/></svg></span>
+        <span class="so-tx"><b data-t="record_btn"></b><small data-t="record_sub"></small></span>
+      </button>
+      <label class="sheet-opt">
+        <span class="so-ic"><svg class="ic"><use href="#i-doc"/></svg></span>
+        <span class="so-tx"><b data-t="add_photo"></b><small data-t="add_photo_sub"></small></span>
+        <input type="file" accept="image/*" id="presc-file" hidden />
+      </label>
+      <label class="sheet-opt">
+        <span class="so-ic"><svg class="ic"><use href="#i-wave"/></svg></span>
+        <span class="so-tx"><b data-t="add_audio"></b><small data-t="add_audio_sub"></small></span>
+        <input type="file" accept="audio/*,.opus,.ogg,.m4a,.mp3,.wav,.aac,.amr,.webm" id="audio-file" hidden />
+      </label>
+    </div>
   </div>
 
-  <script src="/static/app.js"></script>
+  <!-- Shown while the app is talking; tap to stop -->
+  <button class="speaking-bar" id="speaking-bar" aria-label="Stop speaking">
+    <span class="eq"><i></i><i></i><i></i><i></i></span>
+    <span data-t="tap_to_stop"></span>
+  </button>
+
+  <!-- Rubber stamp shown when a visit is confirmed -->
+  <div id="celebrate" class="celebrate hidden" aria-hidden="true"></div>
+  </div></div><!-- /device -->
+  </div><!-- /stage -->
+
+  <script src="/static/app.js?v=30"></script>
 </body>
 </html>
