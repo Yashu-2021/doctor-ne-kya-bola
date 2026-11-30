@@ -886,3 +886,8 @@ a.btn { text-decoration: none; }
 .sky-cloud.c2 { top: 92px; left: 70%; }
 /* Accuracy numbers are kept in eval/ and the README, not shown on the page. */
 #proof, #bench-card { display: none !important; }
+@media (min-width: 1024px) {
+  .demo-item { display: flex; flex-direction: column; gap: 4px; }
+  .demo-sample { align-self: flex-start; margin-left: 14px; font-size: 13px; font-weight: 600; color: var(--pen); text-decoration: underline; text-underline-offset: 3px; }
+  .demo-sample:hover { color: var(--stamp); }
+}

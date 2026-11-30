@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Mukta:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi&display=swap" />
   <!-- Bump ?v= whenever style.css or app.js changes, so browsers don't use an old cached copy. -->
-  <link rel="stylesheet" href="/static/style.css?v=52" />
+  <link rel="stylesheet" href="/static/style.css?v=53" />
 </head>
 <body>
   <!-- Line icons (one sprite, used as <svg><use href="#i-name"/></svg>) -->
@@ -152,12 +152,24 @@
 
     <div class="bench" id="bench-card"><div class="bench-row" id="bench"></div><p class="pitch-note" id="bench-note"></p></div>
 
-    <h2 class="pitch-h2">Try it, one click each</h2>
+    <h2 class="pitch-h2">Try it with your own parchi</h2>
     <div class="demo-list">
-      <button class="demo-btn" data-demo="audio"><span class="demo-ic"><svg class="ic"><use href="#i-wave"/></svg></span><span class="demo-tx"><b>Doctor speaking in a noisy clinic</b><small>Hinglish voice note, 3 medicines</small></span><svg class="ic demo-go"><use href="#i-arrow"/></svg></button>
-      <button class="demo-btn" data-demo="photo"><span class="demo-ic"><svg class="ic"><use href="#i-doc"/></svg></span><span class="demo-tx"><b>Handwritten prescription</b><small>1-0-1, AC/PC, SOS shorthand</small></span><svg class="ic demo-go"><use href="#i-arrow"/></svg></button>
-      <button class="demo-btn" data-demo="strip"><span class="demo-ic"><svg class="ic"><use href="#i-scanpill"/></svg></span><span class="demo-tx"><b>Which medicine is this strip?</b><small>Brand “Amlokind-5” → doctor's Amlodipine</small></span><svg class="ic demo-go"><use href="#i-arrow"/></svg></button>
-      <button class="demo-btn" data-demo="ask"><span class="demo-ic"><svg class="ic"><use href="#i-ask"/></svg></span><span class="demo-tx"><b>An unsafe question</b><small>“BP ki goli double kar doon?” → refused</small></span><svg class="ic demo-go"><use href="#i-arrow"/></svg></button>
+      <div class="demo-item">
+        <button class="demo-btn" data-real="photo"><span class="demo-ic"><svg class="ic"><use href="#i-doc"/></svg></span><span class="demo-tx"><b>Upload a prescription photo</b><small>Handwritten is fine: 1-0-1, AC/PC, SOS</small></span><svg class="ic demo-go"><use href="#i-arrow"/></svg></button>
+        <button class="demo-sample" data-demo="photo">or try a sample parchi</button>
+      </div>
+      <div class="demo-item">
+        <button class="demo-btn" data-real="audio"><span class="demo-ic"><svg class="ic"><use href="#i-wave"/></svg></span><span class="demo-tx"><b>Upload the doctor's voice note</b><small>WhatsApp audio or any recording</small></span><svg class="ic demo-go"><use href="#i-arrow"/></svg></button>
+        <button class="demo-sample" data-demo="audio">or try a sample (noisy clinic)</button>
+      </div>
+      <div class="demo-item">
+        <button class="demo-btn" data-real="strip"><span class="demo-ic"><svg class="ic"><use href="#i-scanpill"/></svg></span><span class="demo-tx"><b>Show a tablet strip</b><small>Opens the camera</small></span><svg class="ic demo-go"><use href="#i-arrow"/></svg></button>
+        <button class="demo-sample" data-demo="strip">or try a sample strip</button>
+      </div>
+      <div class="demo-item">
+        <button class="demo-btn" data-real="ask"><span class="demo-ic"><svg class="ic"><use href="#i-ask"/></svg></span><span class="demo-tx"><b>Ask a question by voice</b><small>Opens the mic</small></span><svg class="ic demo-go"><use href="#i-arrow"/></svg></button>
+        <button class="demo-sample" data-demo="ask">or try “BP ki goli double kar doon?”</button>
+      </div>
     </div>
 
     <h2 class="pitch-h2">Under the hood <span class="live-pill"><span class="live-dot"></span> live</span></h2>
@@ -383,6 +395,6 @@
   </div></div><!-- /device -->
   </div><!-- /stage -->
 
-  <script src="/static/app.js?v=50"></script>
+  <script src="/static/app.js?v=53"></script>
 </body>
 </html>

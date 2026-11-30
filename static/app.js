@@ -1603,6 +1603,14 @@
   });
   onPick("presc-file", addFromPrescriptionPhoto);
   document.querySelectorAll("[data-demo]").forEach((b) => b.addEventListener("click", () => runDemo(b.dataset.demo)));
+  // The main demo buttons do the real thing: pick your own photo / voice note, open the camera or mic.
+  document.querySelectorAll("[data-real]").forEach((b) => b.addEventListener("click", () => {
+    const k = b.dataset.real;
+    if (k === "photo") $("presc-file").click();
+    else if (k === "audio") $("audio-file").click();
+    else if (k === "strip") openScan();
+    else if (k === "ask") { openAsk(); askByVoice(); }
+  }));
   loadBenchmark();
   observeReveals();
   onPick("audio-file", addFromAudioFile);
