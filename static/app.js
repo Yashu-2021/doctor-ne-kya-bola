@@ -147,11 +147,11 @@
       record_sub: "At the clinic, while the doctor talks",
       ask_btn: "Ask",
       ask_sub: "At home: which medicine, when",
-      tagline: "Can't read the parchi? Now just listen.",
+      tagline: "Can't read the prescription? Now just listen.",
       step_record: "Record",
       step_check: "Hear & check",
       step_ask: "Ask anytime",
-      privacy_note: "Your parchis stay only on your phone",
+      privacy_note: "Your prescriptions stay only on your phone",
       today_title: "Today's medicines",
       today_hint: "Took it? Tap its circle",
       now: "Now",
@@ -180,10 +180,10 @@
       chart_title: "Today's chart",
       stamp_taken: "ALL TAKEN",
       q_record: "Record", q_record_sub: "the doctor",
-      q_photo: "Parchi photo", q_photo_sub: "handwritten",
+      q_photo: "Prescription photo", q_photo_sub: "handwritten",
       q_ask_sub: "by voice", q_scan_sub: "show a strip",
-      last_parchi: "Latest parchi", and_more: (n) => `${n} more`,
-      label_from_parchi: "From the doctor's parchi",
+      last_prescription: "Latest prescription", and_more: (n) => `${n} more`,
+      label_from_prescription: "From the doctor's prescription",
       label_general: "General information · not from your doctor",
       label_ask_doctor: "Only your doctor can decide this",
       label_emergency: "Get help now",
@@ -192,31 +192,31 @@
       slot_done: (s) => `${s} medicines taken`,
       missed_title: "Not ticked yet:",
       missed_sub: "If you took them, tick them in the chart. If unsure, ask the doctor.",
-      tab_today: "Today", tab_new: "New parchi", tab_scan: "Identify", tab_parchis: "Parchis",
+      tab_today: "Today", tab_new: "Add", tab_scan: "Identify", tab_prescriptions: "History",
       sheet_title: "How do you want to add it?",
       greet_morning: "Good morning", greet_day: "Namaste", greet_evening: "Good evening",
       now_kicker: "Take now", next_kicker: "Next dose",
       slot_medicines: (s) => `${s} medicines`,
       now_done_sub: "Well done. We'll remind you again tomorrow morning.",
-      now_empty_title: "No parchi yet",
-      now_empty_sub: "Record the doctor, or take a photo of the parchi.",
-      now_empty_btn: "Add your first parchi",
+      now_empty_title: "No prescription yet",
+      now_empty_sub: "Record the doctor, or take a photo of the prescription.",
+      now_empty_btn: "Add your first prescription",
       add_photo: "Prescription photo",
-      add_photo_sub: "The doctor's written parchi",
+      add_photo_sub: "The doctor's written prescription",
       add_audio: "Voice note",
       add_audio_sub: "WhatsApp or an old recording",
       from_photo: "Read from photo",
       read_in: (s) => `ready in ${s} s`,
-      proc_steps_photo: ["Reading the parchi", "Understanding the handwriting", "Checking medicine names"],
-      say_reading_parchi: "Reading the parchi, one second.",
-      say_parchi_said: "The parchi says:",
-      say_not_parchi: "I could not read this parchi. Take a photo of the whole parchi, straight and in good light.",
+      proc_steps_photo: ["Reading the prescription", "Understanding the handwriting", "Checking medicine names"],
+      say_reading_prescription: "Reading the prescription, one second.",
+      say_prescription_said: "The prescription says:",
+      say_not_prescription: "I could not read this prescription. Take a photo of the whole prescription, straight and in good light.",
       file_too_big: "This file is too big. Please choose a smaller one.",
       date_label: "Date",
-      parchi_title: "Doctor's parchi",
+      prescription_title: "Doctor's prescription",
       stamp_text: "CHECKED",
       slot_short: { morning: "Morn", afternoon: "Noon", night: "Night" },
-      past_visits: "Past parchis",
+      past_visits: "Past prescriptions",
       no_visits: "No visits yet.",
       stop: "Stop",
       rec_hint: "Listening to the doctor… tap “Stop” when done.",
@@ -637,8 +637,9 @@
   function show(id) {
     document.querySelectorAll(".screen").forEach((s) => s.classList.add("hidden"));
     $(id).classList.remove("hidden");
-    window.scrollTo(0, 0);
-    const root = $("screen-root"); if (root) root.scrollTop = 0;
+    // On a laptop the app lives inside the phone frame: scroll only the phone, never the page.
+    const root = $("screen-root");
+    if (inPhoneFrame()) root.scrollTop = 0; else window.scrollTo(0, 0);
     if (id === "screen-processing") {
       $("proc-photo-wrap").classList.add("hidden"); $("proc-writing").classList.remove("hidden");
       startProcSteps();
@@ -683,6 +684,11 @@
     clearTimeout(celebrate.t);
     celebrate.t = setTimeout(() => box.classList.add("hidden"), 1500);
   }
+  function inPhoneFrame() {
+    const root = $("screen-root");
+    return !!root && getComputedStyle(root).display !== "contents";
+  }
+
   function showError(msg) {
     const b = $("error-banner"); b.textContent = msg; b.classList.remove("hidden");
     setTimeout(() => b.classList.add("hidden"), 7000);
@@ -1155,7 +1161,8 @@
     box.dataset.say = say;
     box.classList.remove("hidden");
     if (m) try { navigator.vibrate && navigator.vibrate([30, 40, 30]); } catch { /* */ }
-    box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    if (inPhoneFrame()) $("screen-root").scrollTo({ top: box.offsetTop - 80, behavior: "smooth" });
+    else box.scrollIntoView({ behavior: "smooth", block: "nearest" });
     speak(say);
   }
 
