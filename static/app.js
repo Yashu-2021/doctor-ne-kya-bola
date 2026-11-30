@@ -42,6 +42,10 @@
       live_caption: "लाइव सुन रहे हैं",
       or_add: "या ऐसे जोड़ें",
       chart_title: "आज का पूरा चार्ट",
+      stamp_taken: "सब ले लीं",
+      slot_done: (s) => `${s} की सब दवाई ले लीं`,
+      missed_title: "इन पर अभी टिक नहीं लगा:",
+      missed_sub: "अगर ले ली थी तो चार्ट में टिक लगा दीजिए। कोई शक हो तो डॉक्टर से पूछिए।",
       tab_today: "आज", tab_new: "नई पर्ची", tab_scan: "पहचानो", tab_parchis: "पर्चियाँ",
       sheet_title: "नई पर्ची कैसे जोड़ें?",
       greet_morning: "सुप्रभात", greet_day: "नमस्ते", greet_evening: "शुभ संध्या",
@@ -164,6 +168,10 @@
       live_caption: "Listening live",
       or_add: "Or add from",
       chart_title: "Today's chart",
+      stamp_taken: "ALL TAKEN",
+      slot_done: (s) => `${s} medicines taken`,
+      missed_title: "Not ticked yet:",
+      missed_sub: "If you took them, tick them in the chart. If unsure, ask the doctor.",
       tab_today: "Today", tab_new: "New parchi", tab_scan: "Identify", tab_parchis: "Parchis",
       sheet_title: "How do you want to add it?",
       greet_morning: "Good morning", greet_day: "Namaste", greet_evening: "Good evening",
@@ -615,6 +623,7 @@
     } else stopProcSteps();
     if (id !== "screen-scan") stopScanCamera();
     closeSheet();
+    if (id !== "screen-summary") document.body.classList.remove("confirming");
     document.querySelectorAll(".tab[data-tab]").forEach((b) => b.classList.toggle("on", b.dataset.tab === id));
     const focus = id === "screen-recording" || id === "screen-processing";
     $("tabbar").classList.toggle("hidden", focus);
@@ -798,8 +807,14 @@
         speak(t("say_taken")(dose.dataset.name));
       }
       renderToday(); renderNow();
-      const again = $("today-box").querySelector(`.dose[data-key="${CSS.escape(dose.dataset.key)}"]`);
-      if (again && on) again.classList.add("pop");
+      if (on) {
+        document.querySelectorAll(`.dose[data-key="${CSS.escape(dose.dataset.key)}"]`).forEach((b) => b.classList.add("pop"));
+        // Whole time-slot done → the "सब ले लीं" stamp, once.
+        const slot = dose.dataset.key.split("|")[0];
+        const taken = takenToday();
+        const slotMeds = activeMeds().filter((m) => (m.timing || []).includes(slot));
+        if (slotMeds.length && slotMeds.every((m) => taken[slot + "|" + m.name])) setTimeout(() => celebrate(t("stamp_taken")), 350);
+      }
       return;
     }
     const head = e.target.closest(".slot-head");
@@ -835,9 +850,14 @@
     const order = SLOTS.slice(SLOTS.indexOf(cur));
     const slot = order.find((s) => forSlot(s).length && !done(s));
     if (!slot) {
-      box.className = "now-card done";
+      // Earlier slots today that were never ticked: say so plainly, don't claim "all done".
+      const missed = SLOTS.slice(0, SLOTS.indexOf(cur)).filter((s) => forSlot(s).length && !done(s));
+      box.className = "now-card done" + (missed.length ? " has-missed" : "");
+      const missedNames = missed.map((s) => `${TIMING[lang][s]}: ${forSlot(s).filter((m) => !taken[s + "|" + m.name]).map((m) => m.name).join(", ")}`);
       box.innerHTML = `<div class="done-mark">${ic("check")}</div>
-        <h2>${esc(t("all_done"))}</h2><p>${esc(t("now_done_sub"))}</p>`;
+        <h2>${esc(missed.length ? t("slot_done")(TIMING[lang][cur]) : t("all_done"))}</h2>
+        ${missed.length ? `<div class="missed">${ic("alert")}<span><b>${esc(t("missed_title"))}</b>${missedNames.map((x) => `<br>${esc(x)}`).join("")}</span></div>
+          <p class="missed-sub">${esc(t("missed_sub"))}</p>` : `<p>${esc(t("now_done_sub"))}</p>`}`;
       return;
     }
     const isNow = slot === cur;
@@ -845,7 +865,7 @@
     const rows = list.map((m) => {
       const key = slot + "|" + m.name;
       const on = !!taken[key];
-      const note = [showDose(m.dose) ? m.dose : "", FOOD[lang][m.food] || ""].filter(Boolean).join(" · ");
+      const note = [showDose(m.dose, m.name) ? m.dose : "", FOOD[lang][m.food] || ""].filter(Boolean).join(" · ");
       return `<li class="now-row ${on ? "is-taken" : ""}">
         <div class="now-med"><b>${esc(m.name)}</b>${note ? `<span>${esc(note)}</span>` : ""}</div>
         <button class="dose ${on ? "taken" : ""}" data-key="${esc(key)}" data-name="${esc(m.name)}" aria-pressed="${on}"
@@ -1062,7 +1082,7 @@
       const canTake = (m.timing || []).includes(currentSlot());
       box.className = "scan-result match";
       box.innerHTML = `<div class="sr-tag">${ic("check")} ${esc(t("say_scan_match").replace(/[:：]$/, ""))}</div>
-        <h3>${esc(m.name)}${showDose(m.dose) ? ` <span class="rx-dose">${esc(m.dose)}</span>` : ""}</h3>
+        <h3>${esc(m.name)}${showDose(m.dose, m.name) ? ` <span class="rx-dose">${esc(m.dose)}</span>` : ""}</h3>
         ${m.purpose_hi ? `<p class="purpose">${esc(m.purpose_hi)}</p>` : ""}
         ${dosePatternHTML(m)}
         ${medNoteHTML(m)}
@@ -1115,7 +1135,11 @@
   let editing = false;
 
   // "1" or "1 goli" says nothing the 1-0-1 pattern doesn't; only show real strengths like "5 mg".
-  function showDose(d) { return !!d && !/^\s*\d+\s*(goli|tab|tablet|tablets)?\s*$/i.test(d); }
+  function showDose(d, name = "") {
+    if (!d || /^\s*\d+\s*(goli|tab|tablet|tablets)?\s*$/i.test(d)) return false;
+    const n = (d.match(/\d+(\.\d+)?/) || [])[0];
+    return !(n && new RegExp(`(^|\\D)${n.replace(".", "\\.")}(\\D|$)`).test(name));
+  }
 
   // Food + duration, written under the dose like a doctor's note.
   function medNoteHTML(m) {
@@ -1155,7 +1179,7 @@
         <div class="rx-line">
           <span class="rx-num">${i + 1}.</span>
           <span class="rx-name" ${ce} data-med="${i}" data-field="name">${esc(m.name || "?")}</span>
-          ${showDose(m.dose) || editing ? `<span class="rx-dose" ${ce} data-med="${i}" data-field="dose">${esc(m.dose)}</span>` : ""}
+          ${showDose(m.dose, m.name) || editing ? `<span class="rx-dose" ${ce} data-med="${i}" data-field="dose">${esc(m.dose)}</span>` : ""}
           ${speakerBtn(say)}
         </div>
         ${m.purpose_hi ? `<p class="purpose">${esc(m.purpose_hi)}</p>` : ""}
@@ -1195,6 +1219,7 @@
 
     $("transcript-text").textContent = v.transcript || "";
     $("confirm-box").classList.toggle("hidden", mode !== "confirm" || editing);
+    document.body.classList.toggle("confirming", mode === "confirm" && !editing);
     $("fix-box").classList.toggle("hidden", !editing && !$("fix-box").dataset.open);
     $("btn-edit-done").classList.toggle("hidden", !editing);
     $("saved-actions").classList.toggle("hidden", mode !== "saved");
@@ -1375,6 +1400,7 @@
   let askBusy = false;
   function openAsk() {
     stopSpeaking();
+    $("screen-ask").classList.remove("has-answer");
     $("ask-result").classList.add("hidden");
     $("clarify-box").classList.add("hidden");
     $("ask-status").textContent = "";
@@ -1418,6 +1444,7 @@
 
   async function showAnswer(r, typed) {
     const box = $("ask-result");
+    $("screen-ask").classList.add("has-answer");
     $("ask-question").textContent = "“" + (r.question_heard || typed || "") + "”";
     $("clarify-box").classList.add("hidden");
     box.classList.remove("not-found");

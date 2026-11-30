@@ -713,3 +713,60 @@ button:focus-visible, input:focus-visible, summary:focus-visible, label:focus-wi
   .proof-grid .proof b { font-size: 60px; }
 }
 @media (prefers-reduced-motion: reduce) { .reveal { opacity: 1; transform: none; } }
+
+/* ==========================================================================
+   Feel: confirm bar, tick feedback, ask layout
+   ========================================================================== */
+/* While a new parchi is being checked, "क्या ये सही है?" stays at the bottom of the screen,
+   so the patient never has to hunt for it. The tab bar steps aside. */
+body.confirming .tabbar { display: none; }
+body.confirming .app { padding-bottom: 210px; }
+body.confirming #confirm-box {
+  position: fixed; left: 0; right: 0; bottom: 0; z-index: 16; margin: 0;
+  border-radius: 26px 26px 0 0; padding: 16px 18px calc(18px + env(safe-area-inset-bottom));
+  box-shadow: 0 -14px 34px -16px rgba(40, 30, 10, .35); animation: sheet-up .3s cubic-bezier(.2, .9, .3, 1);
+}
+body.confirming #confirm-box .confirm-q { font-size: 23px; margin-bottom: 10px; }
+body.confirming .speaking-bar { bottom: 186px; }
+@media (min-width: 1024px) { body.confirming .device-screen #confirm-box { border-radius: 26px 26px 43px 43px; } }
+@media (min-width: 481px) and (max-width: 1023px) { body.confirming #confirm-box { max-width: 480px; margin: 0 auto; } }
+
+/* Ticking a medicine: the circle pops, a ring spreads out, the name crosses itself off. */
+.dose { position: relative; }
+.dose::after {
+  content: ""; position: absolute; inset: -2px; border-radius: 50%; border: 3px solid var(--green);
+  opacity: 0; pointer-events: none;
+}
+.dose.pop { animation: tick-pop .42s cubic-bezier(.2, 1.6, .4, 1); }
+.dose.pop::after { animation: tick-ring .6s ease-out; }
+@keyframes tick-pop { 0% { transform: scale(.7); } 100% { transform: scale(1); } }
+@keyframes tick-ring { 0% { opacity: .7; transform: scale(1); } 100% { opacity: 0; transform: scale(1.9); } }
+.now-row { transition: background .25s; }
+.now-row.is-taken { background: linear-gradient(90deg, var(--green-soft), transparent 70%); border-radius: 12px; }
+.now-row.is-taken .now-med b { position: relative; text-decoration: none; }
+.now-row.is-taken .now-med b::after {
+  content: ""; position: absolute; left: 0; top: 55%; height: 2.5px; width: 100%; background: var(--ink-3);
+  transform-origin: left; animation: strike .35s ease-out both;
+}
+@keyframes strike { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+/* Ask: once there's an answer, the mic steps back so the answer is the focus. */
+#screen-ask .mic-circle { transition: width .25s, height .25s, font-size .25s, margin .25s; }
+#screen-ask.has-answer .mic-circle { width: 96px; height: 96px; font-size: 40px; margin-top: 8px; }
+#screen-ask.has-answer > .hint.big { font-size: 17px; color: var(--ink-3); margin-bottom: 0; }
+.answer .a { padding-right: 4px; }
+
+/* Screens slide in a touch, instead of only fading. */
+.screen { animation: screen-in .28s cubic-bezier(.2, .8, .2, 1); }
+@keyframes screen-in { from { opacity: 0; transform: translateY(10px) scale(.995); } to { opacity: 1; transform: none; } }
+/* The voice bars only take space while the patient is actually speaking. */
+#ask-wave { display: none; }
+#screen-ask:has(.mic-circle.on) #ask-wave { display: block; }
+#ask-status:empty { display: none; }
+.missed {
+  display: flex; gap: 10px; align-items: flex-start; text-align: left; margin-top: 14px;
+  background: var(--amber-soft); color: #6b4000; border-radius: var(--r-sm); padding: 10px 12px; font-size: 16px;
+}
+.missed .ic { font-size: 20px; margin-top: 2px; color: var(--amber); }
+.now-card.has-missed .done-mark { width: 52px; height: 52px; font-size: 26px; }
+.now-card .missed-sub { font-size: 15px; margin-top: 10px; }
