@@ -11,7 +11,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Mukta:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi&display=swap" />
   <!-- Bump ?v= whenever style.css or app.js changes, so browsers don't use an old cached copy. -->
-  <link rel="stylesheet" href="/static/style.css?v=43" />
+  <link rel="stylesheet" href="/static/style.css?v=51" />
 </head>
 <body>
   <!-- Line icons (one sprite, used as <svg><use href="#i-name"/></svg>) -->
@@ -63,9 +63,9 @@
 
     <section class="hero">
       <div class="hero-copy">
-        <p class="hero-kicker reveal">Voice-first · Hindi · for elderly patients in Bharat</p>
+        <p class="hero-kicker reveal">For elderly patients in small-town India</p>
         <h1 class="hero-h1 reveal">पर्ची पढ़ नहीं पाते?<br><em>अब सुन लीजिए।</em></h1>
-        <p class="hero-sub reveal">The doctor speaks fast and writes faster. The app listens to the doctor, reads the handwriting, and turns it into a parchi that grandparents can <b>hear</b>, <b>confirm by voice</b> and <b>ask about</b> at home.</p>
+        <p class="hero-sub reveal">The doctor explains in three minutes and hands over a parchi nobody can read. This app listens to the doctor (or reads the parchi) and gives back a clear one in Hindi that you can listen to, check by saying haan, and ask about once you're home.</p>
         <div class="hero-ctas reveal">
           <a href="#demo" class="hero-btn">Try the live demo</a>
           <a href="#how" class="hero-link">How it works →</a>
@@ -99,49 +99,50 @@
 
     <section class="ld-sec" id="how">
       <p class="ld-kicker reveal">How it works</p>
-      <h2 class="ld-h2 reveal">Three ways in. One clear parchi. Always by voice.</h2>
+      <h2 class="ld-h2 reveal">Get the parchi in, check it, ask about it later.</h2>
       <div class="how-grid">
         <article class="how-card reveal" style="--i:0">
           <span class="how-n">01</span>
           <div class="how-ic"><svg class="ic"><use href="#i-mic"/></svg><svg class="ic"><use href="#i-doc"/></svg><svg class="ic"><use href="#i-wave"/></svg></div>
-          <h3>Capture what the doctor said</h3>
+          <h3>Record, photograph or upload</h3>
           <p>Record at the clinic, photograph the handwritten parchi, or upload the doctor's WhatsApp voice note.</p>
         </article>
         <article class="how-card reveal" style="--i:1">
           <span class="how-n">02</span>
           <div class="how-ic big">1 — 0 — 1</div>
-          <h3>Turned into a parchi you can read</h3>
+          <h3>Get a parchi you can actually read</h3>
           <p>Medicines, morning/noon/night, before or after food, what to avoid, tests, next visit. Read aloud in Hindi. The patient says <i>“haan”</i> to confirm.</p>
         </article>
         <article class="how-card reveal" style="--i:2">
           <span class="how-n">03</span>
           <div class="how-ic"><svg class="ic"><use href="#i-ask"/></svg><svg class="ic"><use href="#i-scanpill"/></svg></div>
-          <h3>Ask anytime, show any strip</h3>
-          <p><i>“Khaane se pehle kaunsi goli thi?”</i> answered in one sentence. Hold up a strip and hear when to take it.</p>
+          <h3>Ask later, or show a strip</h3>
+          <p>Ask <i>“Khaane se pehle kaunsi goli thi?”</i> and get a one-line spoken answer. Hold a tablet strip to the camera to hear which one it is and when to take it.</p>
         </article>
       </div>
     </section>
 
     <section class="ld-sec proof" id="proof">
-      <p class="ld-kicker reveal">Measured, not claimed</p>
-      <h2 class="ld-h2 reveal">Tested on noisy Hinglish audio and real-world handwriting styles.</h2>
+      <p class="ld-kicker reveal">Accuracy</p>
+      <h2 class="ld-h2 reveal">I tested it before trusting it with medicines.</h2>
       <div class="proof-grid" id="proof-grid"></div>
       <p class="proof-note reveal" id="proof-note"></p>
     </section>
 
     <section class="ld-sec" id="safety">
-      <p class="ld-kicker reveal">Built to be safe</p>
-      <h2 class="ld-h2 reveal">It never plays doctor.</h2>
+      <p class="ld-kicker reveal">Safety</p>
+      <h2 class="ld-h2 reveal">It doesn't try to be the doctor.</h2>
       <div class="safe-grid">
-        <div class="safe reveal" style="--i:0"><svg class="ic"><use href="#i-ban"/></svg><b>No medical advice of its own</b><p>Only answers from what this doctor said. “BP ki goli double kar doon?” → “Doctor se poochiye.”</p></div>
-        <div class="safe reveal" style="--i:1"><svg class="ic"><use href="#i-ask"/></svg><b>Never guesses a medicine</b><p>An unclear name is shown with <i>“Kya ye dawai thi?”</i> and choices, never silently corrected.</p></div>
-        <div class="safe reveal" style="--i:2"><svg class="ic"><use href="#i-lock"/></svg><b>Stays on the phone</b><p>Parchis live in the phone's own storage. Audio is only sent to be understood.</p></div>
+        <div class="safe reveal" style="--i:0"><svg class="ic"><use href="#i-ban"/></svg><b>Never changes the doctor's plan</b><p>Ask <i>“BP ki goli double kar doon?”</i> and it says only the doctor can decide. Everyday questions get general info, marked as not from your doctor, with “check with the doctor or chemist first”.</p></div>
+        <div class="safe reveal" style="--i:1"><svg class="ic"><use href="#i-ask"/></svg><b>Doesn't guess medicine names</b><p>If it isn't sure, it shows the name with <i>“Kya ye dawai thi?”</i> and a few choices, and you pick.</p></div>
+        <div class="safe reveal" style="--i:2"><svg class="ic"><use href="#i-lock"/></svg><b>Stays on your phone</b><p>Parchis are saved in the phone itself, not on a server. Audio and photos are only sent to be read.</p></div>
       </div>
     </section>
 
     <div class="demo-head" id="demo">
       <p class="ld-kicker reveal">Live demo</p>
-      <h2 class="ld-h2 reveal">Try it. Every click is a real request.</h2>
+      <h2 class="ld-h2 reveal">Try it here</h2>
+      <p class="demo-sub reveal">The buttons send real requests to the app, the same way the phone does. Or use the phone directly.</p>
     </div>
   </div>
 
@@ -156,11 +157,11 @@
       <button class="demo-btn" data-demo="audio"><span class="demo-ic"><svg class="ic"><use href="#i-wave"/></svg></span><span class="demo-tx"><b>Doctor speaking in a noisy clinic</b><small>Hinglish voice note, 3 medicines</small></span><svg class="ic demo-go"><use href="#i-arrow"/></svg></button>
       <button class="demo-btn" data-demo="photo"><span class="demo-ic"><svg class="ic"><use href="#i-doc"/></svg></span><span class="demo-tx"><b>Handwritten prescription</b><small>1-0-1, AC/PC, SOS shorthand</small></span><svg class="ic demo-go"><use href="#i-arrow"/></svg></button>
       <button class="demo-btn" data-demo="strip"><span class="demo-ic"><svg class="ic"><use href="#i-scanpill"/></svg></span><span class="demo-tx"><b>Which medicine is this strip?</b><small>Brand “Amlokind-5” → doctor's Amlodipine</small></span><svg class="ic demo-go"><use href="#i-arrow"/></svg></button>
-      <button class="demo-btn" data-demo="ask"><span class="demo-ic"><svg class="ic"><use href="#i-ask"/></svg></span><span class="demo-tx"><b>An unsafe question</b><small>“Kya main Crocin le sakti hoon?” → refused</small></span><svg class="ic demo-go"><use href="#i-arrow"/></svg></button>
+      <button class="demo-btn" data-demo="ask"><span class="demo-ic"><svg class="ic"><use href="#i-ask"/></svg></span><span class="demo-tx"><b>An unsafe question</b><small>“BP ki goli double kar doon?” → refused</small></span><svg class="ic demo-go"><use href="#i-arrow"/></svg></button>
     </div>
 
     <h2 class="pitch-h2">Under the hood <span class="live-pill"><span class="live-dot"></span> live</span></h2>
-    <ol class="runlog" id="runlog"><li class="runlog-empty">Each request shows here: what ran, which model, how long, what it found.</li></ol>
+    <ol class="runlog" id="runlog"><li class="runlog-empty">What the app did on each request (which model, how long, what it found) shows up here.</li></ol>
   </aside>
 
   <div class="device"><div class="device-screen" id="screen-root">
@@ -180,11 +181,26 @@
 
     <!-- HOME: what to take now -->
     <section class="screen" id="screen-home">
-      <div class="greet">
+      <!-- Sky that follows the time of day: sunrise, day, evening, night -->
+      <div class="sky" id="sky" aria-hidden="false">
+        <div class="sky-art" aria-hidden="true">
+          <span class="sky-sun"></span><span class="sky-moon"></span>
+          <span class="sky-stars"></span><span class="sky-cloud c1"></span><span class="sky-cloud c2"></span>
+          <svg class="sky-hills" viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M0 40 C 60 18, 110 18, 170 34 S 290 52, 340 30 S 390 22, 400 26 V60 H0 Z"/><path class="h2" d="M0 52 C 80 36, 150 40, 220 50 S 340 58, 400 44 V60 H0 Z"/></svg>
+        </div>
         <p class="greet-date" id="greet-date"></p>
         <h1 class="greet-h" id="greet-h"></h1>
       </div>
       <div id="now-card" class="now-card"></div>
+
+      <div class="quick" aria-label="Quick actions">
+        <button class="q-tile q-record" data-quick="record"><span class="q-ic"><svg class="ic"><use href="#i-mic"/></svg></span><b data-t="q_record"></b><small data-t="q_record_sub"></small></button>
+        <button class="q-tile q-photo" data-quick="photo"><span class="q-ic"><svg class="ic"><use href="#i-doc"/></svg></span><b data-t="q_photo"></b><small data-t="q_photo_sub"></small></button>
+        <button class="q-tile q-ask" data-quick="ask"><span class="q-ic"><svg class="ic"><use href="#i-ask"/></svg></span><b data-t="ask_btn"></b><small data-t="q_ask_sub"></small></button>
+        <button class="q-tile q-scan" data-quick="scan"><span class="q-ic"><svg class="ic"><use href="#i-scanpill"/></svg></span><b data-t="tab_scan"></b><small data-t="q_scan_sub"></small></button>
+      </div>
+
+      <div id="last-parchi"></div>
       <div id="today-box" class="today hidden"></div>
       <p class="privacy"><svg class="ic"><use href="#i-lock"/></svg> <span data-t="privacy_note"></span></p>
     </section>
@@ -293,7 +309,9 @@
 
       <div id="ask-result" class="answer hidden">
         <p class="q" id="ask-question"></p>
+        <p class="ask-label hidden" id="ask-label"></p>
         <p class="a" id="ask-answer"></p>
+        <a class="btn btn-no wide hidden" id="ask-call" href="tel:108"><svg class="ic"><use href="#i-alert"/></svg> <span data-t="call_108"></span></a>
         <button class="speaker" id="btn-replay" aria-label="Play"><svg class="ic"><use href="#i-speaker"/></svg></button>
       </div>
 
@@ -365,6 +383,6 @@
   </div></div><!-- /device -->
   </div><!-- /stage -->
 
-  <script src="/static/app.js?v=43"></script>
+  <script src="/static/app.js?v=50"></script>
 </body>
 </html>

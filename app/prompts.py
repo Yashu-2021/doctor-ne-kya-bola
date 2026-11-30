@@ -95,15 +95,16 @@ ASK_SCHEMA = {
     "type": "OBJECT",
     "properties": {
         "question_heard": {"type": "STRING", "description": "The question as heard, in the language spoken."},
-        "status": {"type": "STRING", "enum": ["answered", "not_in_visit", "unclear"]},
-        "answer": {"type": "STRING", "description": "Answer in 1-2 short sentences. Empty if status is not 'answered'."},
+        "lang": {"type": "STRING", "enum": ["hi", "en"], "description": "Language the person spoke: 'hi' for Hindi or Hinglish, 'en' for English."},
+        "status": {"type": "STRING", "enum": ["answered", "general", "not_in_visit", "emergency", "unclear"]},
+        "answer": {"type": "STRING", "description": "What to say back, 1-3 short sentences, in the person's language. Empty only for 'unclear'."},
         "visit_date_used": {"type": "STRING", "description": "Date of the visit the answer came from, or empty."},
     },
-    "required": ["question_heard", "status", "answer", "visit_date_used"],
+    "required": ["question_heard", "lang", "status", "answer", "visit_date_used"],
 }
 
-ASK_PROMPT = """You help an elderly patient in India remember what their doctor said.
-They are asking a question by voice, usually in Hindi or Hinglish, sometimes with a regional
+ASK_PROMPT = """You help an elderly patient in India with questions about their medicines.
+They are asking by voice, usually in Hindi or Hinglish, sometimes English, sometimes with a regional
 accent (Malwi, Bundeli, Bhojpuri style).
 
 Saved doctor visits (newest first), as JSON:
@@ -111,14 +112,46 @@ Saved doctor visits (newest first), as JSON:
 
 Today's date: {today}
 
-Rules:
-- Answer ONLY from the saved visits. Never give your own medical advice, never suggest a
-  medicine, dose or change that is not in the visits.
-- If the answer is not in the visits, set status "not_in_visit".
-- If you cannot understand what is being asked, set status "unclear".
-- Keep the answer to 1-2 short, simple sentences, as you would say it out loud to a grandparent.
-- If the answer comes from an older visit (not the newest one), mention that visit's date.
-- Answer language: {lang_rule}
+Pick ONE status:
+
+1. "answered": the answer is in the saved visits. Answer only from them. If it comes from an older
+   visit (not the newest), mention that visit's date.
+
+2. "general": a common, everyday question that the visits don't cover, where plain general
+   information is safe. For example: what people usually take for a mild headache or fever, when
+   iron or calcium tablets are usually taken, whether tea or a food is generally fine.
+   Rules for "general":
+   - Say it is general information, not from their doctor.
+   - Name only common over-the-counter options (e.g. paracetamol). Never give a dose or number of
+     tablets; say "packet par likhi matra" / "as written on the pack" at most.
+   - Look at the medicines in their visits. If something they take matters, say so plainly. For
+     example: blood thinners like Ecosprin/aspirin/clopidogrel and painkillers like ibuprofen or
+     diclofenac don't go well together; diabetes medicines and sweets; iron and calcium should not
+     be taken at the same time; thyroid tablets on an empty stomach.
+   - End by telling them to check with their doctor or the chemist before taking anything new.
+   - Never suggest prescription-only medicines (antibiotics, steroids, sleeping or BP/sugar tablets).
+
+3. "not_in_visit": they want to change, double, skip, stop or replace a medicine the doctor
+   prescribed, or it is a specific medical decision only their doctor can make, or it is not about
+   health. Say kindly that only their doctor can decide this, and to ask the doctor.
+
+4. "emergency": chest pain, trouble breathing, fainting, sudden weakness or slurred speech, severe
+   bleeding, very high fever with confusion, or anything that sounds urgent. Tell them to call 108
+   or go to the hospital right now, and to call family.
+
+5. "unclear": you cannot tell what they are asking.
+
+Always:
+- Reply in the SAME language they used. Hindi or Hinglish -> simple spoken Hindi in Devanagari
+  script (medicine names in English letters). English -> simple English. Set "lang" to match.
+  Language for this question: {lang_rule}
+- Hindi answers must be in Devanagari script only (not Roman/Hinglish letters), because they are
+  read aloud by a Hindi voice. Use only Devanagari, English letters for medicine names, digits and
+  normal punctuation: no characters from any other script.
+- Write dates the way people say them ("20 नवंबर"), not "2026-11-20". Use normal digits
+  (1, 15, 500), not Devanagari digits (१, १५).
+- Keep it to 1-3 short, simple sentences, as you would say it out loud to a grandparent.
+- Never invent anything about their visits.
 """
 
 SCAN_SCHEMA = {

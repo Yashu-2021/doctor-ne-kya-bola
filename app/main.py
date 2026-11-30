@@ -13,6 +13,7 @@ All visits are stored on the user's phone (browser localStorage), not on the ser
 
 import datetime as dt
 import json
+import re
 import time
 import uuid
 from pathlib import Path
@@ -88,6 +89,37 @@ def postprocess_visit(raw: dict, keep: dict | None = None) -> dict:
         "confirmed": False,
         "meta": raw.get("meta"),
     }
+
+
+# Small models sometimes slip a letter from another script into Hindi ("पर्чи", "জরুরি").
+# Keep Devanagari, Latin, digits and punctuation; drop anything else so the Hindi voice reads cleanly.
+_ALLOWED = re.compile(r"[\u0900-\u097F\u0020-\u007E\u00A0-\u00FF\u2010-\u2027\u20B9\n]")
+
+
+def clean_script(text: str) -> str:
+    # The one word it reliably gets wrong: "पर्ची" written as "पर्чи" / "पर्চি".
+    text = re.sub(r"(प[र]्?)(?:[^\u0900-\u097F\sA-Za-z0-9.,!?।]+)", "पर्ची", text)
+    return re.sub(r"\s{2,}", " ", "".join(ch for ch in text if _ALLOWED.match(ch))).strip()
+
+
+# Common Hindi words in Roman script: if a typed question has these, it's Hinglish, so answer in Hindi
+# whatever the app's language switch says.
+_HINGLISH = set("hai hain kya main mein mai ki ka ke ko se aur nahi nahin raha rahi rahe kar karu karun karoon "
+                "sakti sakta sakte hoon hu hun doon du mera meri mujhe kaunsi kaun kab kitni goli dawai dawa "
+                "subah raat dopahar khaane khane pehle baad dard thoda bahut".split())
+
+
+def lang_rule_for(text: str | None, app_lang: str) -> str:
+    """Typed questions: decide the reply language in code (models guess it inconsistently).
+    Spoken questions: let the model hear it, with the app's language as the fallback."""
+    if text:
+        if re.search(r"[\u0900-\u097F]", text):
+            return "The person wrote in Hindi. " + LANG_RULES["hi"]
+        words = re.findall(r"[a-z]+", text.lower())
+        if words and sum(w in _HINGLISH for w in words) >= max(2, len(words) // 5):
+            return "The person wrote Hinglish (Hindi in English letters), so reply in Hindi. " + LANG_RULES["hi"]
+        return "The person wrote in English, so reply in English. " + LANG_RULES["en"]
+    return LANG_RULES.get(app_lang, LANG_RULES["hi"])
 
 
 def visit_for_model(v: dict) -> dict:
@@ -189,18 +221,17 @@ async def ask(visits: str = Form(...), lang: str = Form("hi"),
         return err("bad_input", "Bad visits or audio.", 400)
     if not raw_audio and not text:
         return err("empty_audio", "No audio received.", 400)
-    if not saved:
-        return {"question_heard": text or "", "status": "not_in_visit", "answer": "", "visit_date_used": ""}
 
     saved = sorted(saved, key=lambda v: v.get("date", ""), reverse=True)[:5]
     prompt = ASK_PROMPT.format(
         visits_json=json.dumps([visit_for_model(v) for v in saved], ensure_ascii=False),
         today=dt.date.today().isoformat(),
-        lang_rule=LANG_RULES.get(lang, LANG_RULES["hi"]),
+        lang_rule=lang_rule_for(text, lang),
     )
     raw, e = await call_model(prompt, ASK_SCHEMA, audio=raw_audio, text=text)
     if e:
         return e
+    raw["answer"] = clean_script(raw.get("answer", ""))
     return raw
 
 

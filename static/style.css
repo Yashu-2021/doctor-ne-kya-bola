@@ -770,3 +770,117 @@ body.confirming .speaking-bar { bottom: 186px; }
 .missed .ic { font-size: 20px; margin-top: 2px; color: var(--amber); }
 .now-card.has-missed .done-mark { width: 52px; height: 52px; font-size: 26px; }
 .now-card .missed-sub { font-size: 15px; margin-top: 10px; }
+@media (min-width: 1024px) { .demo-sub { max-width: 620px; margin: 14px auto 0; font-size: 18px; color: var(--ink-3); } }
+
+/* Answer labels: where the answer came from, at a glance */
+.ask-label { display: inline-block; margin: 0 0 6px; font-size: 13px; font-weight: 800; letter-spacing: .3px; padding: 2px 10px; border-radius: 999px; background: var(--green-soft); color: var(--green-dk); }
+.answer.general { background: var(--pen-soft); }
+.answer.general .ask-label { background: rgba(255, 255, 255, .75); color: var(--pen); }
+.answer.general .a { color: #16306e; font-size: 21px; }
+.answer.not-found .ask-label { background: rgba(255, 255, 255, .7); color: var(--amber); }
+.answer.emergency { background: var(--stamp-soft); box-shadow: 0 0 0 3px var(--stamp), var(--shadow-2); }
+.answer.emergency .ask-label { background: var(--stamp); color: #fff; }
+.answer.emergency .a { color: #7a1d0c; }
+a.btn { text-decoration: none; }
+
+/* ==========================================================================
+   Home: sky header, quick tiles, latest-parchi slip
+   ========================================================================== */
+.greet { display: none; }
+.sky {
+  position: relative; overflow: hidden; border-radius: 28px; margin: 4px 0 0; padding: 22px 20px 70px;
+  min-height: 178px; color: var(--ink); isolation: isolate;
+  background: linear-gradient(180deg, var(--sky-a), var(--sky-b) 70%, var(--sky-c));
+  transition: background .6s;
+}
+.sky[data-phase="dawn"]  { --sky-a: #ffcf9e; --sky-b: #ffb995; --sky-c: #a9d4ff; --hill: #f3a77f; --hill2: #e48e6b; }
+.sky[data-phase="day"]   { --sky-a: #6fc0ff; --sky-b: #a8dcff; --sky-c: #def3ff; --hill: #9fd39a; --hill2: #7dbf7a; }
+.sky[data-phase="dusk"]  { --sky-a: #3c2f6e; --sky-b: #b95a7e; --sky-c: #ff9a68; --hill: #6d3b62; --hill2: #4c2a52; color: #fff; }
+.sky[data-phase="night"] { --sky-a: #121a3f; --sky-b: #24306b; --sky-c: #3d4a8f; --hill: #1c2550; --hill2: #121a3f; color: #fff; }
+.sky .greet-date { position: relative; z-index: 2; margin: 0; font-size: 15px; font-weight: 700; opacity: .85; color: inherit; }
+.sky .greet-h { position: relative; z-index: 2; font-family: var(--f-head); font-weight: 400; font-size: 36px; line-height: 1.1; color: inherit; }
+.sky-art { position: absolute; inset: 0; z-index: 1; pointer-events: none; }
+.sky-sun, .sky-moon { position: absolute; border-radius: 50%; display: none; }
+.sky[data-phase="day"] .sky-sun { display: block; width: 58px; height: 58px; right: 34px; top: 22px; background: #ffe25c; box-shadow: 0 0 0 10px rgba(255, 226, 92, .3), 0 0 50px 18px rgba(255, 226, 92, .55); animation: glow 4s ease-in-out infinite; }
+.sky[data-phase="dawn"] .sky-sun { display: block; width: 66px; height: 66px; right: 48px; top: 76px; background: #ff9b4a; box-shadow: 0 0 60px 22px rgba(255, 155, 74, .55); animation: glow 4s ease-in-out infinite; }
+.sky[data-phase="dusk"] .sky-sun { display: block; width: 70px; height: 70px; right: 40px; top: 92px; background: #ff7a45; box-shadow: 0 0 60px 26px rgba(255, 122, 69, .55); }
+.sky[data-phase="night"] .sky-moon { display: block; width: 46px; height: 46px; right: 40px; top: 24px; background: transparent; box-shadow: 12px 6px 0 0 #fff4cf; transform: rotate(-20deg); filter: drop-shadow(0 0 14px rgba(255, 244, 207, .55)); }
+@keyframes glow { 50% { transform: scale(1.06); } }
+.sky-stars { position: absolute; inset: 0; display: none; opacity: .9;
+  background-image: radial-gradient(1.5px 1.5px at 20% 30%, #fff, transparent), radial-gradient(1px 1px at 38% 18%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 55% 40%, #fff, transparent), radial-gradient(1px 1px at 70% 14%, #fff, transparent),
+    radial-gradient(1.2px 1.2px at 12% 58%, #fff, transparent), radial-gradient(1px 1px at 46% 62%, #fff, transparent),
+    radial-gradient(1.5px 1.5px at 86% 50%, #fff, transparent), radial-gradient(1px 1px at 63% 70%, #fff, transparent);
+  animation: twinkle 3s ease-in-out infinite; }
+.sky[data-phase="night"] .sky-stars, .sky[data-phase="dusk"] .sky-stars { display: block; }
+.sky[data-phase="dusk"] .sky-stars { opacity: .35; }
+@keyframes twinkle { 50% { opacity: .5; } }
+.sky-cloud { position: absolute; display: none; width: 74px; height: 22px; border-radius: 22px; background: rgba(255, 255, 255, .85); }
+.sky-cloud::before, .sky-cloud::after { content: ""; position: absolute; background: inherit; border-radius: 50%; }
+.sky-cloud::before { width: 34px; height: 34px; left: 12px; top: -16px; }
+.sky-cloud::after { width: 26px; height: 26px; left: 38px; top: -10px; }
+.sky-cloud.c1 { top: 70px; left: 48%; animation: drift 26s linear infinite; }
+.sky-cloud.c2 { top: 40px; left: 8%; transform: scale(.7); opacity: .8; animation: drift 34s linear infinite reverse; }
+.sky[data-phase="day"] .sky-cloud, .sky[data-phase="dawn"] .sky-cloud { display: block; }
+@keyframes drift { from { translate: -30px 0; } 50% { translate: 30px 0; } to { translate: -30px 0; } }
+.sky-hills { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: 56px; }
+.sky-hills path { fill: var(--hill); }
+.sky-hills path.h2 { fill: var(--hill2); }
+
+/* the "medicine now" card sits on the horizon */
+.sky + .now-card { margin-top: -54px; z-index: 2; }
+
+/* quick actions */
+.quick { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 18px; }
+.q-tile {
+  position: relative; overflow: hidden; display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+  min-height: 112px; padding: 14px; border-radius: 22px; color: #fff; text-align: left;
+  box-shadow: 0 12px 24px -14px var(--q-shadow, rgba(0, 0, 0, .4)); transition: transform .1s;
+}
+.q-tile:active { transform: scale(.97); }
+.q-tile::after { /* soft highlight blob */
+  content: ""; position: absolute; width: 120px; height: 120px; right: -40px; bottom: -50px; border-radius: 50%;
+  background: rgba(255, 255, 255, .14);
+}
+.q-ic { width: 44px; height: 44px; border-radius: 14px; display: grid; place-items: center; background: rgba(255, 255, 255, .2); font-size: 23px; margin-bottom: 8px; }
+.q-tile b { font-size: 20px; font-weight: 800; line-height: 1.15; position: relative; z-index: 1; }
+.q-tile small { font-size: 14px; font-weight: 600; opacity: .88; position: relative; z-index: 1; }
+.q-record { background: linear-gradient(150deg, #e2553a, var(--stamp)); --q-shadow: rgba(194, 59, 34, .7); }
+.q-photo  { background: linear-gradient(150deg, #f0a03c, #d07a12); --q-shadow: rgba(208, 122, 18, .7); }
+.q-ask    { background: linear-gradient(150deg, #2f9a6c, var(--green)); --q-shadow: rgba(29, 122, 82, .7); }
+.q-scan   { background: linear-gradient(150deg, #3a64c4, var(--pen)); --q-shadow: rgba(31, 71, 163, .7); }
+
+/* latest parchi, as a little paper slip */
+.mini-parchi {
+  position: relative; display: block; width: 100%; text-align: left; margin-top: 18px; padding: 14px 16px 14px 30px;
+  background-color: var(--paper);
+  background-image: linear-gradient(90deg, transparent 18px, var(--margin) 18px 20px, transparent 20px),
+    repeating-linear-gradient(transparent 0 31px, var(--rule) 31px 32px);
+  border-radius: 8px; box-shadow: var(--shadow-2); transform: rotate(-.6deg); transition: transform .15s;
+}
+.mini-parchi:active { transform: rotate(0) scale(.99); }
+.mp-head { display: flex; align-items: center; gap: 10px; padding-bottom: 6px; margin-bottom: 4px; border-bottom: 2px solid var(--ink); }
+.mp-head > span:nth-child(2) { flex: 1; display: flex; flex-direction: column; line-height: 1.15; }
+.mp-head b { font-family: var(--f-head); font-weight: 400; font-size: 19px; }
+.mp-head small { font-size: 13px; color: var(--pen); font-weight: 700; }
+.mp-rx { font-family: var(--f-head); font-size: 30px; color: var(--stamp); line-height: 1; }
+.mp-chev { color: var(--ink-3); font-size: 20px; }
+.mp-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 4px 80px 4px 0; }
+.mp-row b { font-size: 17px; font-weight: 800; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.mp-pat { font-weight: 800; font-size: 16px; color: #cfc3a6; letter-spacing: 1px; white-space: nowrap; }
+.mp-pat i { font-style: normal; }
+.mp-pat i.on { color: var(--pen); }
+.mp-sos { font-size: 13px; font-weight: 800; color: var(--stamp); white-space: nowrap; }
+.mp-more { display: block; font-family: var(--f-hand); color: var(--pen); font-size: 16px; padding-top: 2px; }
+.mp-stamp {
+  position: absolute; right: 14px; bottom: 14px; width: 66px; height: 66px; border-radius: 50%;
+  display: grid; place-items: center; align-content: center; color: var(--stamp); border: 3px solid var(--stamp);
+  transform: rotate(-14deg); opacity: .85; mix-blend-mode: multiply; font-size: 18px;
+}
+.mp-stamp .ic { stroke-width: 3; }
+.mp-stamp b { font-size: 11px; font-weight: 800; letter-spacing: .5px; line-height: 1; }
+/* let the hills peek out above the card; keep clouds off the greeting */
+.sky { padding-bottom: 92px; min-height: 196px; }
+.sky + .now-card { margin-top: -44px; }
+.sky-cloud.c1 { top: 108px; left: 34%; }
+.sky-cloud.c2 { top: 92px; left: 70%; }

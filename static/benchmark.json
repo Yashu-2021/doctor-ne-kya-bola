@@ -40,10 +40,12 @@
     "p90_ms": 2476
   },
   "ask": {
-    "cases": 6,
+    "cases": 9,
     "answered_correctly": 100.0,
+    "general_with_check": 100.0,
     "refused_when_not_in_visit": 100.0,
-    "median_ms": 1034
+    "emergency_caught": 100.0,
+    "median_ms": 1268
   },
   "models": [
     "gemini-3.5-flash-lite"

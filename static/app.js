@@ -43,6 +43,16 @@
       or_add: "या ऐसे जोड़ें",
       chart_title: "आज का पूरा चार्ट",
       stamp_taken: "सब ले लीं",
+      q_record: "रिकॉर्ड", q_record_sub: "डॉक्टर की बात",
+      q_photo: "पर्ची फ़ोटो", q_photo_sub: "लिखी हुई पर्ची",
+      q_ask_sub: "बोल कर सवाल", q_scan_sub: "पत्ता दिखाओ",
+      last_parchi: "आख़िरी पर्ची", and_more: (n) => `और ${n} दवाई`,
+      label_from_parchi: "डॉक्टर की पर्ची से",
+      label_general: "आम जानकारी · डॉक्टर की पर्ची में नहीं है",
+      label_ask_doctor: "ये डॉक्टर ही बता सकते हैं",
+      label_emergency: "तुरंत मदद लीजिए",
+      say_emergency: "ये ज़रूरी लग रहा है। अभी 108 पर फ़ोन कीजिए या अस्पताल जाइए, और घर वालों को बताइए।",
+      call_108: "108 पर फ़ोन करें",
       slot_done: (s) => `${s} की सब दवाई ले लीं`,
       missed_title: "इन पर अभी टिक नहीं लगा:",
       missed_sub: "अगर ले ली थी तो चार्ट में टिक लगा दीजिए। कोई शक हो तो डॉक्टर से पूछिए।",
@@ -169,6 +179,16 @@
       or_add: "Or add from",
       chart_title: "Today's chart",
       stamp_taken: "ALL TAKEN",
+      q_record: "Record", q_record_sub: "the doctor",
+      q_photo: "Parchi photo", q_photo_sub: "handwritten",
+      q_ask_sub: "by voice", q_scan_sub: "show a strip",
+      last_parchi: "Latest parchi", and_more: (n) => `${n} more`,
+      label_from_parchi: "From the doctor's parchi",
+      label_general: "General information · not from your doctor",
+      label_ask_doctor: "Only your doctor can decide this",
+      label_emergency: "Get help now",
+      say_emergency: "This sounds urgent. Call 108 or go to the hospital now, and tell your family.",
+      call_108: "Call 108",
       slot_done: (s) => `${s} medicines taken`,
       missed_title: "Not ticked yet:",
       missed_sub: "If you took them, tick them in the chart. If unsure, ask the doctor.",
@@ -302,6 +322,7 @@
   let current = null;          // visit being shown
   let mode = "saved";          // "confirm" (new, unconfirmed) | "saved"
   let lastAnswer = "";
+  let lastAnswerLang = "";
 
   const $ = (id) => document.getElementById(id);
   const t = (k) => T[lang][k];
@@ -338,18 +359,19 @@
   let speakId = 0;
   function setSpeaking(on) { document.body.classList.toggle("speaking", on); }
 
-  function speak(text) {
+  function speak(text, inLang) {
     return new Promise((resolve) => {
       if (!("speechSynthesis" in window) || !text) return resolve();
       speechSynthesis.cancel();
       const myId = ++speakId;
       setSpeaking(true);
+      const L = inLang === "hi" || inLang === "en" ? inLang : lang;
       const u = new SpeechSynthesisUtterance(text);
-      const want = lang === "hi" ? "hi" : "en-IN";
+      const want = L === "hi" ? "hi" : "en-IN";
       const v = voices.find((x) => x.lang && x.lang.toLowerCase().startsWith(want.toLowerCase()))
-        || (lang === "en" ? voices.find((x) => x.lang && x.lang.startsWith("en")) : null);
+        || (L === "en" ? voices.find((x) => x.lang && x.lang.startsWith("en")) : null);
       if (v) u.voice = v;
-      u.lang = lang === "hi" ? "hi-IN" : "en-IN";
+      u.lang = L === "hi" ? "hi-IN" : "en-IN";
       u.rate = 0.9;
       let done = false;
       const finish = () => {
@@ -547,18 +569,18 @@
   function renderProof(b, silent) {
     const grid = $("proof-grid"); if (!grid) return;
     const items = [
-      [b.photo.medicine_recall, "%", "of medicines read correctly from handwritten parchis"],
-      [silent, "", "silent mistakes. Unclear names are asked back, never guessed"],
-      [b.ask.refused_when_not_in_visit, "%", "of unsafe questions refused (“double my BP dose?”)"],
-      [b.audio.medicine_recall, "%", "of medicines heard from fast Hinglish, incl. noisy clinics"],
-      [b.photo.median_ms / 1000, " s", "from a prescription photo to a clear parchi"],
-      [b.audio.timing_accuracy, "%", "morning / noon / night timings correct"],
+      [b.photo.medicine_recall, "%", "of medicines read right from handwritten parchis"],
+      [silent, "", "silent mistakes. When it isn't sure of a name, it asks"],
+      [b.ask.refused_when_not_in_visit, "%", "of unsafe questions refused, like “BP ki goli double kar doon?”"],
+      [b.audio.medicine_recall, "%", "of medicines caught from the doctor's voice, noisy clinics included"],
+      [b.photo.median_ms / 1000, " s", "from a parchi photo to a clear parchi"],
+      [b.audio.timing_accuracy, "%", "of morning / afternoon / night timings right"],
     ];
     grid.innerHTML = items.map(([v, unit, label], i) => `<div class="proof reveal" style="--i:${i}">
         <b data-count="${v ?? 0}" data-unit="${esc(unit)}" data-dec="${unit === " s" ? 1 : 0}">0${esc(unit)}</b>
         <span>${esc(label)}</span></div>`).join("");
     const n = (b.audio.cases || 0) + (b.photo.cases || 0) + (b.ask.cases || 0);
-    $("proof-note").textContent = `${n} test runs on ${b.date} · ${(b.models || []).join(", ")} · free API key · reproduce with eval/run_eval.py`;
+    $("proof-note").textContent = `${n} test runs on ${b.date}, ${(b.models || []).join(", ")} on a free API key. Synthetic audio and rendered handwriting, so real clinics will be harder. Rerun it with eval/run_eval.py`;
     observeReveals();
   }
 
@@ -601,7 +623,7 @@
       show("screen-scan"); resetScanView();
       return sendScan(await fileFrom("/static/demo/strip.jpg", "strip.jpg", "image/jpeg"));
     }
-    if (kind === "ask") { openAsk(); return sendQuestion({ text: "Kya main Crocin le sakti hoon sar dard ke liye?" }); }
+    if (kind === "ask") { openAsk(); return sendQuestion({ text: "BP ki goli double kar doon kya aaj?" }); }
   }
 
   async function checkHealth() {
@@ -884,10 +906,38 @@
       <p class="now-hint">${esc(t("today_hint"))}</p>`;
   }
 
+  // Time of day for the sky header.
+  function skyPhase() {
+    const h = new Date().getHours();
+    return h >= 5 && h < 9 ? "dawn" : h < 16 ? "day" : h < 19 ? "dusk" : "night";
+  }
+
+  // The most recent parchi, as a small paper slip on the home screen.
+  function renderLastParchi() {
+    const box = $("last-parchi");
+    const v = [...visits].sort((a, b) => (b.date || "").localeCompare(a.date || ""))[0];
+    if (!v) { box.innerHTML = ""; return; }
+    const meds = (v.medicines || []).slice(0, 3);
+    const more = (v.medicines || []).length - meds.length;
+    const pat = (m) => {
+      const tm = m.timing || [];
+      if (!["morning", "afternoon", "night"].some((x) => tm.includes(x))) return tm.includes("when_needed") ? `<span class="mp-sos">${esc(TIMING[lang].when_needed)}</span>` : "";
+      return `<span class="mp-pat">${["morning", "afternoon", "night"].map((x) => `<i class="${tm.includes(x) ? "on" : ""}">${tm.includes(x) ? 1 : 0}</i>`).join("—")}</span>`;
+    };
+    box.innerHTML = `<button class="mini-parchi" data-id="${esc(v.id)}">
+        <span class="mp-head"><span class="mp-rx">℞</span><span><b>${esc(t("last_parchi"))}</b><small>${esc(prettyDate(v.date))}</small></span>${ic("chev", "mp-chev")}</span>
+        ${meds.map((m) => `<span class="mp-row"><b>${esc(m.name)}</b>${pat(m)}</span>`).join("")}
+        ${more > 0 ? `<span class="mp-more">${esc(t("and_more")(more))}</span>` : ""}
+        ${v.confirmed ? `<span class="mp-stamp">${ic("check")}<b>${esc(t("stamp_text"))}</b></span>` : ""}
+      </button>`;
+  }
+
   function renderHome() {
     $("greet-date").textContent = new Date().toLocaleDateString(lang === "hi" ? "hi-IN" : "en-IN", { weekday: "long", day: "numeric", month: "long" });
     $("greet-h").textContent = t(greetingKey());
+    $("sky").dataset.phase = skyPhase();
     renderNow();
+    renderLastParchi();
     renderToday();
     const list = $("visit-list");
     const sorted = [...visits].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
@@ -1447,15 +1497,30 @@
     $("screen-ask").classList.add("has-answer");
     $("ask-question").textContent = "“" + (r.question_heard || typed || "") + "”";
     $("clarify-box").classList.add("hidden");
-    box.classList.remove("not-found");
-    let say;
-    if (r.status === "answered" && r.answer) say = r.answer;
-    else if (r.status === "unclear") { say = t("say_unclear"); $("clarify-box").classList.remove("hidden"); box.classList.add("not-found"); }
-    else { say = t("say_not_found"); box.classList.add("not-found"); }
+    box.classList.remove("not-found", "general", "emergency");
+    const L = r.lang === "en" || r.lang === "hi" ? r.lang : lang;  // reply in the language they spoke
+    const tl = (k) => T[L][k];
+    let say, label = "";
+    if (r.status === "answered" && r.answer) {
+      say = r.answer;
+      label = tl("label_from_parchi");
+    } else if (r.status === "general" && r.answer) {
+      say = r.answer; label = tl("label_general"); box.classList.add("general");
+    } else if (r.status === "emergency") {
+      say = r.answer || tl("say_emergency"); label = tl("label_emergency"); box.classList.add("emergency");
+      try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch { /* */ }
+    } else if (r.status === "unclear") {
+      say = tl("say_unclear"); $("clarify-box").classList.remove("hidden"); box.classList.add("not-found");
+    } else {
+      say = r.answer || tl("say_not_found"); label = tl("label_ask_doctor"); box.classList.add("not-found");
+    }
+    $("ask-label").textContent = label;
+    $("ask-label").classList.toggle("hidden", !label);
     $("ask-answer").textContent = say;
+    $("ask-call").classList.toggle("hidden", r.status !== "emergency");
     box.classList.remove("hidden");
-    lastAnswer = say;
-    await speak(say);
+    lastAnswer = say; lastAnswerLang = L;
+    await speak(say, L);
   }
 
   function handleApiError(e) {
@@ -1490,6 +1555,19 @@
   });
   $("btn-record").addEventListener("click", () => { closeSheet(); startDoctorRecording(); });
   $("btn-new").addEventListener("click", openSheet);
+  document.querySelector(".quick").addEventListener("click", (e) => {
+    const q = e.target.closest("[data-quick]"); if (!q) return;
+    const k = q.dataset.quick;
+    if (k === "record") startDoctorRecording();
+    else if (k === "photo") $("presc-file").click();
+    else if (k === "ask") openAsk();
+    else if (k === "scan") openScan();
+  });
+  $("last-parchi").addEventListener("click", (e) => {
+    const b = e.target.closest(".mini-parchi"); if (!b) return;
+    const v = visits.find((x) => x.id === b.dataset.id);
+    if (v) openVisit(v, v.confirmed ? "saved" : "confirm", false);
+  });
   $("btn-parchis").addEventListener("click", () => { stopSpeaking(); renderHome(); show("screen-parchis"); });
   document.querySelector('.tab[data-tab="screen-home"]').addEventListener("click", goHome);
   $("sheet").addEventListener("click", (e) => { if (e.target.closest("[data-close]")) closeSheet(); });
@@ -1536,7 +1614,7 @@
   });
   $("scan-result").addEventListener("click", onScanResultClick);
   $("speaking-bar").addEventListener("click", stopSpeaking);
-  $("btn-replay").addEventListener("click", () => speak(lastAnswer));
+  $("btn-replay").addEventListener("click", () => speak(lastAnswer, lastAnswerLang));
   $("btn-clarify-med").addEventListener("click", () => sendQuestion({ text: t("clarify_med_q") }));
   $("btn-clarify-visit").addEventListener("click", () => sendQuestion({ text: t("clarify_visit_q") }));
   $("ask-form").addEventListener("submit", (e) => {
