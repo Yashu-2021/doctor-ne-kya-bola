@@ -45,6 +45,10 @@ Rules:
 - Never invent anything. If something was not said, leave it empty / null / "not_said".
 - Medicine names: write them in English letters exactly as you heard them. If you are not
   sure of the name, set name_confidence to "low".
+- Only list a medicine if you clearly heard the DOCTOR say it. If other people are talking, or
+  noise or fast speech makes a name hard to catch, set name_confidence to "low". Never list a
+  medicine because it sounds like something in the spelling list below.
+- In "transcript", write medicine names in English letters, even if the rest is in Devanagari.
 - "subah" = morning, "dopahar" = afternoon, "raat"/"sote waqt" = night,
   "khaane se pehle"/"khali pet" = before_food, "khaane ke baad" = after_food.
   "1-0-1" style means morning and night.
@@ -54,8 +58,9 @@ Rules:
   mean lifelong = true. Only set duration_days when the doctor says how long that medicine is for.
 - Write avoid_hi, tests_hi, other_advice_hi, next_visit_hi and purpose_hi in simple,
   short Devanagari Hindi that an elderly person understands.
-- audio_quality: "empty" if there is no real speech, "noisy" if parts of the doctor's
-  instructions were lost to noise, otherwise "clear". List lost parts in unclear_parts.
+- audio_quality: "empty" if there is no real speech. "noisy" if other voices, a crowd or noise
+  are loud enough that any of the doctor's words were hard to hear, even if you think you got
+  them. Otherwise "clear". List parts that were hard to hear in unclear_parts.
 """
 
 PHOTO_VISIT_PROMPT = """You are looking at a photo of a doctor's prescription (parchi) from an Indian clinic.

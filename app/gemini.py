@@ -1,9 +1,11 @@
 """Small Gemini REST client. Audio in, structured JSON out."""
 
+import array
 import asyncio
 import base64
 import json
 import logging
+import math
 import os
 import subprocess
 import tempfile
@@ -87,6 +89,26 @@ def to_wav(raw: bytes) -> bytes:
             raise GeminiError("audio_convert_failed: " + proc.stderr.decode(errors="ignore")[:300])
         with open(dst, "rb") as f:
             return f.read()
+
+
+def speech_to_noise_db(wav: bytes) -> float | None:
+    """How far the loud parts (speech) stand above the quiet parts (background), in dB.
+    Measured in code, so it doesn't depend on the model saying the audio was clear.
+    Clean recordings measure ~30-40 dB; a crowded clinic or a phone in a pocket ~8-12 dB."""
+    try:
+        pcm = array.array("h", wav[44:])  # 16-bit mono WAV from to_wav(); skip the header
+    except ValueError:
+        return None
+    n = 800  # 50 ms at 16 kHz
+    if len(pcm) < n * 20:
+        return None
+    levels = []
+    for i in range(0, len(pcm) - n, n):
+        frame = pcm[i:i + n]
+        levels.append(10 * math.log10(sum(x * x for x in frame) / n + 1))
+    levels.sort()
+    pick = lambda q: levels[int(q * (len(levels) - 1))]  # noqa: E731
+    return round(pick(0.95) - pick(0.15), 1)
 
 
 async def generate_json(prompt: str, schema: dict, audio: bytes | None = None, text: str | None = None,

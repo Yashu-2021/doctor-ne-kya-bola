@@ -13,6 +13,7 @@ All visits are stored on the user's phone (browser localStorage), not on the ser
 
 import datetime as dt
 import json
+from difflib import SequenceMatcher
 import re
 import time
 import uuid
@@ -34,8 +35,9 @@ MAX_IMAGE_BYTES = 8 * 1024 * 1024
 # Spelling hint for the model: common Indian medicine names. Speech models often mishear an English
 # drug name inside a Hindi sentence ("pan forty" -> "Tenpa"); knowing the real names fixes most of that.
 VOCAB_HINT = (
-    "\n\nCommon medicine names in Indian clinics, to help you spell what you hear or read. "
-    "Do NOT add a medicine just because it is in this list; only what the doctor actually said or wrote:\n"
+    "\n\nCommon medicine names in Indian clinics. Use this list ONLY to fix the spelling of a name "
+    "you clearly heard or read. Never list a medicine from here that the doctor did not clearly say or "
+    "write; if unsure, set name_confidence to \"low\":\n"
     + ", ".join(MEDICINES)
 )
 
@@ -55,12 +57,52 @@ async def read_audio(audio: UploadFile | None) -> bytes | None:
     return raw or None
 
 
-def postprocess_visit(raw: dict, keep: dict | None = None) -> dict:
-    """Fix medicine names against the known list and add id/date."""
+NOISY_BELOW_DB = 12  # see eval/: clean recordings ~30-40 dB, crowded clinic / phone mic ~8-12 dB
+
+
+def mark_noise(raw: dict, audio: bytes | None) -> None:
+    """Measure background noise in code and note it on the model's answer."""
+    if not audio:
+        return
+    try:
+        snr = gemini.speech_to_noise_db(gemini.to_wav(audio))
+    except gemini.GeminiError:
+        return
+    raw["_noisy_signal"] = snr is not None and snr < NOISY_BELOW_DB
+    if isinstance(raw.get("meta"), dict):
+        raw["meta"]["speech_to_noise_db"] = snr
+
+
+def _latin_words(text: str) -> list[str]:
+    return re.findall(r"[a-z]+", (text or "").lower())
+
+
+def heard_in_transcript(heard: str, transcript: str) -> bool:
+    """Is this medicine name actually in what was heard? Guards against the model 'hearing' a name
+    from the spelling list in background noise. Unknown (Devanagari-only transcript) counts as yes."""
+    words = _latin_words(transcript)
+    name = [w for w in _latin_words(heard) if len(w) >= 3 and w not in {"tab", "cap", "syp", "mg", "mcg"}]
+    if not words or not name:
+        return True
+    target = "".join(name)
+    joined = ["".join(words[i:i + n]) for n in (1, 2, 3) for i in range(len(words) - n + 1)]
+    return any(SequenceMatcher(None, target, j).ratio() >= 0.8 for j in joined)
+
+
+def postprocess_visit(raw: dict, keep: dict | None = None, from_audio: bool = False) -> dict:
+    """Fix medicine names against the known list and add id/date.
+    For audio, be stricter: a name that isn't in the transcript, or any name when the audio was noisy,
+    is put to the patient as a question ("Kya ye dawai thi?") instead of being shown as certain."""
     meds = []
+    if from_audio and raw.get("_noisy_signal"):
+        raw["audio_quality"] = "noisy"  # measured in code: too much background to trust any name blindly
+    noisy = from_audio and (raw.get("audio_quality") == "noisy" or bool(raw.get("unclear_parts")))
     for m in raw.get("medicines", []):
         heard = (m.get("heard_name") or "").strip()
-        match = match_medicine(heard, llm_confident=m.get("name_confidence") != "low")
+        sure = m.get("name_confidence") != "low"
+        if from_audio and (noisy or not heard_in_transcript(heard, raw.get("transcript", ""))):
+            sure = False
+        match = match_medicine(heard, llm_confident=sure)
         meds.append({
             "name": match["name"],
             "heard_name": heard,
@@ -173,7 +215,8 @@ async def new_visit(audio: UploadFile = File(...)):
     raw, e = await call_model(VISIT_PROMPT + VOCAB_HINT, VISIT_SCHEMA, audio=raw_audio, accurate=True)
     if e:
         return e
-    return postprocess_visit(raw)
+    mark_noise(raw, raw_audio)
+    return postprocess_visit(raw, from_audio=True)
 
 
 @app.post("/api/visit-photo")
@@ -208,7 +251,8 @@ async def correct_visit(visit: str = Form(...), audio: UploadFile | None = File(
     raw, e = await call_model(prompt, VISIT_SCHEMA, audio=raw_audio, text=text, accurate=bool(raw_audio))
     if e:
         return e
-    return postprocess_visit(raw, keep=current)
+    mark_noise(raw, raw_audio)
+    return postprocess_visit(raw, keep=current, from_audio=bool(raw_audio))
 
 
 @app.post("/api/ask")

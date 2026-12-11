@@ -1,0 +1,21 @@
+{
+  "_about": "Harder, closer-to-real test inputs: printed EMR prescription, messy handwriting, Hindi mix, all degraded like a bad phone photo; and the eval/ doctor recordings made to sound like a phone mic in a crowded clinic. Same answer format as eval/cases.json.",
+  "photo": [
+    {"id": "h1_printed_emr", "style": "printed",
+     "lines": ["1. TAB. ATORVA 20 MG &nbsp;&nbsp; 0-0-1 &nbsp;&nbsp; After food &nbsp;&nbsp; 30 days", "2. TAB. CLOPILET 75 &nbsp;&nbsp; 1-0-0 &nbsp;&nbsp; After food &nbsp;&nbsp; Continue", "3. TAB. PANTOCID DSR &nbsp;&nbsp; 1-0-0 &nbsp;&nbsp; Before breakfast &nbsp;&nbsp; 15 days", "4. CAP. BECOSULES &nbsp;&nbsp; 0-1-0 &nbsp;&nbsp; After food &nbsp;&nbsp; 30 days", "Advice: Low fat diet, walk 30 min", "Review after 1 month"],
+     "meds": [{"name": "Atorva", "timing": "n", "food": "after"}, {"name": "Clopilet", "timing": "m", "food": "after"}, {"name": "Pantocid DSR", "timing": "m", "food": "before"}, {"name": "Becosules", "timing": "a", "food": "after"}],
+     "next_visit_days": 30},
+    {"id": "h2_cursive", "style": "Rock Salt",
+     "lines": ["Tab Amlong 5 &nbsp; OD", "Tab Glycomet 500 &nbsp; BD &nbsp; PC", "Tab Thyronorm 50 mcg &nbsp; OD empty stomach", "R/V 2 wks"],
+     "meds": [{"name": "Amlong", "timing": "m", "food": null}, {"name": "Glycomet", "timing": "mn", "food": "after"}, {"name": "Thyronorm", "timing": "m", "food": "before"}],
+     "next_visit_days": 14},
+    {"id": "h3_hindi_mix", "style": "Kalam",
+     "lines": ["Tab Shelcal 500 &nbsp; 0-1-0 &nbsp; खाने के बाद", "Tab Livogen &nbsp; 0-0-1", "Syp Cremaffin &nbsp; 2 चम्मच रात को", "दूध, दही रोज़ लें", "15 दिन बाद दिखाएँ"],
+     "meds": [{"name": "Shelcal", "timing": "a", "food": "after"}, {"name": "Livogen", "timing": "n", "food": null}, {"name": "Cremaffin", "timing": "n", "food": null}],
+     "next_visit_days": 15},
+    {"id": "h4_scrawl", "style": "Reenie Beanie",
+     "lines": ["Tab Augmentin 625 &nbsp; 1-0-1 &nbsp; x 5d", "Tab Pan 40 &nbsp; 1-0-0 &nbsp; AC &nbsp; x 5d", "Tab Montair LC &nbsp; 0-0-1 &nbsp; x 10d", "Tab Dolo 650 &nbsp; SOS"],
+     "meds": [{"name": "Augmentin", "timing": "mn", "food": null}, {"name": "Pan 40", "timing": "m", "food": "before"}, {"name": "Montair LC", "timing": "n", "food": null}, {"name": "Dolo 650", "timing": "s", "food": null}],
+     "next_visit_days": null}
+  ]
+}

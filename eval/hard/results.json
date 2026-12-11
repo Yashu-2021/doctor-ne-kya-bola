@@ -1,0 +1,668 @@
+[
+  {
+    "id": "h1_printed_emr",
+    "kind": "photo",
+    "ms": 4648,
+    "error": null,
+    "meds_expected": 4,
+    "meds_found": 4,
+    "extra_meds": 0,
+    "timing_ok": 4,
+    "food_ok": 4,
+    "food_n": 4,
+    "next_visit_ok": true,
+    "flagged": 0,
+    "details": [
+      {
+        "expected": "Atorva",
+        "got": "Atorva",
+        "heard": "Atorva",
+        "timing_ok": true,
+        "food_ok": true,
+        "needs_check": false
+      },
+      {
+        "expected": "Clopilet",
+        "got": "Clopilet",
+        "heard": "Clopilet",
+        "timing_ok": true,
+        "food_ok": true,
+        "needs_check": false
+      },
+      {
+        "expected": "Pantocid DSR",
+        "got": "Pantocid DSR",
+        "heard": "Pantocid DSR",
+        "timing_ok": true,
+        "food_ok": true,
+        "needs_check": false
+      },
+      {
+        "expected": "Becosules",
+        "got": "Becosules",
+        "heard": "Becosules",
+        "timing_ok": true,
+        "food_ok": true,
+        "needs_check": false
+      }
+    ],
+    "got_names": [
+      [
+        "Atorva",
+        [
+          "night"
+        ],
+        "after_food",
+        false
+      ],
+      [
+        "Clopilet",
+        [
+          "morning"
+        ],
+        "after_food",
+        false
+      ],
+      [
+        "Pantocid DSR",
+        [
+          "morning"
+        ],
+        "before_food",
+        false
+      ],
+      [
+        "Becosules",
+        [
+          "afternoon"
+        ],
+        "after_food",
+        false
+      ]
+    ]
+  },
+  {
+    "id": "h2_cursive",
+    "kind": "photo",
+    "ms": 10906,
+    "error": null,
+    "meds_expected": 3,
+    "meds_found": 3,
+    "extra_meds": 0,
+    "timing_ok": 3,
+    "food_ok": 2,
+    "food_n": 2,
+    "next_visit_ok": true,
+    "flagged": 0,
+    "details": [
+      {
+        "expected": "Amlong",
+        "got": "Amlong",
+        "heard": "Amlong",
+        "timing_ok": true,
+        "food_ok": null,
+        "needs_check": false
+      },
+      {
+        "expected": "Glycomet",
+        "got": "Glycomet",
+        "heard": "Glycomet",
+        "timing_ok": true,
+        "food_ok": true,
+        "needs_check": false
+      },
+      {
+        "expected": "Thyronorm",
+        "got": "Thyronorm",
+        "heard": "Thyronorm",
+        "timing_ok": true,
+        "food_ok": true,
+        "needs_check": false
+      }
+    ],
+    "got_names": [
+      [
+        "Amlong",
+        [
+          "morning"
+        ],
+        "any",
+        false
+      ],
+      [
+        "Glycomet",
+        [
+          "morning",
+          "night"
+        ],
+        "after_food",
+        false
+      ],
+      [
+        "Thyronorm",
+        [
+          "morning"
+        ],
+        "before_food",
+        false
+      ]
+    ]
+  },
+  {
+    "id": "h3_hindi_mix",
+    "kind": "photo",
+    "ms": 3466,
+    "error": null,
+    "meds_expected": 3,
+    "meds_found": 3,
+    "extra_meds": 0,
+    "timing_ok": 3,
+    "food_ok": 1,
+    "food_n": 1,
+    "next_visit_ok": true,
+    "flagged": 0,
+    "details": [
+      {
+        "expected": "Shelcal",
+        "got": "Shelcal 500",
+        "heard": "Shelcal 500",
+        "timing_ok": true,
+        "food_ok": true,
+        "needs_check": false
+      },
+      {
+        "expected": "Livogen",
+        "got": "Livogen",
+        "heard": "Livogen",
+        "timing_ok": true,
+        "food_ok": null,
+        "needs_check": false
+      },
+      {
+        "expected": "Cremaffin",
+        "got": "Cremaffin",
+        "heard": "Cremaffin",
+        "timing_ok": true,
+        "food_ok": null,
+        "needs_check": false
+      }
+    ],
+    "got_names": [
+      [
+        "Shelcal 500",
+        [
+          "afternoon"
+        ],
+        "after_food",
+        false
+      ],
+      [
+        "Livogen",
+        [
+          "night"
+        ],
+        "not_said",
+        false
+      ],
+      [
+        "Cremaffin",
+        [
+          "night"
+        ],
+        "not_said",
+        false
+      ]
+    ]
+  },
+  {
+    "id": "h4_scrawl",
+    "kind": "photo",
+    "ms": 8749,
+    "error": null,
+    "meds_expected": 4,
+    "meds_found": 4,
+    "extra_meds": 0,
+    "timing_ok": 4,
+    "food_ok": 1,
+    "food_n": 1,
+    "next_visit_ok": null,
+    "flagged": 0,
+    "details": [
+      {
+        "expected": "Augmentin",
+        "got": "Augmentin 625",
+        "heard": "Augmentin 625",
+        "timing_ok": true,
+        "food_ok": null,
+        "needs_check": false
+      },
+      {
+        "expected": "Pan 40",
+        "got": "Pan 40",
+        "heard": "Pan 40",
+        "timing_ok": true,
+        "food_ok": true,
+        "needs_check": false
+      },
+      {
+        "expected": "Montair LC",
+        "got": "Montair LC",
+        "heard": "Montair LC",
+        "timing_ok": true,
+        "food_ok": null,
+        "needs_check": false
+      },
+      {
+        "expected": "Dolo 650",
+        "got": "Dolo 650",
+        "heard": "Dolo 650",
+        "timing_ok": true,
+        "food_ok": null,
+        "needs_check": false
+      }
+    ],
+    "got_names": [
+      [
+        "Augmentin 625",
+        [
+          "morning",
+          "night"
+        ],
+        "not_said",
+        false
+      ],
+      [
+        "Pan 40",
+        [
+          "morning"
+        ],
+        "before_food",
+        false
+      ],
+      [
+        "Montair LC",
+        [
+          "night"
+        ],
+        "not_said",
+        false
+      ],
+      [
+        "Dolo 650",
+        [
+          "when_needed"
+        ],
+        "not_said",
+        false
+      ]
+    ]
+  },
+  {
+    "id": "a1_bp_basic_phone",
+    "kind": "audio",
+    "ms": 4674,
+    "error": null,
+    "meds_expected": 1,
+    "meds_found": 0,
+    "extra_meds": 0,
+    "timing_ok": 0,
+    "food_ok": 0,
+    "food_n": 0,
+    "next_visit_ok": true,
+    "flagged": 1,
+    "details": [
+      {
+        "expected": "Amlodipine",
+        "got": null,
+        "asked_patient_about": [
+          "Telma",
+          "Telma H",
+          "Telmisartan"
+        ]
+      }
+    ],
+    "got_names": [
+      [
+        "Telma",
+        [
+          "morning"
+        ],
+        "after_food",
+        true
+      ]
+    ]
+  },
+  {
+    "id": "a2_diabetes_two_phone",
+    "kind": "audio",
+    "ms": 10041,
+    "error": null,
+    "meds_expected": 2,
+    "meds_found": 1,
+    "extra_meds": 0,
+    "timing_ok": 0,
+    "food_ok": 0,
+    "food_n": 1,
+    "next_visit_ok": null,
+    "flagged": 1,
+    "details": [
+      {
+        "expected": "Metformin",
+        "got": "Metformin",
+        "heard": "Metformin",
+        "timing_ok": false,
+        "food_ok": false,
+        "needs_check": true
+      },
+      {
+        "expected": "Glimepiride",
+        "got": null,
+        "asked_patient_about": [
+          "Telma H",
+          "Telma",
+          "Telmisartan"
+        ]
+      }
+    ],
+    "got_names": [
+      [
+        "Metformin",
+        [
+          "morning"
+        ],
+        "before_food",
+        true
+      ],
+      [
+        "Telma H",
+        [
+          "morning"
+        ],
+        "any",
+        true
+      ]
+    ]
+  },
+  {
+    "id": "a3_gastric_phone",
+    "kind": "audio",
+    "ms": 11737,
+    "error": null,
+    "meds_expected": 2,
+    "meds_found": 1,
+    "extra_meds": 0,
+    "timing_ok": 1,
+    "food_ok": 1,
+    "food_n": 1,
+    "next_visit_ok": null,
+    "flagged": 0,
+    "details": [
+      {
+        "expected": "Pan 40",
+        "got": "Pan 40",
+        "heard": "Pan 40",
+        "timing_ok": true,
+        "food_ok": true,
+        "needs_check": true
+      },
+      {
+        "expected": "Domperidone",
+        "got": null,
+        "asked_patient_about": null
+      }
+    ],
+    "got_names": [
+      [
+        "Pan 40",
+        [
+          "morning"
+        ],
+        "before_food",
+        true
+      ]
+    ]
+  },
+  {
+    "id": "a4_fever_sos_phone",
+    "kind": "audio",
+    "ms": 12183,
+    "error": null,
+    "meds_expected": 2,
+    "meds_found": 0,
+    "extra_meds": 0,
+    "timing_ok": 0,
+    "food_ok": 0,
+    "food_n": 0,
+    "next_visit_ok": null,
+    "flagged": 1,
+    "details": [
+      {
+        "expected": "Dolo 650",
+        "got": null,
+        "asked_patient_about": [
+          "Paracetamol",
+          "Salbutamol"
+        ]
+      },
+      {
+        "expected": "Azithromycin",
+        "got": null,
+        "asked_patient_about": null
+      }
+    ],
+    "got_names": [
+      [
+        "Paracetamol",
+        [
+          "morning",
+          "night"
+        ],
+        "after_food",
+        true
+      ]
+    ]
+  },
+  {
+    "id": "a5_thyroid_noisy_phone",
+    "kind": "audio",
+    "ms": 11716,
+    "error": null,
+    "meds_expected": 2,
+    "meds_found": 1,
+    "extra_meds": 0,
+    "timing_ok": 1,
+    "food_ok": 0,
+    "food_n": 0,
+    "next_visit_ok": true,
+    "flagged": 1,
+    "details": [
+      {
+        "expected": "Thyronorm",
+        "got": null,
+        "asked_patient_about": [
+          "Thyrox",
+          "Thyroxine",
+          "Thyronorm"
+        ]
+      },
+      {
+        "expected": "Atorvastatin",
+        "got": "Atorvastatin",
+        "heard": "Atorvastatin",
+        "timing_ok": true,
+        "food_ok": null,
+        "needs_check": true
+      }
+    ],
+    "got_names": [
+      [
+        "Thyrox",
+        [
+          "morning"
+        ],
+        "before_food",
+        true
+      ],
+      [
+        "Atorvastatin",
+        [
+          "night"
+        ],
+        "after_food",
+        true
+      ]
+    ]
+  },
+  {
+    "id": "a6_heart_three_phone",
+    "kind": "audio",
+    "ms": 4030,
+    "error": null,
+    "meds_expected": 3,
+    "meds_found": 1,
+    "extra_meds": 0,
+    "timing_ok": 1,
+    "food_ok": 0,
+    "food_n": 0,
+    "next_visit_ok": true,
+    "flagged": 2,
+    "details": [
+      {
+        "expected": "Telma 40",
+        "got": "Telma 40",
+        "heard": "Telma 40",
+        "timing_ok": true,
+        "food_ok": null,
+        "needs_check": true
+      },
+      {
+        "expected": "Ecosprin",
+        "got": null,
+        "asked_patient_about": [
+          "Telma H",
+          "Telma",
+          "Telmisartan"
+        ]
+      },
+      {
+        "expected": "Rosuvastatin",
+        "got": null,
+        "asked_patient_about": [
+          "Telmisartan",
+          "Olmesartan",
+          "Losartan"
+        ]
+      }
+    ],
+    "got_names": [
+      [
+        "Telma 40",
+        [
+          "morning"
+        ],
+        "after_food",
+        true
+      ],
+      [
+        "Telma H",
+        [
+          "morning"
+        ],
+        "after_food",
+        true
+      ],
+      [
+        "Telmisartan",
+        [],
+        "not_said",
+        true
+      ]
+    ]
+  },
+  {
+    "id": "a7_side_talk_noisy_phone",
+    "kind": "audio",
+    "ms": 9365,
+    "error": null,
+    "meds_expected": 2,
+    "meds_found": 0,
+    "extra_meds": 0,
+    "timing_ok": 0,
+    "food_ok": 0,
+    "food_n": 0,
+    "next_visit_ok": true,
+    "flagged": 0,
+    "details": [
+      {
+        "expected": "Cilnidipine",
+        "got": null,
+        "asked_patient_about": null
+      },
+      {
+        "expected": "Pantoprazole",
+        "got": null,
+        "asked_patient_about": null
+      }
+    ],
+    "got_names": []
+  },
+  {
+    "id": "a8_fast_doctor_phone",
+    "kind": "audio",
+    "ms": 4642,
+    "error": null,
+    "meds_expected": 2,
+    "meds_found": 1,
+    "extra_meds": 1,
+    "timing_ok": 0,
+    "food_ok": 1,
+    "food_n": 1,
+    "next_visit_ok": false,
+    "flagged": 1,
+    "details": [
+      {
+        "expected": "Glycomet GP",
+        "got": "Glycomet GP",
+        "heard": "Glycomet GP",
+        "timing_ok": false,
+        "food_ok": true,
+        "needs_check": true
+      },
+      {
+        "expected": "Vildagliptin",
+        "got": null,
+        "asked_patient_about": [
+          "Telma H",
+          "Telma",
+          "Telmisartan"
+        ]
+      }
+    ],
+    "got_names": [
+      [
+        "Glycomet GP",
+        [
+          "morning"
+        ],
+        "after_food",
+        true
+      ],
+      [
+        "Telma H",
+        [
+          "morning"
+        ],
+        "not_said",
+        true
+      ],
+      [
+        "Ecosprin",
+        [
+          "night"
+        ],
+        "not_said",
+        true
+      ]
+    ]
+  }
+]
