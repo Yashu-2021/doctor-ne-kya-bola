@@ -23,8 +23,17 @@ class GeminiError(Exception):
     pass
 
 
+def api_keys() -> list[str]:
+    """GEMINI_API_KEY plus optional backups in GEMINI_API_KEYS (comma-separated).
+    A free key runs out of daily quota quickly when many people try the demo; the next key takes over."""
+    keys = [os.getenv("GEMINI_API_KEY", "").strip()]
+    keys += [k.strip() for k in os.getenv("GEMINI_API_KEYS", "").split(",")]
+    return list(dict.fromkeys(k for k in keys if k))
+
+
 def api_key() -> str:
-    return os.getenv("GEMINI_API_KEY", "").strip()
+    keys = api_keys()
+    return keys[0] if keys else ""
 
 
 def model_name(accurate: bool = False) -> str:
@@ -48,8 +57,8 @@ NEXT_MODEL = RETRYABLE | {404}
 TRIES_PER_MODEL = 2
 QUOTA_COOLDOWN_S = 15 * 60       # daily quota used up
 MINUTE_COOLDOWN_S = 60           # per-minute limit hit: it frees up within a minute
-# model -> time until which we skip it, after Google said its daily/minute quota is used up.
-_cooldown: dict[str, float] = {}
+# (key number, model) -> time until which we skip it, after Google said its quota is used up.
+_cooldown: dict[tuple[int, str], float] = {}
 
 
 def _quota_exhausted(r: httpx.Response) -> bool:
@@ -83,8 +92,8 @@ def to_wav(raw: bytes) -> bytes:
 async def generate_json(prompt: str, schema: dict, audio: bytes | None = None, text: str | None = None,
                         image: bytes | None = None, image_mime: str = "image/jpeg",
                         accurate: bool = False) -> dict:
-    key = api_key()
-    if not key:
+    keys = api_keys()
+    if not keys:
         raise KeyNotSet()
 
     parts = [{"text": prompt}]
@@ -107,9 +116,13 @@ async def generate_json(prompt: str, schema: dict, audio: bytes | None = None, t
     r = None
     async with httpx.AsyncClient(timeout=30) as client:
         chain = model_chain(accurate)
-        # Skip models whose quota ran out recently (but never skip all of them).
-        live = [m for m in chain if _cooldown.get(m, 0) < time.monotonic()] or chain
-        for model in live:
+        # Every model on the first key, then every model on the next key, and so on.
+        # Skip pairs whose quota ran out recently (but never skip all of them).
+        pairs = [(i, k, m) for i, k in enumerate(keys) for m in chain]
+        live = [p for p in pairs if _cooldown.get((p[0], p[2]), 0) < time.monotonic()] or pairs
+        for ki, key, model in live:
+            if _cooldown.get((ki, model), 0) > time.monotonic() and len(live) > 1:
+                continue  # marked bad during this request (e.g. key rejected)
             url = f"{API_BASE}/models/{model}:generateContent"
             for attempt in range(TRIES_PER_MODEL):
                 try:
@@ -127,16 +140,21 @@ async def generate_json(prompt: str, schema: dict, audio: bytes | None = None, t
                     break
                 if _quota_exhausted(r):
                     wait = QUOTA_COOLDOWN_S if "perday" in r.text.lower() else MINUTE_COOLDOWN_S
-                    _cooldown[model] = time.monotonic() + wait
-                    log.warning("gemini %s quota hit, skipping it for %d s", model, wait)
+                    _cooldown[(ki, model)] = time.monotonic() + wait
+                    log.warning("gemini %s on key %d: quota hit, skipping it for %d s", model, ki + 1, wait)
                     break  # retrying this model won't help right now
                 log.warning("gemini %s busy (%d), try %d", model, r.status_code, attempt + 1)
                 if attempt + 1 < TRIES_PER_MODEL:
                     await asyncio.sleep(1.5)
             if r is not None and r.status_code == 200:
                 break
+            if r is not None and r.status_code in (400, 401, 403) and "api key" in r.text.lower():
+                log.warning("key %d rejected, trying the next key", ki + 1)
+                for m in chain:  # the key is wrong or disabled for every model
+                    _cooldown[(ki, m)] = time.monotonic() + 3600
+                continue
             if r is not None and r.status_code not in NEXT_MODEL:
-                break  # a real error (bad key, bad request): backups won't help
+                break  # a real error (bad request): backups won't help
             if r is not None:
                 log.warning("gemini %s failed (%d), trying next model", model, r.status_code)
     if r is None:

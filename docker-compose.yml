@@ -7,6 +7,7 @@ services:
     environment:
       # Read from a .env file next to this file, if present. The app still starts without it.
       - GEMINI_API_KEY=${GEMINI_API_KEY:-}
+      - GEMINI_API_KEYS=${GEMINI_API_KEYS:-}
       - GEMINI_MODEL=${GEMINI_MODEL:-gemini-3.5-flash-lite}
       - GEMINI_MODEL_ACCURATE=${GEMINI_MODEL_ACCURATE:-}
       - GEMINI_FALLBACK_MODELS=${GEMINI_FALLBACK_MODELS:-}

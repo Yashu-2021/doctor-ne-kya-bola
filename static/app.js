@@ -491,12 +491,19 @@
   // ---------- api ----------
   async function api(path, form) {
     const t0 = performance.now();
+    const sample = demoSample; demoSample = null;  // a saved answer may stand in for this request only
     let r, data = {};
     try {
       r = await fetch(path, { method: "POST", body: form });
       try { data = await r.json(); } catch { /* */ }
-    } catch (e) { logRun(path, null, performance.now() - t0, "network"); throw e; }
+    } catch (e) {
+      const saved = await savedDemoAnswer(sample);
+      if (saved) return saved;
+      logRun(path, null, performance.now() - t0, "network"); throw e;
+    }
     if (!r.ok) {
+      const saved = data.error !== "key_not_set" ? await savedDemoAnswer(sample) : null;
+      if (saved) return saved;
       logRun(path, null, performance.now() - t0, data.error || "http_" + r.status);
       const e = new Error(data.message || "error"); e.code = data.error || "http_" + r.status; throw e;
     }
@@ -613,7 +620,24 @@
     return new File([blob], name, { type });
   }
 
+  // Stage safety net: while a sample demo runs, if the live request fails (no internet, Google
+  // busy, quota used up) show the real answer saved earlier for that same sample, clearly marked.
+  let demoSample = null;
+  async function savedDemoAnswer(sample) {
+    if (!sample) return null;
+    try {
+      const r = await fetch(`/static/demo/fallback-${sample}.json`);
+      if (!r.ok) return null;
+      const d = await r.json();
+      if (d.medicines) { d.id = "demo" + Date.now(); d.date = todayISO(); d.confirmed = false; }
+      d.meta = { model: "saved answer (live request failed)", ms: 0 };
+      logRun({ photo: "/api/visit-photo", audio: "/api/visit", strip: "/api/scan", ask: "/api/ask" }[sample], d, 0);
+      return d;
+    } catch { return null; }
+  }
+
   async function runDemo(kind) {
+    demoSample = kind;
     stopSpeaking(); stopListening();
     if (!(await needKey())) return;
     if (kind === "audio") return addFromAudioFile(await fileFrom("/static/demo/doctor-voice.ogg", "doctor-voice.ogg", "audio/ogg"));
