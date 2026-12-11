@@ -270,6 +270,17 @@ async def scan(names: str = Form(...), image: UploadFile = File(...)):
             "read_name": raw.get("read_name", ""), "read_strength": raw.get("read_strength", "")}
 
 
+# Served from the site root so the service worker can control the whole app (install on phone, offline).
+@app.get("/sw.js")
+def service_worker():
+    return FileResponse(STATIC / "sw.js", media_type="application/javascript", headers={"Cache-Control": "no-cache"})
+
+
+@app.get("/manifest.webmanifest")
+def manifest():
+    return FileResponse(STATIC / "manifest.webmanifest", media_type="application/manifest+json")
+
+
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
 

@@ -891,3 +891,12 @@ a.btn { text-decoration: none; }
   .demo-sample { align-self: flex-start; margin-left: 14px; font-size: 13px; font-weight: 600; color: var(--pen); text-decoration: underline; text-underline-offset: 3px; }
   .demo-sample:hover { color: var(--stamp); }
 }
+
+/* "Add to your phone" card (shown only when the browser allows installing) */
+.install-card {
+  display: flex; align-items: center; gap: 14px; width: 100%; text-align: left; margin-top: 18px;
+  padding: 14px 16px; border-radius: var(--r); background: var(--surface); box-shadow: inset 0 0 0 2px var(--pen), var(--shadow-1);
+}
+.install-card .ic-wrap { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--pen-soft); color: var(--pen); font-size: 22px; flex: 0 0 auto; }
+.install-card b { display: block; font-size: 18px; }
+.install-card small { font-size: 14px; color: var(--ink-3); }

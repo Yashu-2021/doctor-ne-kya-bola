@@ -1,0 +1,17 @@
+{
+  "name": "Doctor Ne Kya Bola",
+  "short_name": "Doctor Ne Kya Bola",
+  "description": "डॉक्टर की बात और पर्ची, साफ़ हिंदी में सुनिए।",
+  "lang": "hi",
+  "start_url": "/?source=app",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f3ea",
+  "theme_color": "#c23b22",
+  "icons": [
+    { "src": "/static/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "/static/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "/static/icons/maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

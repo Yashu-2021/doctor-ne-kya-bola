@@ -43,6 +43,8 @@
       or_add: "या ऐसे जोड़ें",
       chart_title: "आज का पूरा चार्ट",
       stamp_taken: "सब ले लीं",
+      install_title: "फ़ोन में ऐप की तरह जोड़ें",
+      install_sub: "होम स्क्रीन पर आइकन, बिना इंटरनेट भी खुलेगा",
       q_record: "रिकॉर्ड", q_record_sub: "डॉक्टर की बात",
       q_photo: "पर्ची फ़ोटो", q_photo_sub: "लिखी हुई पर्ची",
       q_ask_sub: "बोल कर सवाल", q_scan_sub: "पत्ता दिखाओ",
@@ -179,6 +181,8 @@
       or_add: "Or add from",
       chart_title: "Today's chart",
       stamp_taken: "ALL TAKEN",
+      install_title: "Add to your phone like an app",
+      install_sub: "Icon on the home screen, opens even offline",
       q_record: "Record", q_record_sub: "the doctor",
       q_photo: "Prescription photo", q_photo_sub: "handwritten",
       q_ask_sub: "by voice", q_scan_sub: "show a strip",
@@ -1665,6 +1669,21 @@
     b.addEventListener("click", () => sendQuestion({ text: b.dataset.q })));
 
   document.querySelector('.tab[data-tab="screen-home"]').classList.add("on");
+
+  // Install on the phone (PWA) + offline. The browser decides when installing is possible.
+  let installPrompt = null;
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js").catch(() => {});
+  window.addEventListener("beforeinstallprompt", (e) => {
+    e.preventDefault(); installPrompt = e;
+    if (!matchMedia("(display-mode: standalone)").matches) $("install-card").classList.remove("hidden");
+  });
+  window.addEventListener("appinstalled", () => $("install-card").classList.add("hidden"));
+  $("install-card").addEventListener("click", async () => {
+    if (!installPrompt) return;
+    installPrompt.prompt();
+    await installPrompt.userChoice.catch(() => {});
+    installPrompt = null; $("install-card").classList.add("hidden");
+  });
   seedSample();
   applyLang();
   renderHome();
