@@ -900,3 +900,47 @@ a.btn { text-decoration: none; }
 .install-card .ic-wrap { width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: var(--pen-soft); color: var(--pen); font-size: 22px; flex: 0 0 auto; }
 .install-card b { display: block; font-size: 18px; }
 .install-card small { font-size: 14px; color: var(--ink-3); }
+
+/* ---------- reminders ---------- */
+.remind-bar {
+  display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; margin-top: 12px;
+  padding: 12px 14px; border-radius: var(--r); background: var(--surface); box-shadow: var(--shadow-1);
+  border: 2px dashed var(--line-2);
+}
+.remind-bar.on { border: 2px solid transparent; background: var(--green-soft); }
+.rb-ic { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--amber-soft); color: var(--amber); font-size: 21px; flex: 0 0 auto; }
+.remind-bar.on .rb-ic { background: var(--green); color: #fff; animation: ring-bell 2.6s ease-in-out infinite; }
+@keyframes ring-bell { 0%, 85%, 100% { transform: rotate(0); } 88% { transform: rotate(-14deg); } 92% { transform: rotate(12deg); } 96% { transform: rotate(-6deg); } }
+.rb-tx { flex: 1; min-width: 0; display: flex; flex-direction: column; line-height: 1.25; }
+.rb-tx b { font-size: 17px; }
+.rb-tx small { font-size: 14px; color: var(--ink-3); font-weight: 600; }
+.remind-bar.on .rb-tx small { color: var(--green-dk); }
+.rb-chev { color: var(--ink-3); font-size: 20px; }
+
+.remind-times { display: grid; gap: 10px; margin-bottom: 4px; }
+.rt { display: flex; align-items: center; gap: 12px; background: var(--surface); border-radius: var(--r); padding: 10px 14px; box-shadow: var(--shadow-1); }
+.rt-ic { font-size: 24px; color: var(--ink-2); display: grid; place-items: center; }
+.rt-name { flex: 1; font-size: 19px; font-weight: 800; }
+.rt input { font: inherit; font-size: 20px; font-weight: 800; color: var(--pen); border: 1.5px solid var(--line-2); border-radius: 12px; padding: 6px 10px; background: var(--bg); }
+.remind-note { font-size: 14px; color: var(--ink-3); text-align: center; margin: 10px 0 0; }
+
+.remind-pop {
+  position: fixed; inset: 0; z-index: 35; display: grid; place-items: center; padding: 18px;
+  background: rgba(29, 26, 21, .55); animation: fade-in .2s ease;
+}
+.rp-card {
+  width: 100%; max-width: 420px; background: var(--bg); border-radius: 28px; padding: 26px 20px 20px; text-align: center;
+  box-shadow: 0 30px 60px -20px rgba(0, 0, 0, .5); animation: sheet-up .35s cubic-bezier(.2, .9, .3, 1.1);
+}
+.rp-bell {
+  width: 76px; height: 76px; margin: 0 auto 8px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--stamp); color: #fff; font-size: 38px; animation: ring-bell 1.2s ease-in-out infinite;
+  box-shadow: 0 0 0 10px var(--stamp-soft);
+}
+.rp-kicker { margin: 10px 0 0; font-size: 14px; font-weight: 800; letter-spacing: 1px; text-transform: uppercase; color: var(--stamp); }
+.rp-card h3 { font-family: var(--f-head); font-weight: 400; font-size: 32px; }
+.rp-list { list-style: none; padding: 0; margin: 14px 0 6px; text-align: left; }
+.rp-list li { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; padding: 12px 14px; background: var(--surface); border-radius: var(--r-sm); margin-bottom: 8px; box-shadow: var(--shadow-1); }
+.rp-list b { font-size: 22px; }
+.rp-list span { font-size: 15px; color: var(--ink-3); font-weight: 600; }
+.rp-card .btn-yes { font-size: 22px; padding: 18px; }

@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Mukta:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi&display=swap" />
   <!-- Bump ?v= whenever style.css or app.js changes, so browsers don't use an old cached copy. -->
-  <link rel="stylesheet" href="/static/style.css?v=61" />
+  <link rel="stylesheet" href="/static/style.css?v=62" />
 </head>
 <body>
   <!-- Line icons (one sprite, used as <svg><use href="#i-name"/></svg>) -->
@@ -47,6 +47,7 @@
       <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
       <symbol id="i-wave" viewBox="0 0 24 24"><path d="M2 12h2M6 8v8M10 5v14M14 9v6M18 7v10M22 12h-2"/></symbol>
       <symbol id="i-redo" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 3-6.7L3 8"/><path d="M3 3v5h5"/></symbol>
+      <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></symbol>
       <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></symbol>
       <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
       <symbol id="i-list" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8.5 13.5l2 2 4-4"/></symbol>
@@ -208,6 +209,7 @@
         <h1 class="greet-h" id="greet-h"></h1>
       </div>
       <div id="now-card" class="now-card"></div>
+      <button class="remind-bar" id="remind-bar"></button>
 
       <div class="quick" aria-label="Quick actions">
         <button class="q-tile q-record" data-quick="record"><span class="q-ic"><svg class="ic"><use href="#i-mic"/></svg></span><b data-t="q_record"></b><small data-t="q_record_sub"></small></button>
@@ -392,6 +394,36 @@
     </div>
   </div>
 
+  <!-- Reminder times -->
+  <div class="sheet-wrap hidden" id="remind-sheet" role="dialog" aria-modal="true" aria-labelledby="remind-title">
+    <div class="sheet-backdrop" data-close></div>
+    <div class="sheet">
+      <div class="sheet-grip" data-close></div>
+      <h3 id="remind-title" data-t="remind_sheet_title"></h3>
+      <div class="remind-times">
+        <label class="rt"><span class="rt-ic"><svg class="ic"><use href="#i-sun"/></svg></span><span class="rt-name" data-slot-name="morning"></span><input type="time" id="rt-morning" /></label>
+        <label class="rt"><span class="rt-ic"><svg class="ic"><use href="#i-noon"/></svg></span><span class="rt-name" data-slot-name="afternoon"></span><input type="time" id="rt-afternoon" /></label>
+        <label class="rt"><span class="rt-ic"><svg class="ic"><use href="#i-moon"/></svg></span><span class="rt-name" data-slot-name="night"></span><input type="time" id="rt-night" /></label>
+      </div>
+      <button class="btn btn-primary wide" id="remind-save"><svg class="ic"><use href="#i-bell"/></svg> <span data-t="remind_save"></span></button>
+      <button class="btn btn-ghost wide" id="remind-test"><svg class="ic"><use href="#i-play"/></svg> <span data-t="remind_test"></span></button>
+      <button class="link-btn hidden" id="remind-off" data-t="remind_off_btn"></button>
+      <p class="remind-note" data-t="remind_note"></p>
+    </div>
+  </div>
+
+  <!-- The reminder itself, at dose time -->
+  <div class="remind-pop hidden" id="remind-pop" role="alertdialog" aria-labelledby="rp-title">
+    <div class="rp-card">
+      <div class="rp-bell"><svg class="ic"><use href="#i-bell"/></svg></div>
+      <p class="rp-kicker" data-t="remind_pop_kicker"></p>
+      <h3 id="rp-title"></h3>
+      <ul class="rp-list" id="rp-list"></ul>
+      <button class="btn btn-yes wide" id="rp-taken"><svg class="ic"><use href="#i-check"/></svg> <span data-t="remind_taken"></span></button>
+      <button class="btn btn-ghost wide" id="rp-snooze" data-t="remind_snooze"></button>
+    </div>
+  </div>
+
   <!-- Shown while the app is talking; tap to stop -->
   <button class="speaking-bar" id="speaking-bar" aria-label="Stop speaking">
     <span class="eq"><i></i><i></i><i></i><i></i></span>
@@ -403,6 +435,6 @@
   </div></div><!-- /device -->
   </div><!-- /stage -->
 
-  <script src="/static/app.js?v=61"></script>
+  <script src="/static/app.js?v=62"></script>
 </body>
 </html>

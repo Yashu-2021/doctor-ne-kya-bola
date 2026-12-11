@@ -44,6 +44,14 @@
       chart_title: "आज का पूरा चार्ट",
       stamp_taken: "सब ले लीं",
       install_title: "फ़ोन में ऐप की तरह जोड़ें",
+      remind_off_title: "दवाई का रिमाइंडर चालू करें", remind_off_sub: "दवाई के समय फ़ोन बोल कर याद दिलाएगा",
+      remind_on_title: "रिमाइंडर चालू है",
+      remind_sheet_title: "कब याद दिलाएँ?", remind_save: "सेव करो और चालू करो", remind_off_btn: "रिमाइंडर बंद करो",
+      remind_test: "अभी आज़माएँ (10 सेकंड में)", remind_test_set: "10 सेकंड में रिमाइंडर आएगा",
+      remind_note: "ऐप खुला हो या पीछे चल रहा हो, तब याद दिलाएगा।",
+      remind_pop_kicker: "दवाई का समय", remind_taken: "ले ली", remind_snooze: "10 मिनट बाद याद दिलाओ",
+      remind_none: "अभी कोई दवाई बाकी नहीं है।",
+      say_reminder: (slot, names) => `${slot} की दवाई का समय हो गया। ${names} लेनी है।`,
       install_sub: "होम स्क्रीन पर आइकन, बिना इंटरनेट भी खुलेगा",
       q_record: "रिकॉर्ड", q_record_sub: "डॉक्टर की बात",
       q_photo: "पर्ची फ़ोटो", q_photo_sub: "लिखी हुई पर्ची",
@@ -182,6 +190,14 @@
       chart_title: "Today's chart",
       stamp_taken: "ALL TAKEN",
       install_title: "Add to your phone like an app",
+      remind_off_title: "Turn on medicine reminders", remind_off_sub: "The phone will say it out loud at dose time",
+      remind_on_title: "Reminders on",
+      remind_sheet_title: "When should we remind you?", remind_save: "Save and turn on", remind_off_btn: "Turn reminders off",
+      remind_test: "Try it now (in 10 seconds)", remind_test_set: "Reminder in 10 seconds",
+      remind_note: "Works while the app is open or running in the background.",
+      remind_pop_kicker: "Medicine time", remind_taken: "Taken", remind_snooze: "Remind me in 10 minutes",
+      remind_none: "No medicines left to take right now.",
+      say_reminder: (slot, names) => `It's time for your ${slot} medicines: ${names}.`,
       install_sub: "Icon on the home screen, opens even offline",
       q_record: "Record", q_record_sub: "the doctor",
       q_photo: "Prescription photo", q_photo_sub: "handwritten",
@@ -966,11 +982,97 @@
       </button>`;
   }
 
+  // ---------- medicine reminders ----------
+  // At each dose time the phone says it out loud, shows a notification and a big "taken" button.
+  // Runs while the app is open or in the background (true closed-app alarms need a native app).
+  const LS_REM = "dnkb_reminders_v1";
+  const REM_DEFAULT = { on: false, times: { morning: "08:00", afternoon: "14:00", night: "21:00" }, fired: { date: "", slots: [] }, snooze: null };
+  const remState = () => ({ ...REM_DEFAULT, ...store.get(LS_REM, {}) });
+  const saveRem = (r) => store.set(LS_REM, r);
+  const toMin = (hhmm) => { const [h, m] = (hhmm || "0:0").split(":").map(Number); return h * 60 + m; };
+  const nowMin = () => { const d = new Date(); return d.getHours() * 60 + d.getMinutes(); };
+  function prettyTime(hhmm) {
+    const [h, m] = hhmm.split(":").map(Number);
+    return `${((h + 11) % 12) + 1}:${String(m).padStart(2, "0")}`;
+  }
+  const slotMedsLeft = (slot) => {
+    const taken = takenToday();
+    return activeMeds().filter((m) => (m.timing || []).includes(slot) && !taken[slot + "|" + m.name]);
+  };
+
+  function renderRemindBar() {
+    const r = remState();
+    const used = SLOTS.filter((s) => activeMeds().some((m) => (m.timing || []).includes(s)));
+    const bar = $("remind-bar");
+    if (!used.length) { bar.classList.add("hidden"); return; }
+    bar.classList.remove("hidden");
+    bar.classList.toggle("on", r.on);
+    const times = used.map((s) => `${TIMING[lang][s]} ${prettyTime(r.times[s])}`).join(" · ");
+    bar.innerHTML = `<span class="rb-ic">${ic("bell")}</span>
+      <span class="rb-tx"><b>${esc(r.on ? t("remind_on_title") : t("remind_off_title"))}</b>
+      <small>${esc(r.on ? times : t("remind_off_sub"))}</small></span>${ic("chev", "rb-chev")}`;
+  }
+
+  function openRemindSheet() {
+    const r = remState();
+    SLOTS.forEach((s) => { $("rt-" + s).value = r.times[s]; });
+    document.querySelectorAll("[data-slot-name]").forEach((el) => { el.textContent = TIMING[lang][el.dataset.slotName]; });
+    $("remind-off").classList.toggle("hidden", !r.on);
+    $("remind-sheet").classList.remove("hidden");
+  }
+  const closeRemindSheet = () => $("remind-sheet").classList.add("hidden");
+
+  async function askNotifyPermission() {
+    try { if ("Notification" in window && Notification.permission === "default") await Notification.requestPermission(); } catch { /* */ }
+  }
+
+  let remSlot = null;
+  async function fireReminder(slot) {
+    const meds = slotMedsLeft(slot);
+    if (!meds.length) { speak(t("remind_none")); return; }
+    remSlot = slot;
+    const names = meds.map((m) => m.name).join(lang === "hi" ? " और " : " and ");
+    $("rp-title").textContent = t("slot_medicines")(TIMING[lang][slot]);
+    $("rp-list").innerHTML = meds.map((m) => `<li><b>${esc(m.name)}</b>${FOOD[lang][m.food] ? `<span>${esc(FOOD[lang][m.food])}</span>` : ""}</li>`).join("");
+    $("remind-pop").classList.remove("hidden");
+    try { navigator.vibrate && navigator.vibrate([400, 200, 400, 200, 400]); } catch { /* */ }
+    try {
+      if ("Notification" in window && Notification.permission === "granted" && navigator.serviceWorker) {
+        const reg = await navigator.serviceWorker.ready;
+        reg.showNotification(t("remind_pop_kicker") + " · " + t("slot_medicines")(TIMING[lang][slot]), {
+          body: names, icon: "/static/icons/icon-192.png", badge: "/static/icons/icon-192.png",
+          tag: "dose-" + slot, renotify: true, requireInteraction: true, vibrate: [400, 200, 400],
+        });
+      }
+    } catch { /* */ }
+    speak(t("say_reminder")(TIMING[lang][slot], names));
+  }
+
+  function remindTick() {
+    const r = remState();
+    if (!r.on) return;
+    const today = todayISO();
+    if (r.fired.date !== today) r.fired = { date: today, slots: [] };
+    const now = nowMin();
+    if (r.snooze && r.snooze.date === today && now >= r.snooze.at) {
+      const slot = r.snooze.slot; r.snooze = null; saveRem(r); fireReminder(slot); return;
+    }
+    for (const s of SLOTS) {
+      const at = toMin(r.times[s]);
+      // Due within the last 90 minutes, not reminded yet today, and something still left to take.
+      if (now >= at && now < at + 90 && !r.fired.slots.includes(s) && slotMedsLeft(s).length) {
+        r.fired.slots.push(s); saveRem(r); fireReminder(s); return;
+      }
+    }
+    saveRem(r);
+  }
+
   function renderHome() {
     $("greet-date").textContent = new Date().toLocaleDateString(lang === "hi" ? "hi-IN" : "en-IN", { weekday: "long", day: "numeric", month: "long" });
     $("greet-h").textContent = t(greetingKey());
     $("sky").dataset.phase = skyPhase();
     renderNow();
+    renderRemindBar();
     renderLastParchi();
     renderToday();
     const list = $("visit-list");
@@ -1678,6 +1780,39 @@
     if (!matchMedia("(display-mode: standalone)").matches) $("install-card").classList.remove("hidden");
   });
   window.addEventListener("appinstalled", () => $("install-card").classList.add("hidden"));
+  // reminders
+  $("remind-bar").addEventListener("click", openRemindSheet);
+  $("remind-sheet").addEventListener("click", (e) => { if (e.target.closest("[data-close]")) closeRemindSheet(); });
+  $("remind-save").addEventListener("click", async () => {
+    const r = remState();
+    SLOTS.forEach((s) => { if ($("rt-" + s).value) r.times[s] = $("rt-" + s).value; });
+    r.on = true;
+    // Don't fire right away for a time that already passed today when the user only just set it.
+    const now = nowMin(); r.fired = { date: todayISO(), slots: SLOTS.filter((s) => toMin(r.times[s]) < now) };
+    saveRem(r); await askNotifyPermission();
+    closeRemindSheet(); renderRemindBar(); celebrate(t("remind_on_title"));
+  });
+  $("remind-off").addEventListener("click", () => { const r = remState(); r.on = false; saveRem(r); closeRemindSheet(); renderRemindBar(); });
+  $("remind-test").addEventListener("click", async () => {
+    await askNotifyPermission();
+    const slot = [currentSlot(), ...SLOTS].find((s) => slotMedsLeft(s).length);
+    closeRemindSheet();
+    if (!slot) { speak(t("remind_none")); return; }
+    speak(t("remind_test_set"));
+    setTimeout(() => fireReminder(slot), 10000);
+  });
+  $("rp-taken").addEventListener("click", () => {
+    if (remSlot) slotMedsLeft(remSlot).forEach((m) => setTaken(remSlot + "|" + m.name, true));
+    $("remind-pop").classList.add("hidden"); stopSpeaking();
+    renderHome(); celebrate(t("stamp_taken"));
+  });
+  $("rp-snooze").addEventListener("click", () => {
+    const r = remState(); r.snooze = { slot: remSlot, date: todayISO(), at: nowMin() + 10 }; saveRem(r);
+    $("remind-pop").classList.add("hidden"); stopSpeaking();
+  });
+  setInterval(remindTick, 20000); setTimeout(remindTick, 3000);
+  if (navigator.serviceWorker) navigator.serviceWorker.addEventListener("message", (e) => { if (e.data && e.data.type === "reminder-open") goHome(); });
+
   $("install-card").addEventListener("click", async () => {
     if (!installPrompt) return;
     installPrompt.prompt();
