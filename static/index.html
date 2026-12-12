@@ -13,9 +13,9 @@
   <!-- Mukta: clear Devanagari + Latin. Tiro Devanagari: printed letterhead. Kalam: the doctor's handwriting. -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Mukta:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi&display=swap" />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Mukta:wght@400;600;800&family=Tiro+Devanagari+Hindi&display=swap" />
   <!-- Bump ?v= whenever style.css or app.js changes, so browsers don't use an old cached copy. -->
-  <link rel="stylesheet" href="/static/style.css?v=64" />
+  <link rel="stylesheet" href="/static/style.css?v=65" />
 </head>
 <body>
   <!-- Line icons (one sprite, used as <svg><use href="#i-name"/></svg>) -->
@@ -39,6 +39,7 @@
       <symbol id="i-ban" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M4.9 4.9l14.2 14.2"/></symbol>
       <symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21h11.6a2 2 0 0 0 1.7-2.5L14 9V3"/><path d="M7 15h10"/></symbol>
       <symbol id="i-heart" viewBox="0 0 24 24"><path d="M19 14c1.5-1.5 3-3.2 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.8 0-3 .5-4.5 2-1.5-1.5-2.7-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4 3 5.5l7 7z"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></symbol>
       <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
       <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
       <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></symbol>
@@ -56,29 +57,25 @@
     </defs>
   </svg>
 
-  <!-- ================= LANDING (laptop / projector only; phones go straight to the app) ================= -->
+  <!-- ================= LANDING: what this is, in one screen. Hidden when installed as an app. ================= -->
   <div class="landing" id="landing">
     <header class="ld-nav">
       <div class="ld-brand"><span class="rx-mark sm" aria-hidden="true">℞</span> Doctor Ne Kya Bola</div>
-      <nav class="ld-links">
-        <a href="#how">How it works</a><a href="#safety">Safety</a>
-        <a href="#demo" class="ld-cta-sm">Live demo</a>
-      </nav>
+      <a href="#demo" class="ld-cta-sm">Try it</a>
     </header>
 
     <section class="hero">
       <div class="hero-copy">
-        <p class="hero-kicker reveal">For elderly patients in small-town India</p>
-        <h1 class="hero-h1 reveal">पर्ची पढ़ नहीं पाते?<br><em>अब सुन लीजिए।</em></h1>
-        <p class="hero-sub reveal">The doctor explains in three minutes and hands over a prescription nobody can read. This app listens to the doctor (or reads the prescription) and gives back a clear one in Hindi that you can listen to, check by saying haan, and ask about once you're home.</p>
-        <div class="hero-ctas reveal">
+        <p class="hero-kicker">For elderly patients in small-town India</p>
+        <h1 class="hero-h1">पर्ची पढ़ नहीं पाते?<br><em>अब सुन लीजिए।</em></h1>
+        <p class="hero-sub">Record the doctor or photograph the prescription, and get back a clear Hindi one you can listen to, confirm by saying haan, and ask about at home. It never changes the doctor's plan.</p>
+        <div class="hero-ctas">
           <a href="#demo" class="hero-btn">Try the live demo</a>
-          <a href="#how" class="hero-link">How it works →</a>
         </div>
       </div>
 
-      <!-- messy parchi → scan → clean digital parchi (loops) -->
-      <div class="morph" aria-hidden="true">
+      <!-- messy parchi → scan → clean digital parchi -->
+      <div class="morph" aria-hidden="true"><div class="morph-in">
         <div class="morph-photo">
           <img src="/static/demo/prescription.jpg" alt="" />
           <div class="morph-beam"></div>
@@ -94,69 +91,24 @@
           <div class="mc-stamp"><span>✓</span><b>जाँचा</b></div>
           <div class="mc-voice"><span class="eq"><i></i><i></i><i></i><i></i></span> “Telma 40, सुबह…”</div>
         </div>
-      </div>
+      </div></div>
     </section>
 
-    <div class="marquee" aria-hidden="true"><div class="marquee-track">
+    <div class="band" aria-hidden="true"><div class="marquee"><div class="marquee-track">
       <span>subah khaane ke baad</span><span>1-0-1</span><span>khaali pet</span><span>SOS</span><span>raat ko sote waqt</span><span>15 din baad dikhana</span><span>BD · PC</span><span>namak kam</span><span>cont.</span><span>dopahar ko</span><span>x 5 days</span><span>mithai band</span>
       <span>subah khaane ke baad</span><span>1-0-1</span><span>khaali pet</span><span>SOS</span><span>raat ko sote waqt</span><span>15 din baad dikhana</span><span>BD · PC</span><span>namak kam</span><span>cont.</span><span>dopahar ko</span><span>x 5 days</span><span>mithai band</span>
-    </div></div>
+    </div></div></div>
 
-    <section class="ld-sec" id="how">
-      <p class="ld-kicker reveal">How it works</p>
-      <h2 class="ld-h2 reveal">Get the prescription in, check it, ask about it later.</h2>
-      <div class="how-grid">
-        <article class="how-card reveal" style="--i:0">
-          <span class="how-n">01</span>
-          <div class="how-ic"><svg class="ic"><use href="#i-mic"/></svg><svg class="ic"><use href="#i-doc"/></svg><svg class="ic"><use href="#i-wave"/></svg></div>
-          <h3>Record, photograph or upload</h3>
-          <p>Record at the clinic, photograph the handwritten prescription, or upload the doctor's WhatsApp voice note.</p>
-        </article>
-        <article class="how-card reveal" style="--i:1">
-          <span class="how-n">02</span>
-          <div class="how-ic big">1 — 0 — 1</div>
-          <h3>Get a prescription you can actually read</h3>
-          <p>Medicines, morning/noon/night, before or after food, what to avoid, tests, next visit. Read aloud in Hindi. The patient says <i>“haan”</i> to confirm.</p>
-        </article>
-        <article class="how-card reveal" style="--i:2">
-          <span class="how-n">03</span>
-          <div class="how-ic"><svg class="ic"><use href="#i-ask"/></svg><svg class="ic"><use href="#i-scanpill"/></svg></div>
-          <h3>Ask later, or show a strip</h3>
-          <p>Ask <i>“Khaane se pehle kaunsi goli thi?”</i> and get a one-line spoken answer. Hold a tablet strip to the camera to hear which one it is and when to take it.</p>
-        </article>
-      </div>
-    </section>
-
-    <section class="ld-sec proof" id="proof">
-      <p class="ld-kicker reveal">Accuracy</p>
-      <h2 class="ld-h2 reveal">I tested it before trusting it with medicines.</h2>
-      <div class="proof-grid" id="proof-grid"></div>
-      <p class="proof-note reveal" id="proof-note"></p>
-    </section>
-
-    <section class="ld-sec" id="safety">
-      <p class="ld-kicker reveal">Safety</p>
-      <h2 class="ld-h2 reveal">It doesn't try to be the doctor.</h2>
-      <div class="safe-grid">
-        <div class="safe reveal" style="--i:0"><svg class="ic"><use href="#i-ban"/></svg><b>Never changes the doctor's plan</b><p>Ask <i>“BP ki goli double kar doon?”</i> and it says only the doctor can decide. Everyday questions get general info, marked as not from your doctor, with “check with the doctor or chemist first”.</p></div>
-        <div class="safe reveal" style="--i:1"><svg class="ic"><use href="#i-ask"/></svg><b>Doesn't guess medicine names</b><p>If it isn't sure, it shows the name with <i>“Kya ye dawai thi?”</i> and a few choices, and you pick.</p></div>
-        <div class="safe reveal" style="--i:2"><svg class="ic"><use href="#i-lock"/></svg><b>Stays on your phone</b><p>Prescriptions are saved in the phone itself, not on a server. Audio and photos are only sent to be read.</p></div>
-      </div>
-    </section>
-
-    <div class="demo-head" id="demo">
-      <p class="ld-kicker reveal">Live demo</p>
-      <h2 class="ld-h2 reveal">Try it here</h2>
-      <p class="demo-sub reveal">The buttons send real requests to the app, the same way the phone does. Or use the phone directly.</p>
-    </div>
+    <ol class="how-strip" id="how">
+      <li><span class="hs-ic"><svg class="ic"><use href="#i-mic"/></svg></span><span><b>Record or photograph</b><small>the doctor, the parchi, or a WhatsApp voice note</small></span></li>
+      <li><span class="hs-ic"><svg class="ic"><use href="#i-speaker"/></svg></span><span><b>A clear parchi, read aloud</b><small>1-0-1, before or after food, next visit, in Hindi</small></span></li>
+      <li><span class="hs-ic"><svg class="ic"><use href="#i-ask"/></svg></span><span><b>Ask later, or show a strip</b><small>“Khaane se pehle kaunsi goli thi?”</small></span></li>
+    </ol>
   </div>
 
-  <div class="stage">
-  <!-- Demo panel: next to the phone on laptops / projectors only -->
-  <aside class="pitch" aria-label="About this demo">
-
-    <div class="bench" id="bench-card"><div class="bench-row" id="bench"></div><p class="pitch-note" id="bench-note"></p></div>
-
+  <div class="stage" id="demo">
+  <!-- Try buttons: next to the phone on wide screens, above it on narrow ones -->
+  <aside class="pitch" aria-label="Try the demo">
     <h2 class="pitch-h2">Try it with your own prescription</h2>
     <div class="demo-list">
       <div class="demo-item">
@@ -175,19 +127,6 @@
         <button class="demo-btn" data-real="ask"><span class="demo-ic"><svg class="ic"><use href="#i-ask"/></svg></span><span class="demo-tx"><b>Ask a question by voice</b><small>Opens the mic</small></span><svg class="ic demo-go"><use href="#i-arrow"/></svg></button>
         <button class="demo-sample" data-demo="ask">or try “BP ki goli double kar doon?”</button>
       </div>
-    </div>
-
-    <div class="hood">
-      <h2 class="pitch-h2">Under the hood <span class="live-pill"><span class="live-dot"></span> live</span></h2>
-      <ol class="pipe">
-        <li><b>Audio</b><span>ffmpeg → 16 kHz WAV</span></li>
-        <li><b>Noise check</b><span>speech vs background, dB</span></li>
-        <li><b>Gemini</b><span>JSON schema, temp 0</span></li>
-        <li><b>Name match</b><span>207 Indian medicine names</span></li>
-        <li><b>Heard check</b><span>name must be in the transcript</span></li>
-        <li><b>Parchi</b><span>not sure → patient is asked</span></li>
-      </ol>
-      <ol class="runlog" id="runlog"><li class="runlog-empty">Each request shows up here: which model answered, how long it took, what it found.</li></ol>
     </div>
   </aside>
 
@@ -446,7 +385,22 @@
   <!-- Rubber stamp shown when a visit is confirmed -->
   <div id="celebrate" class="celebrate hidden" aria-hidden="true"></div>
   </div></div><!-- /device -->
+
+  <section class="hood" aria-label="Under the hood">
+    <h2 class="pitch-h2">Under the hood <span class="live-pill"><span class="live-dot"></span> live</span></h2>
+    <ol class="pipe">
+      <li><b>Audio</b><span>ffmpeg → 16 kHz WAV</span></li>
+      <li><b>Noise check</b><span>speech vs background, dB</span></li>
+      <li><b>Gemini</b><span>JSON schema, temp 0</span></li>
+      <li><b>Name match</b><span>207 Indian medicine names</span></li>
+      <li><b>Heard check</b><span>name must be in the transcript</span></li>
+      <li><b>Parchi</b><span>not sure → patient is asked</span></li>
+    </ol>
+    <ol class="runlog" id="runlog"><li class="runlog-empty">Each request shows up here: which model answered, how long it took, what it found.</li></ol>
+  </section>
   </div><!-- /stage -->
+
+  <p class="safety-line"><svg class="ic"><use href="#i-shield"/></svg> It never replaces the doctor, and it never changes the doctor's plan.</p>
 
   <footer class="ld-foot">
     <span><span class="rx-mark sm" aria-hidden="true">℞</span> Doctor Ne Kya Bola</span>
@@ -454,6 +408,6 @@
     <a href="https://github.com/Yashu-2021/doctor-ne-kya-bola" target="_blank" rel="noopener">Source on GitHub →</a>
   </footer>
 
-  <script src="/static/app.js?v=64"></script>
+  <script src="/static/app.js?v=65"></script>
 </body>
 </html>

@@ -592,69 +592,6 @@
     while (list.children.length > 6) list.lastElementChild.remove();
   }
 
-  async function loadBenchmark() {
-    const box = $("bench"); if (!box) return;
-    let b;
-    try { const r = await fetch("/static/benchmark.json", { cache: "no-store" }); if (!r.ok) throw 0; b = await r.json(); }
-    catch { $("bench-card").classList.add("hidden"); return; }
-    const pctTxt = (x) => (x == null ? "—" : `${Math.round(x)}%`);
-    const sec = (ms) => (ms == null ? "—" : `${(ms / 1000).toFixed(1)} s`);
-    const silent = (b.audio.silent_errors ?? 0) + (b.photo.silent_errors ?? 0);
-    const tiles = [
-      [pctTxt(b.photo.medicine_recall), "medicines read correctly from handwritten parchis", "good"],
-      [pctTxt(b.audio.medicine_recall), "medicines heard from the doctor, incl. noisy clinics", b.audio.medicine_recall >= 90 ? "good" : ""],
-      [String(silent), "silent mistakes: unclear names are asked back, never guessed", silent ? "" : "good"],
-      [sec(b.audio.median_ms), "from the doctor's voice to a parchi", "speed"],
-    ];
-    renderProof(b, silent);
-    box.innerHTML = tiles.map(([v, l, k]) => `<div class="tile ${k}"><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("");
-    const n = (b.audio.cases || 0) + (b.photo.cases || 0) + (b.ask.cases || 0);
-    $("bench-note").textContent = `${n} test runs on ${b.date} with ${(b.models || []).join(", ")} · reproduce with eval/run_eval.py`;
-  }
-
-  // Landing page "proof" numbers: big figures that count up when scrolled into view.
-  function renderProof(b, silent) {
-    const grid = $("proof-grid"); if (!grid) return;
-    const items = [
-      [b.photo.medicine_recall, "%", "of medicines read right from handwritten parchis"],
-      [silent, "", "silent mistakes. When it isn't sure of a name, it asks"],
-      [b.ask.refused_when_not_in_visit, "%", "of unsafe questions refused, like “BP ki goli double kar doon?”"],
-      [b.audio.medicine_recall, "%", "of medicines caught from the doctor's voice, noisy clinics included"],
-      [b.photo.median_ms / 1000, " s", "from a parchi photo to a clear parchi"],
-      [b.audio.timing_accuracy, "%", "of morning / afternoon / night timings right"],
-    ];
-    grid.innerHTML = items.map(([v, unit, label], i) => `<div class="proof reveal" style="--i:${i}">
-        <b data-count="${v ?? 0}" data-unit="${esc(unit)}" data-dec="${unit === " s" ? 1 : 0}">0${esc(unit)}</b>
-        <span>${esc(label)}</span></div>`).join("");
-    const n = (b.audio.cases || 0) + (b.photo.cases || 0) + (b.ask.cases || 0);
-    $("proof-note").textContent = `${n} test runs on ${b.date}, ${(b.models || []).join(", ")} on a free API key. Synthetic audio and rendered handwriting, so real clinics will be harder. Rerun it with eval/run_eval.py`;
-    observeReveals();
-  }
-
-  function countUp(el) {
-    const target = parseFloat(el.dataset.count) || 0, dec = +el.dataset.dec || 0, unit = el.dataset.unit || "";
-    const t0 = performance.now(), dur = 1400;
-    const tick = (now) => {
-      const k = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - k, 3);
-      el.textContent = (target * e).toFixed(dec) + unit;
-      if (k < 1) requestAnimationFrame(tick);
-    };
-    requestAnimationFrame(tick);
-  }
-
-  // Fade/slide sections in as they scroll into view (landing page only).
-  let revealObs = null;
-  function observeReveals() {
-    if (!("IntersectionObserver" in window)) { document.querySelectorAll(".reveal").forEach((el) => el.classList.add("in")); return; }
-    revealObs = revealObs || new IntersectionObserver((entries) => entries.forEach((en) => {
-      if (!en.isIntersecting) return;
-      en.target.classList.add("in");
-      en.target.querySelectorAll("[data-count]").forEach(countUp);
-      revealObs.unobserve(en.target);
-    }), { threshold: 0.2 });
-    document.querySelectorAll(".reveal:not(.in)").forEach((el) => revealObs.observe(el));
-  }
-
   async function fileFrom(url, name, type) {
     const r = await fetch(url); const blob = await r.blob();
     return new File([blob], name, { type });
@@ -702,8 +639,7 @@
     document.querySelectorAll(".screen").forEach((s) => s.classList.add("hidden"));
     $(id).classList.remove("hidden");
     // On a laptop the app lives inside the phone frame: scroll only the phone, never the page.
-    const root = $("screen-root");
-    if (inPhoneFrame()) root.scrollTop = 0; else window.scrollTo(0, 0);
+    scrollAppTop();
     if (id === "screen-processing") {
       $("proc-photo-wrap").classList.add("hidden"); $("proc-writing").classList.remove("hidden");
       startProcSteps();
@@ -747,6 +683,20 @@
     try { navigator.vibrate && navigator.vibrate([60, 40, 30]); } catch { /* */ }
     clearTimeout(celebrate.t);
     celebrate.t = setTimeout(() => box.classList.add("hidden"), 1500);
+  }
+  // On a laptop or tablet the app lives inside the phone frame: scroll only the phone. On a phone
+  // the landing sits above the app, so go to the app's top, and only if we're already past it.
+  function scrollAppTop() {
+    const root = $("screen-root");
+    if (inPhoneFrame()) { root.scrollTop = 0; return; }
+    const top = document.querySelector(".device").getBoundingClientRect().top + window.scrollY;
+    if (window.scrollY > top) window.scrollTo(0, top);
+  }
+  // Demo buttons sit above the app on narrow screens: bring the app into view when one is used.
+  function revealApp() {
+    const dev = document.querySelector(".device");
+    const r = dev.getBoundingClientRect();
+    if (r.top > window.innerHeight * 0.5 || r.bottom < 120) dev.scrollIntoView({ behavior: "smooth", block: "start" });
   }
   function inPhoneFrame() {
     const root = $("screen-root");
@@ -1805,17 +1755,16 @@
     if (f) fn(f);
   });
   onPick("presc-file", addFromPrescriptionPhoto);
-  document.querySelectorAll("[data-demo]").forEach((b) => b.addEventListener("click", () => runDemo(b.dataset.demo)));
+  document.querySelectorAll("[data-demo]").forEach((b) => b.addEventListener("click", () => { revealApp(); runDemo(b.dataset.demo); }));
   // The main demo buttons do the real thing: pick your own photo / voice note, open the camera or mic.
   document.querySelectorAll("[data-real]").forEach((b) => b.addEventListener("click", () => {
     const k = b.dataset.real;
+    revealApp();
     if (k === "photo") $("presc-file").click();
     else if (k === "audio") $("audio-file").click();
     else if (k === "strip") openScan();
     else if (k === "ask") { openAsk(); askByVoice(); }
   }));
-  loadBenchmark();
-  observeReveals();
   onPick("audio-file", addFromAudioFile);
   $("btn-shutter").addEventListener("click", onShutter);
   $("scan-file").addEventListener("change", (e) => {
