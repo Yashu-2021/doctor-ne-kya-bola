@@ -85,11 +85,7 @@ python3 eval/run_eval.py http://localhost:8000 --repeat=3
 
 ## Design
 
-The parchi is something every patient already knows, so the app keeps that look and just makes it readable: ruled paper, a ℞ at the top, timings as 1 — 0 — 1, the doctor's words in blue "handwriting", and a red जाँचा stamp when you confirm it. Medicine names and numbers stay in a plain print font, because a handwritten "1" looks too much like "।".
-
-Everything else is kept quiet so the parchi stands out: big text, big buttons, a bottom bar like the apps people already use (WhatsApp, PhonePe), and one main thing per screen.
-
-On a laptop, the page shows a short intro, the test numbers and one-click demos next to the phone, so judges can try it without a microphone.
+The design notes and the palette, type and layout rules are in [DESIGN.md](DESIGN.md).
 
 ## Run it
 
