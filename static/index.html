@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Mukta:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi&display=swap" />
   <!-- Bump ?v= whenever style.css or app.js changes, so browsers don't use an old cached copy. -->
-  <link rel="stylesheet" href="/static/style.css?v=63" />
+  <link rel="stylesheet" href="/static/style.css?v=64" />
 </head>
 <body>
   <!-- Line icons (one sprite, used as <svg><use href="#i-name"/></svg>) -->
@@ -211,7 +211,7 @@
       <!-- Sky that follows the time of day: sunrise, day, evening, night -->
       <div class="sky" id="sky" aria-hidden="false">
         <div class="sky-art" aria-hidden="true">
-          <span class="sky-sun"></span><span class="sky-moon"></span>
+          <svg class="ic sky-ic"><use id="sky-ic-use" href="#i-sun"/></svg><span class="sky-sun"></span><span class="sky-moon"></span>
           <span class="sky-stars"></span><span class="sky-cloud c1"></span><span class="sky-cloud c2"></span>
           <svg class="sky-hills" viewBox="0 0 400 60" preserveAspectRatio="none"><path d="M0 40 C 60 18, 110 18, 170 34 S 290 52, 340 30 S 390 22, 400 26 V60 H0 Z"/><path class="h2" d="M0 52 C 80 36, 150 40, 220 50 S 340 58, 400 44 V60 H0 Z"/></svg>
         </div>
@@ -454,6 +454,6 @@
     <a href="https://github.com/Yashu-2021/doctor-ne-kya-bola" target="_blank" rel="noopener">Source on GitHub →</a>
   </footer>
 
-  <script src="/static/app.js?v=63"></script>
+  <script src="/static/app.js?v=64"></script>
 </body>
 </html>

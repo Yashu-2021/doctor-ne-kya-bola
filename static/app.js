@@ -1138,6 +1138,7 @@
     $("greet-date").textContent = new Date().toLocaleDateString(lang === "hi" ? "hi-IN" : "en-IN", { weekday: "long", day: "numeric", month: "long" });
     $("greet-h").textContent = t(greetingKey());
     $("sky").dataset.phase = skyPhase();
+    $("sky-ic-use").setAttribute("href", ["dusk", "night"].includes(skyPhase()) ? "#i-moon" : "#i-sun");
     renderNow();
     renderRemindBar();
     renderLastParchi();
