@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Mukta:wght@400;500;600;700;800&family=Tiro+Devanagari+Hindi&display=swap" />
   <!-- Bump ?v= whenever style.css or app.js changes, so browsers don't use an old cached copy. -->
-  <link rel="stylesheet" href="/static/style.css?v=62" />
+  <link rel="stylesheet" href="/static/style.css?v=63" />
 </head>
 <body>
   <!-- Line icons (one sprite, used as <svg><use href="#i-name"/></svg>) -->
@@ -177,8 +177,18 @@
       </div>
     </div>
 
-    <h2 class="pitch-h2">Under the hood <span class="live-pill"><span class="live-dot"></span> live</span></h2>
-    <ol class="runlog" id="runlog"><li class="runlog-empty">What the app did on each request (which model, how long, what it found) shows up here.</li></ol>
+    <div class="hood">
+      <h2 class="pitch-h2">Under the hood <span class="live-pill"><span class="live-dot"></span> live</span></h2>
+      <ol class="pipe">
+        <li><b>Audio</b><span>ffmpeg → 16 kHz WAV</span></li>
+        <li><b>Noise check</b><span>speech vs background, dB</span></li>
+        <li><b>Gemini</b><span>JSON schema, temp 0</span></li>
+        <li><b>Name match</b><span>207 Indian medicine names</span></li>
+        <li><b>Heard check</b><span>name must be in the transcript</span></li>
+        <li><b>Parchi</b><span>not sure → patient is asked</span></li>
+      </ol>
+      <ol class="runlog" id="runlog"><li class="runlog-empty">Each request shows up here: which model answered, how long it took, what it found.</li></ol>
+    </div>
   </aside>
 
   <div class="device"><div class="device-screen" id="screen-root">
@@ -324,6 +334,7 @@
     <section class="screen hidden" id="screen-ask">
       <p class="hint big" data-t="ask_hint"></p>
       <button class="mic-circle" id="btn-ask-mic" aria-label="Ask">
+        <span class="mic-ring" aria-hidden="true"></span><span class="mic-ring r2" aria-hidden="true"></span>
         <svg class="ic" id="ask-mic-icon"><use href="#i-mic"/></svg>
       </button>
       <p class="hint" id="ask-status"></p>
@@ -351,6 +362,8 @@
           <button class="btn btn-ask" type="submit" data-t="send"></button>
         </form>
       </details>
+
+      <div class="examples my-meds hidden" id="my-med-chips"></div>
 
       <div class="examples">
         <p data-t="try_asking"></p>
@@ -435,6 +448,12 @@
   </div></div><!-- /device -->
   </div><!-- /stage -->
 
-  <script src="/static/app.js?v=62"></script>
+  <footer class="ld-foot">
+    <span><span class="rx-mark sm" aria-hidden="true">℞</span> Doctor Ne Kya Bola</span>
+    <span>Made for people who can't read their own prescription.</span>
+    <a href="https://github.com/Yashu-2021/doctor-ne-kya-bola" target="_blank" rel="noopener">Source on GitHub →</a>
+  </footer>
+
+  <script src="/static/app.js?v=63"></script>
 </body>
 </html>

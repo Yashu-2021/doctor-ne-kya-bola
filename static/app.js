@@ -92,6 +92,16 @@
       slot_short: { morning: "सुबह", afternoon: "दोपहर", night: "रात" },
       past_visits: "पुरानी पर्चियाँ",
       no_visits: "अभी कोई विज़िट नहीं है।",
+      running_label: "अभी चल रही",
+      med_count: (n) => (n === 1 ? "1 दवाई" : `${n} दवाइयाँ`),
+      next_doc: "अगली विज़िट",
+      in_days: (n) => (n === 0 ? "आज" : n === 1 ? "कल" : `${n} दिन बाद`),
+      empty_title: "अभी कोई पर्ची नहीं",
+      empty_sub: "डॉक्टर की बात रिकॉर्ड करें, या पर्ची की फ़ोटो डालें।",
+      add_first: "पहली पर्ची जोड़ें",
+      from_voice: "आवाज़ से",
+      your_meds_ask: "अपनी दवाई के बारे में:",
+      ask_when: (n) => `${n} कब लेनी है?`,
       stop: "रोक दो",
       rec_hint: "डॉक्टर की बात सुन रहे हैं… पूरा होने पर “रोक दो” दबाइए।",
       rec_hint_fix: "बोलिए, क्या बदलना है… बोलने के बाद रुक जाइए।",
@@ -202,8 +212,8 @@
       q_record: "Record", q_record_sub: "the doctor",
       q_photo: "Prescription photo", q_photo_sub: "handwritten",
       q_ask_sub: "by voice", q_scan_sub: "show a strip",
-      last_prescription: "Latest prescription", and_more: (n) => `${n} more`,
-      label_from_prescription: "From the doctor's prescription",
+      last_parchi: "Latest prescription", and_more: (n) => `${n} more`,
+      label_from_parchi: "From the doctor's prescription",
       label_general: "General information · not from your doctor",
       label_ask_doctor: "Only your doctor can decide this",
       label_emergency: "Get help now",
@@ -212,7 +222,7 @@
       slot_done: (s) => `${s} medicines taken`,
       missed_title: "Not ticked yet:",
       missed_sub: "If you took them, tick them in the chart. If unsure, ask the doctor.",
-      tab_today: "Today", tab_new: "Add", tab_scan: "Identify", tab_prescriptions: "History",
+      tab_today: "Today", tab_new: "Add", tab_scan: "Identify", tab_parchis: "History",
       sheet_title: "How do you want to add it?",
       greet_morning: "Good morning", greet_day: "Namaste", greet_evening: "Good evening",
       now_kicker: "Take now", next_kicker: "Next dose",
@@ -228,16 +238,26 @@
       from_photo: "Read from photo",
       read_in: (s) => `ready in ${s} s`,
       proc_steps_photo: ["Reading the prescription", "Understanding the handwriting", "Checking medicine names"],
-      say_reading_prescription: "Reading the prescription, one second.",
-      say_prescription_said: "The prescription says:",
-      say_not_prescription: "I could not read this prescription. Take a photo of the whole prescription, straight and in good light.",
+      say_reading_parchi: "Reading the prescription, one second.",
+      say_parchi_said: "The prescription says:",
+      say_not_parchi: "I could not read this prescription. Take a photo of the whole prescription, straight and in good light.",
       file_too_big: "This file is too big. Please choose a smaller one.",
       date_label: "Date",
-      prescription_title: "Doctor's prescription",
+      parchi_title: "Doctor's prescription",
       stamp_text: "CHECKED",
       slot_short: { morning: "Morn", afternoon: "Noon", night: "Night" },
       past_visits: "Past prescriptions",
       no_visits: "No visits yet.",
+      running_label: "Running now",
+      med_count: (n) => `${n} medicine${n === 1 ? "" : "s"}`,
+      next_doc: "Next visit",
+      in_days: (n) => (n === 0 ? "today" : n === 1 ? "tomorrow" : `in ${n} days`),
+      empty_title: "No prescriptions yet",
+      empty_sub: "Record the doctor, or add a photo of the prescription.",
+      add_first: "Add the first one",
+      from_voice: "From voice",
+      your_meds_ask: "About your medicines:",
+      ask_when: (n) => `When do I take ${n}?`,
       stop: "Stop",
       rec_hint: "Listening to the doctor… tap “Stop” when done.",
       rec_hint_fix: "Say what to change… then pause.",
@@ -755,6 +775,11 @@
     } catch { return iso; }
   }
 
+  function shortDate(iso) {
+    try { return new Date(iso + "T00:00:00").toLocaleDateString(lang === "hi" ? "hi-IN" : "en-IN", { day: "numeric", month: "short" }); }
+    catch { return iso; }
+  }
+
   function durationText(m, spoken = false) {
     if (m.lifelong) return lang === "hi" ? "रोज़, लगातार" : "Daily, long term";
     const n = m.duration_days;
@@ -848,7 +873,7 @@
     const rows = meds.map((m) => {
       const cells = SLOTS.map((s) => {
         const nowCls = s === now ? "now" : "";
-        if (!(m.timing || []).includes(s)) return `<div class="dc-cell ${nowCls}"><span class="dc-zero">0</span></div>`;
+        if (!(m.timing || []).includes(s)) return `<div class="dc-cell ${nowCls}"><span class="dc-zero" aria-hidden="true"></span></div>`;
         const key = s + "|" + m.name;
         const on = !!taken[key];
         total++; if (on) done++;
@@ -963,23 +988,65 @@
   }
 
   // The most recent parchi, as a small paper slip on the home screen.
+  function slipHTML(v, title, sub, cls = "") {
+    const all = v.medicines || [];
+    const meds = all.slice(0, 3);
+    const more = all.length - meds.length;
+    const pat = (m) => {
+      const tm = m.timing || [];
+      if (!SLOTS.some((x) => tm.includes(x))) return tm.includes("when_needed") ? `<span class="mp-sos">${esc(TIMING[lang].when_needed)}</span>` : "";
+      return `<span class="mp-pat">${SLOTS.map((x) => `<i class="${tm.includes(x) ? "on" : ""}">${tm.includes(x) ? 1 : 0}</i>`).join("—")}</span>`;
+    };
+    const mark = v.confirmed ? `<span class="mp-stamp">${ic("check")}<b>${esc(t("stamp_text"))}</b></span>`
+      : `<span class="mp-todo">${esc(t("not_confirmed"))}</span>`;
+    return `<button class="mini-parchi ${cls}" data-id="${esc(v.id)}">
+        <span class="mp-head"><span class="mp-rx">℞</span><span><b>${esc(title)}</b><small>${esc(sub)}</small></span>${ic("chev", "mp-chev")}</span>
+        ${meds.map((m) => `<span class="mp-row"><b>${esc(m.name)}</b>${pat(m)}</span>`).join("") || `<span class="mp-row"><b>—</b></span>`}
+        ${more > 0 ? `<span class="mp-more">${esc(t("and_more")(more))}</span>` : ""}
+        ${mark}
+      </button>`;
+  }
+
   function renderLastParchi() {
     const box = $("last-parchi");
     const v = [...visits].sort((a, b) => (b.date || "").localeCompare(a.date || ""))[0];
-    if (!v) { box.innerHTML = ""; return; }
-    const meds = (v.medicines || []).slice(0, 3);
-    const more = (v.medicines || []).length - meds.length;
-    const pat = (m) => {
-      const tm = m.timing || [];
-      if (!["morning", "afternoon", "night"].some((x) => tm.includes(x))) return tm.includes("when_needed") ? `<span class="mp-sos">${esc(TIMING[lang].when_needed)}</span>` : "";
-      return `<span class="mp-pat">${["morning", "afternoon", "night"].map((x) => `<i class="${tm.includes(x) ? "on" : ""}">${tm.includes(x) ? 1 : 0}</i>`).join("—")}</span>`;
-    };
-    box.innerHTML = `<button class="mini-parchi" data-id="${esc(v.id)}">
-        <span class="mp-head"><span class="mp-rx">℞</span><span><b>${esc(t("last_parchi"))}</b><small>${esc(prettyDate(v.date))}</small></span>${ic("chev", "mp-chev")}</span>
-        ${meds.map((m) => `<span class="mp-row"><b>${esc(m.name)}</b>${pat(m)}</span>`).join("")}
-        ${more > 0 ? `<span class="mp-more">${esc(t("and_more")(more))}</span>` : ""}
-        ${v.confirmed ? `<span class="mp-stamp">${ic("check")}<b>${esc(t("stamp_text"))}</b></span>` : ""}
-      </button>`;
+    box.innerHTML = v ? slipHTML(v, t("last_parchi"), prettyDate(v.date)) : "";
+  }
+
+  // When the doctor wants to see the patient next: from the newest visit that says so.
+  function nextDoctorVisit() {
+    const v = [...visits].filter((x) => x.next_visit_days)
+      .sort((a, b) => (b.date || "").localeCompare(a.date || ""))[0];
+    if (!v) return null;
+    const d = new Date(v.date + "T00:00:00"); d.setDate(d.getDate() + v.next_visit_days);
+    const days = Math.round((d - new Date(todayISO() + "T00:00:00")) / 864e5);
+    if (days < 0) return null;
+    return { iso: d.toISOString().slice(0, 10), days };
+  }
+
+  function renderParchis() {
+    const list = $("visit-list");
+    const sorted = [...visits].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
+    if (!sorted.length) {
+      list.innerHTML = `<div class="empty-state">
+          <div class="es-art" aria-hidden="true"><span class="es-paper"></span><span class="es-paper p2"><b>℞</b><i></i><i></i><i></i></span></div>
+          <h3>${esc(t("empty_title"))}</h3><p>${esc(t("empty_sub"))}</p>
+          <button class="btn btn-primary" data-open-sheet>${ic("plus")} ${esc(t("add_first"))}</button>
+        </div>`;
+      return;
+    }
+    const running = activeMeds().length;
+    const nxt = nextDoctorVisit();
+    const stats = `<div class="px-stats">
+        <div class="pxs"><span class="pxs-ic">${ic("pill")}</span><span><small>${esc(t("running_label"))}</small><b>${esc(t("med_count")(running))}</b></span></div>
+        ${nxt ? `<div class="pxs"><span class="pxs-ic pen">${ic("cal")}</span><span><small>${esc(t("next_doc"))}</small>
+          <b>${esc(shortDate(nxt.iso))} <em>${esc(t("in_days")(nxt.days))}</em></b></span></div>` : ""}
+      </div>`;
+    list.innerHTML = stats + sorted.map((v, i) => {
+      const src = v.source === "photo" ? t("from_photo") : t("from_voice");
+      const sub = v.sample ? `${src} · ${t("sample")}` : src;
+      return slipHTML(v, prettyDate(v.date), sub, i % 2 ? "tilt-r" : "");
+    }).join("");
   }
 
   // ---------- medicine reminders ----------
@@ -1075,23 +1142,7 @@
     renderRemindBar();
     renderLastParchi();
     renderToday();
-    const list = $("visit-list");
-    const sorted = [...visits].sort((a, b) => (b.date || "").localeCompare(a.date || ""));
-    if (!sorted.length) { list.innerHTML = `<p class="empty">${esc(t("no_visits"))}</p>`; return; }
-    list.innerHTML = sorted.map((v) => {
-      const meds = (v.medicines || []).map((m) => m.name).filter(Boolean).join(", ");
-      const tags = (v.sample ? `<span class="tag">${esc(t("sample"))}</span>` : "") +
-        (!v.confirmed ? `<span class="tag warn">${esc(t("not_confirmed"))}</span>` : "");
-      return `<button class="visit-item" data-id="${esc(v.id)}">
-        <span class="vi-rx" aria-hidden="true">℞</span>
-        <div class="vi-body"><div class="d">${esc(prettyDate(v.date))}${tags}</div><div class="s">${esc(meds || "—")}</div></div>
-        ${v.confirmed ? `<span class="vi-stamp">${ic("check")}</span>` : ""}
-        ${ic("chev", "vi-chev")}</button>`;
-    }).join("");
-    list.querySelectorAll(".visit-item").forEach((b) => b.addEventListener("click", () => {
-      const v = visits.find((x) => x.id === b.dataset.id);
-      if (v) openVisit(v, v.confirmed ? "saved" : "confirm", false);
-    }));
+    renderParchis();
   }
 
   // ---------- live captions while the doctor speaks ----------
@@ -1591,7 +1642,17 @@
     $("ask-result").classList.add("hidden");
     $("clarify-box").classList.add("hidden");
     $("ask-status").textContent = "";
+    renderMedChips();
     show("screen-ask");
+  }
+
+  // One-tap questions about the patient's own medicines, so nobody has to think what to ask.
+  function renderMedChips() {
+    const box = $("my-med-chips");
+    const meds = activeMeds().slice(0, 3);
+    box.classList.toggle("hidden", !meds.length);
+    box.innerHTML = meds.length ? `<p>${esc(t("your_meds_ask"))}</p>` +
+      meds.map((m) => `<button class="chip med" data-q="${esc(t("ask_when")(m.name))}">${ic("pill")} ${esc(t("ask_when")(m.name))}</button>`).join("") : "";
   }
 
   async function askByVoice() {
@@ -1689,6 +1750,7 @@
   $("lang-toggle").addEventListener("click", () => {
     lang = lang === "hi" ? "en" : "hi"; store.set(LS_LANG, lang); applyLang();
     if (!$("screen-summary").classList.contains("hidden") && current) renderSummary(); else renderHome();
+    renderMedChips();
   });
   $("btn-record").addEventListener("click", () => { closeSheet(); startDoctorRecording(); });
   $("btn-new").addEventListener("click", openSheet);
@@ -1700,11 +1762,14 @@
     else if (k === "ask") openAsk();
     else if (k === "scan") openScan();
   });
-  $("last-parchi").addEventListener("click", (e) => {
+  const onSlipClick = (e) => {
+    if (e.target.closest("[data-open-sheet]")) return openSheet();
     const b = e.target.closest(".mini-parchi"); if (!b) return;
     const v = visits.find((x) => x.id === b.dataset.id);
     if (v) openVisit(v, v.confirmed ? "saved" : "confirm", false);
-  });
+  };
+  $("last-parchi").addEventListener("click", onSlipClick);
+  $("visit-list").addEventListener("click", onSlipClick);
   $("btn-parchis").addEventListener("click", () => { stopSpeaking(); renderHome(); show("screen-parchis"); });
   document.querySelector('.tab[data-tab="screen-home"]').addEventListener("click", goHome);
   $("sheet").addEventListener("click", (e) => { if (e.target.closest("[data-close]")) closeSheet(); });
@@ -1767,8 +1832,9 @@
     const q = $("ask-input").value.trim(); if (!q) return;
     $("ask-input").value = ""; sendQuestion({ text: q });
   });
-  document.querySelectorAll(".examples .chip").forEach((b) =>
-    b.addEventListener("click", () => sendQuestion({ text: b.dataset.q })));
+  $("screen-ask").addEventListener("click", (e) => {
+    const b = e.target.closest(".examples .chip"); if (b) sendQuestion({ text: b.dataset.q });
+  });
 
   document.querySelector('.tab[data-tab="screen-home"]').classList.add("on");
 
