@@ -823,15 +823,14 @@ html { scroll-behavior: smooth; }
 .seq .pp-stamp.off { opacity: 0; transform: rotate(-4deg) scale(1.7); }
 
 /* sticker band: a static printed strip of things doctors say. Paper, ink, hairlines; it wraps
-   instead of clipping, so no item is ever cut. One line from 1000px, two or three below. */
+   instead of clipping, so no item is ever cut, and with no separators no line starts with one. One line from 1000px, two or three below. */
 .band {
   list-style: none; margin: var(--s6) auto 0; padding: var(--s4) 0;
-  display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: var(--s2) var(--s4);
+  display: flex; flex-wrap: wrap; justify-content: center; align-items: baseline; gap: var(--s2) var(--s6); /* gap only, no separators */
   border-top: 1px solid var(--line-strong); border-bottom: 1px solid var(--line-strong);
   color: var(--ink); font-weight: 600; font-size: var(--t-label); line-height: 1.4;
 }
 .band li { white-space: nowrap; }
-.band li + li::before { content: ""; display: inline-block; width: 4px; height: 4px; border-radius: 50%; background: var(--ink-3); margin-right: var(--s4); vertical-align: middle; }
 @media (min-width: 1000px) { .band { font-size: 17px; } }
 
 /* how it works: three numbered steps between hairlines, no cards */
