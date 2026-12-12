@@ -16,7 +16,7 @@ It should feel like a good parchi from a doctor you trust: warm paper, dark ink,
 
 ### 2. Palette
 
-One palette for the site and the app. Red is the only accent. Blue, green and amber each mean one thing and appear only when that thing is true.
+One palette for the site and the app. Red is the only accent. Blue, green and amber each mean one thing and appear only when that thing is true, and only inside the app. The site around the phone is Paper and Ink, plus red in three places (see §6).
 
 | Name | Hex | Used for |
 |---|---|---|
@@ -57,7 +57,7 @@ That takes the CSS from about 70 hex values and 59 rgba values down to the 20 ab
 
 - **Devanagari: Mukta** for everything you read or tap: body, labels, buttons, medicine details. It stays clear at small sizes on cheap phone screens. **Tiro Devanagari Hindi** only for display: the hero headline, screen titles and the greeting.
 - **Latin: Mukta** too. Medicine names are in English letters in the middle of Hindi lines, and Mukta's Latin is drawn to match its Devanagari, so "Metformin 500 mg" sits at the same height and weight as the Hindi around it. The English section titles on the site use Tiro's Latin so they match the Hindi headline.
-- **Kalam** (handwriting) only for the doctor's own words: the handwriting on the parchi in Pen blue, and the sticker band, which is made of things doctors actually say and write ("1-0-1", "khaali pet", "15 din baad dikhana"). The hero's second line is in Kalam now; that goes.
+- **Kalam** (handwriting) only for handwriting inside a parchi: the doctor's own words, like "तीनों लगातार चलेंगी" on the hero parchi and the notes in the app. The sticker band is set in Mukta.
 - Three weights only: 400, 600, 800. Now there are six: 500 and 900 are used once each and go, and the 17 uses of 700 become 600 or 800.
 
 | Role | Face | Site (laptop) | App (phone) |
@@ -105,19 +105,24 @@ All four are white cards: radius 16, the one shadow, the same size in a 2×2 gri
 
 The order after trimming:
 
-1. **Nav.** The brand on the left, one "Try it" button (Stamp red) on the right. "How it works" and "Safety" links go, since those sections are gone or right below.
-2. **Hero, on Paper, about 560px tall instead of full screen.**
-   - Left: the headline "पर्ची पढ़ नहीं पाते? अब सुन लीजिए।" with the second line in Stamp red Tiro, not blue handwriting.
-   - Then one sentence in English and the "Try the live demo" button.
-   - Right: the messy prescription photo turning into the clean parchi.
-3. **The sticker band stays**: the tilted Stamp red band of doctor's phrases in Kalam, drifting slowly. It's the one thing that stops the page looking like a template. Its tilt makes it wider than the page, so it sits inside a wrapper with `overflow: clip` instead of spilling out and causing a sideways scrollbar.
-4. **How it works, as one strip, about 120px.** Three steps in a row, no cards: ① Record or photograph → ② a clear parchi, read aloud in Hindi → ③ ask later or show a tablet strip. There is an icon and one line each, with hairlines above and below.
+1. **Nav.** The brand on the left, one quiet "Try it" outline button (Ink) on the right.
+2. **Hero, on Paper.** No dark block.
+   - The headline "पर्ची पढ़ नहीं पाते? अब सुन लीजिए।" in Tiro, `clamp(40px, 6.4vw, 84px)`, line-height 1.0. The second line is Ink 2, not red.
+   - One sentence in English.
+   - The visit: the waveform of a real 10-second doctor's voice note (`/static/demo/doctor-voice.ogg`), and beside or under it the parchi that clip becomes.
+   - One red "Hear it" button with a play triangle, and one quiet underlined link, "Try the live demo →".
+3. **How it works.** Three numbered steps (1, 2, 3 in Tiro, Ink 3), one line each, hairlines between, no cards, no icons.
+4. **The sticker band stays**, as a printed strip: Ink with Paper text, tilted, standing still. Its ends fade out so the cut words don't look broken, and the wrapper has `overflow: clip` so the tilt never makes a sideways scrollbar. It is Ink, not red, because red is kept for three things (see Palette).
 5. **Demo.**
-   - Left: the four "try it" buttons with their sample links, and under them the "under the hood" panel (Ink, the only dark block, with the 6 pipeline steps and the live log).
-   - Right: the phone, sticky.
-   - The "Live demo / Try it here" heading block goes. The strip above already leads into it.
-   - **One safety line under the demo**, in body type (Mukta 19px, Ink 2, with a small shield-style icon in Stamp red): *"It never replaces the doctor, and it never changes the doctor's plan."* A health judge looks for that, and not everyone scrolls as far as the demo, so the same promise is also the last clause of the hero sentence.
+   - Left: the four "try it" buttons with their sample links, and under them "Under the hood".
+   - Right: the phone, sticky. Its tab bar is the last strip of the phone's own screen. The app scrolls above it, with bottom padding of the bar height plus 16px, so the bar never covers a tile or a card and never floats over the page.
+   - **Under the hood** is one card in Ink `#1D1A15`, radius 20, as wide as the demo column (not full-bleed). The text is mono, 13–14px. It has one red hairline under its heading and one red live dot. It shows the 6 pipeline steps, then the latest request only: what ran, the model, the latency and what the name check did. On load it shows the saved run of the hero clip.
+   - **One safety line under the demo**, in body type (Mukta 19px, Ink 2, with a small shield icon in Ink): *"It never replaces the doctor, and it never changes the doctor's plan."*
 6. **Footer.** One line: name, one sentence, GitHub link.
+
+**Red, outside the phone.** At most three places on a screen: the "Hear it" button, the waveform as it plays, and the जाँचा stamp on the parchi. The live dot in "Under the hood" is the only other red. Inside the phone mockup the app keeps its own colours (Pen blue, Green, Amber), because there they mean something.
+
+**One latency figure.** The page shows one latency number, in "Under the hood". It is the `meta.ms` the server measured for that request, the same number the app shows on an unconfirmed parchi ("ready in N s"). If a live request fails and the saved answer is used, it shows the time the saved run really took and says "saved run".
 
 What goes:
 
@@ -134,19 +139,15 @@ The result: the phone moves from about 2,460px down the page now to about 720px,
 - **The app column and its tab bar are the same width.** Now, on a tablet, the app is 480px wide while its tab bar stretches across the whole screen. The tab bar belongs to the app column, and it only shows while the app is on screen, not over the hero.
 - **Installed on a phone (opened from the home screen), only the app shows.** The patient never sees the landing part.
 
-### 7. The first ten seconds, with no click (laptop, 1440×900)
+### 7. The first ten seconds (laptop, 1440×900)
 
-- **0 s.** Everything above the fold is there on the first paint.
-  - Paper background, the headline, the sentence and the button are all visible. No fade-in or slide-up on hero text. Now the hero rises in over about a second, and every section below waits for scroll.
-  - On the right, the clean parchi is **already filled in**: Telma 40 1-0-0, Glycomet GP 1 1-0-1, Pan 40, Dolo 650 SOS, and next visit in 15 days. Now its rows are invisible until about 2.5 s into the loop, so the first thing a judge sees is a blank card.
-  - Under the hero, the sticker band. Below the fold line, the how-it-works strip and the top of the phone, showing "अभी लेनी है" with a medicine (the sample parchi is always there).
-- **1–3 s.** A thin Highlight line scans down the messy photo on the left.
-- **3–5 s.** On the clean parchi, the rows light up one after another (Highlight behind the row). A small dark pill under it shows a speaker icon with "Telma 40, सुबह एक गोली…". That's the "it reads it out to you" moment, shown silently: nothing autoplays.
-- **5.5 s.** The red जाँचा stamp thumps onto the parchi.
-- **6–10 s.** It holds still, so it can be read. The loop restarts at 10 s from the filled state and never goes blank.
-- **One click to hear it.** Next to the parchi there's one obvious button: a speaker icon and "सुनिए / Hear it", Stamp red, pill-shaped, 48px tall. One click reads that parchi aloud in Hindi, the same voice the app uses. A second click stops it. Nothing plays until someone clicks.
-- **Nothing else moves** except the sticker band's slow drift. No glowing button, no banners. The install card, key banner and reminders never show on the laptop at load.
-- With "reduce motion" turned on, all of it is the filled parchi with the stamp and a still band.
+- **0 s, first paint.** The headline, the sentence, the waveform and the **finished parchi** are all there. The parchi is plain HTML: Telma 40 1-0-0, Ecosprin 75 0-1-0, Rosuvastatin 10 0-0-1, "तीनों लगातार चलेंगी, बंद नहीं करनी", the जाँचा stamp and "दोबारा दिखाना: 1 महीने बाद". These are what the clip actually says. With no JavaScript, no audio or no network, this is what stays.
+- **When the hero is on screen,** after a moment on the finished parchi, the visit replays silently. The waveform fills red left to right over 10 s. Rows not yet reached are a faint pencil ghost, never blank. Each row stamps in at about 1.2, 3.4 and 5.6 s, the note at 7.8 s, the stamp at 8.6 s and the next visit at 9.4 s. These times are a pace, not word timing, and the copy never claims they line up with words.
+- **The end.** It holds the finished parchi for 3 s, then loops. When the hero scrolls away it stops and rests on the finished parchi.
+- **"Hear it".** One press plays the real clip, and the same sequence follows the audio's own clock. The button shows "Playing · tap to stop". Nothing makes a sound until someone presses. If the sound can't load, one line says so and the parchi stays filled.
+- **Entrances.** Each section below the hero comes in once as it enters view: a 12px rise and fade over 560ms, 60ms apart. Only transform and opacity move. There is no scroll-jacking, parallax, 3D or cursor effect.
+- **Reduce motion.** Nothing moves: the finished parchi, a still waveform and every section visible. "Hear it" still plays the sound.
+- The waveform bars are in the HTML, from the clip's own peaks, so they show at once. When JavaScript can, it decodes the clip once with Web Audio and redraws the same 72 peaks.
 
 On the phone, for the patient, the first ten seconds are just the home screen standing still:
 

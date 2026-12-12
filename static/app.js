@@ -577,19 +577,32 @@
     return parts.join(" · ");
   }
 
-  function logRun(path, data, wallMs, error) {
-    const list = $("runlog"); if (!list) return;
-    const empty = list.querySelector(".runlog-empty"); if (empty) empty.remove();
-    const li = document.createElement("li");
-    li.className = "run" + (error ? " run-err" : "");
+  // "Under the hood" shows the latest request only: what ran, which model, how long, and what the
+  // name check did. Latency comes from the server's own timing (meta.ms), the same number the app
+  // shows on the parchi, so the page never has two different figures.
+  function nameCheck(path, d) {
+    if (path !== "/api/visit" && path !== "/api/visit-photo" && path !== "/api/correct") return runSummary(path, d);
+    const meds = d.medicines || [];
+    if (!meds.length) return "no medicines heard";
+    const out = meds.map((m) => {
+      if (m.needs_check) return `${m.heard_name || m.name} ? → patient asked`;
+      if (normName(m.heard_name) && normName(m.heard_name) !== normName(m.name)) return `“${m.heard_name}” → ${m.name}`;
+      return `${m.name} ✓`;
+    });
+    if (d.audio_quality === "noisy") out.push("noisy audio: every name asked");
+    return out.join("  ·  ");
+  }
+  function logRun(path, data, wallMs, error, label) {
+    const box = $("evidence"); if (!box) return;
     const ms = (data && data.meta && data.meta.ms) || wallMs;
-    const model = data && data.meta && data.meta.model;
-    li.innerHTML = `<div class="run-top"><b>${esc(RUN_LABEL[path] || path)}</b>
-        <span class="run-ms">${(ms / 1000).toFixed(1)} s</span></div>
-      <div class="run-body">${error ? esc("failed: " + error) : esc(runSummary(path, data))}</div>
-      ${model ? `<div class="run-model">${esc(model)}</div>` : ""}`;
-    list.prepend(li);
-    while (list.children.length > 6) list.lastElementChild.remove();
+    const set = (id, txt) => { $(id).textContent = txt; };
+    set("ev-what", (RUN_LABEL[path] || path) + (label ? ` · ${label}` : ""));
+    set("ev-model", (data && data.meta && data.meta.model) || "—");
+    set("ev-ms", error ? "failed" : `${(ms / 1000).toFixed(1)} s`);
+    set("ev-names", error ? String(error) : nameCheck(path, data));
+    box.classList.toggle("err", !!error);
+    // micro-motion: the lines type in one after another
+    box.classList.remove("typing"); void box.offsetWidth; box.classList.add("typing");
   }
 
   async function fileFrom(url, name, type) {
@@ -607,8 +620,9 @@
       if (!r.ok) return null;
       const d = await r.json();
       if (d.medicines) { d.id = "demo" + Date.now(); d.date = todayISO(); d.confirmed = false; }
-      d.meta = { model: "saved answer (live request failed)", ms: 0 };
-      logRun({ photo: "/api/visit-photo", audio: "/api/visit", strip: "/api/scan", ask: "/api/ask" }[sample], d, 0);
+      const ran = d.meta || {};
+      d.meta = { model: `${ran.model || "?"} (saved answer: live request failed)`, ms: ran.ms || 0 };
+      logRun({ photo: "/api/visit-photo", audio: "/api/visit", strip: "/api/scan", ask: "/api/ask" }[sample], d, 0, null, "saved run");
       return d;
     } catch { return null; }
   }
@@ -684,23 +698,15 @@
     clearTimeout(celebrate.t);
     celebrate.t = setTimeout(() => box.classList.add("hidden"), 1500);
   }
-  // On a laptop or tablet the app lives inside the phone frame: scroll only the phone. On a phone
-  // the landing sits above the app, so go to the app's top, and only if we're already past it.
-  function scrollAppTop() {
-    const root = $("screen-root");
-    if (inPhoneFrame()) { root.scrollTop = 0; return; }
-    const top = document.querySelector(".device").getBoundingClientRect().top + window.scrollY;
-    if (window.scrollY > top) window.scrollTo(0, top);
-  }
+  // The app always scrolls inside its own screen (.app), with the tab bar as a strip under it,
+  // so the bar never covers content and never floats over the page.
+  const appScroller = () => document.querySelector(".app");
+  function scrollAppTop() { appScroller().scrollTop = 0; }
   // Demo buttons sit above the app on narrow screens: bring the app into view when one is used.
   function revealApp() {
     const dev = document.querySelector(".device");
     const r = dev.getBoundingClientRect();
     if (r.top > window.innerHeight * 0.5 || r.bottom < 120) dev.scrollIntoView({ behavior: "smooth", block: "start" });
-  }
-  function inPhoneFrame() {
-    const root = $("screen-root");
-    return !!root && getComputedStyle(root).display !== "contents";
   }
 
   function showError(msg) {
@@ -1293,8 +1299,7 @@
     box.dataset.say = say;
     box.classList.remove("hidden");
     if (m) try { navigator.vibrate && navigator.vibrate([30, 40, 30]); } catch { /* */ }
-    if (inPhoneFrame()) $("screen-root").scrollTo({ top: box.offsetTop - 80, behavior: "smooth" });
-    else box.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    appScroller().scrollTo({ top: box.offsetTop - 80, behavior: "smooth" });
     speak(say);
   }
 
@@ -1839,4 +1844,100 @@
   applyLang();
   renderHome();
   checkHealth();
+
+  // "Under the hood" starts with the real saved run of the same clip the hero plays.
+  fetch("/static/demo/fallback-audio.json").then((r) => r.json())
+    .then((d) => logRun("/api/visit", d, 0, null, "the hero clip, saved run")).catch(() => {});
+
+  // ---------- hero: the real 10-second clip and the parchi it becomes ----------
+  // The finished parchi is plain HTML. This only replays it as an enhancement: rows hide, then
+  // stamp back in while the waveform fills. Silent on its own; sound only after "Hear it".
+  try { heroSequence(); } catch (e) { /* the static, filled parchi stays */ }
+  function heroSequence() {
+    const fig = $("visit"); if (!fig) return;
+    const audio = $("visit-audio"), btn = $("hear-btn"), wave = $("visit-wave"), msg = $("hear-msg");
+    const steps = [...fig.querySelectorAll("[data-at]")].map((el) => ({ el, at: parseFloat(el.dataset.at) }));
+    const DUR = 10.02, HOLD = 3000, FIRST_HOLD = 1500;
+    const still = matchMedia("(prefers-reduced-motion: reduce)");
+    let mode = "idle", t0 = 0, raf = 0, timer = 0, inView = false;
+
+    const setP = (p) => wave.style.setProperty("--p", Math.max(0, Math.min(1, p)).toFixed(4));
+    const paint = (t) => { steps.forEach(({ el, at }) => el.classList.toggle("off", t < at)); setP(t / DUR); };
+    const finished = () => steps.forEach(({ el }) => el.classList.remove("off"));
+    const stop = () => { cancelAnimationFrame(raf); clearTimeout(timer); raf = 0; timer = 0; };
+    const setPlaying = (on) => { btn.classList.toggle("playing", on); btn.setAttribute("aria-pressed", String(on)); };
+
+    function frame() {
+      const t = mode === "sound" ? audio.currentTime : (performance.now() - t0) / 1000;
+      paint(t);
+      if (t >= DUR - 0.02 || (mode === "sound" && audio.ended)) return done();
+      raf = requestAnimationFrame(frame);
+    }
+    function done() {
+      const wasSound = mode === "sound";
+      stop(); finished(); setP(1); mode = "idle";
+      if (wasSound) setPlaying(false);
+      timer = setTimeout(() => { timer = 0; setP(0); if (inView) startSilent(); }, HOLD); // hold the finished parchi, then loop
+    }
+    function begin(m) { stop(); mode = m; fig.classList.add("seq"); t0 = performance.now(); paint(0); raf = requestAnimationFrame(frame); }
+    function startSilent() { if (!still.matches && mode === "idle") begin("silent"); }
+    function rest() { stop(); mode = "idle"; finished(); setP(0); }
+
+    async function hear() {
+      msg.classList.add("hidden");
+      if (btn.classList.contains("playing")) { audio.pause(); rest(); setPlaying(false); return; }
+      stopSpeaking();
+      try { audio.currentTime = 0; } catch { /* not loaded yet */ }
+      try { await audio.play(); } catch { return noSound(); }
+      setPlaying(true);
+      if (still.matches) { stop(); mode = "sound"; finished(); return; } // reduced motion: sound only, nothing moves
+      begin("sound");
+    }
+    function noSound() {
+      if (btn.classList.contains("playing")) { rest(); setPlaying(false); }
+      msg.textContent = "The sound could not load here. The parchi shown is what this clip becomes.";
+      msg.classList.remove("hidden");
+    }
+    btn.addEventListener("click", hear);
+    // A missing file fails on the last <source>, and play() may then never settle: say so.
+    const srcs = audio.querySelectorAll("source");
+    if (srcs.length) srcs[srcs.length - 1].addEventListener("error", noSound);
+    audio.addEventListener("ended", () => { if (still.matches) { mode = "idle"; setPlaying(false); } });
+
+    // Starts when the hero is on screen (after a short look at the finished parchi); pauses when it isn't.
+    if ("IntersectionObserver" in window) {
+      new IntersectionObserver(([en]) => {
+        inView = en.isIntersecting;
+        if (inView && mode === "idle" && !timer) timer = setTimeout(() => { timer = 0; startSilent(); }, FIRST_HOLD);
+        if (!inView && mode === "silent") rest();
+      }, { threshold: 0.35 }).observe(fig);
+    }
+
+    // Waveform from the real clip: decode once with Web Audio, draw 72 peaks. If this fails
+    // (old browser, no network), the bars already drawn in the HTML from the same clip stay.
+    (async () => {
+      const Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return;
+      const buf = await (await fetch("/static/demo/doctor-voice.ogg")).arrayBuffer();
+      const ctx = new Ctx(); const data = await ctx.decodeAudioData(buf); if (ctx.close) ctx.close();
+      const ch = data.getChannelData(0), N = 72, step = Math.floor(ch.length / N), peaks = [];
+      for (let i = 0; i < N; i++) { let m = 0; for (let j = i * step; j < (i + 1) * step; j++) { const v = Math.abs(ch[j]); if (v > m) m = v; } peaks.push(m); }
+      const max = Math.max(...peaks) || 1;
+      const rects = peaks.map((v, i) => { const h = Math.max(0.06, v / max) * 36; return `<rect x="${i * 10 + 3}" y="${(20 - h / 2).toFixed(1)}" width="4" height="${h.toFixed(1)}" rx="2"/>`; }).join("");
+      wave.querySelectorAll("svg").forEach((svg) => { svg.innerHTML = rects; });
+    })().catch(() => {});
+  }
+
+  // ---------- one entrance per section: 12px rise + fade, once, as it comes into view ----------
+  (function entrances() {
+    const els = [...document.querySelectorAll("[data-enter]")];
+    const show = (el) => el.classList.add("in");
+    window.dnkbReady = true;
+    if (!document.documentElement.classList.contains("motion") || !("IntersectionObserver" in window)) { els.forEach(show); return; }
+    const io = new IntersectionObserver((entries) => {
+      entries.filter((en) => en.isIntersecting).forEach((en, i) => {
+        en.target.style.setProperty("--i", i); show(en.target); io.unobserve(en.target);
+      });
+    }, { rootMargin: "0px 0px -6% 0px" });
+    els.forEach((el) => io.observe(el));
+  })();
 })();
