@@ -1866,12 +1866,20 @@
     const fig = $("visit"); if (!fig) return;
     const audio = $("visit-audio"), btn = $("hear-btn"), wave = $("visit-wave"), msg = $("hear-msg");
     const steps = [...fig.querySelectorAll("[data-at]")].map((el) => ({ el, at: parseFloat(el.dataset.at) }));
-    const DUR = 10.02, HOLD = 3000, FIRST_HOLD = 1500;
+    // The finished card is where the page spends most of its time: a silent build of about 4 s,
+    // then 6 s fully finished, then a one-frame reset to the pencil state (rows at 50%), and again.
+    // With "Hear it" the build follows the 10 s clip instead, and the same 6 s hold follows it.
+    const DUR = 10.02, BUILD = 4, HOLD = 6000, FIRST_HOLD = 2000;
     const still = matchMedia("(prefers-reduced-motion: reduce)");
     let mode = "idle", t0 = 0, raf = 0, timer = 0, inView = false;
 
     const setP = (p) => wave.style.setProperty("--p", Math.max(0, Math.min(1, p)).toFixed(4));
-    const paint = (t) => { steps.forEach(({ el, at }) => el.classList.toggle("off", t < at)); setP(t / DUR); };
+    const span = () => (mode === "sound" ? DUR : BUILD);
+    const paint = (t) => {
+      const k = span() / DUR; // the data-at times are written for the 10 s clip
+      steps.forEach(({ el, at }) => el.classList.toggle("off", t < at * k));
+      setP(t / span());
+    };
     const finished = () => steps.forEach(({ el }) => el.classList.remove("off"));
     const stop = () => { cancelAnimationFrame(raf); clearTimeout(timer); raf = 0; timer = 0; };
     const setPlaying = (on) => { btn.classList.toggle("playing", on); btn.setAttribute("aria-pressed", String(on)); };
@@ -1879,16 +1887,22 @@
     function frame() {
       const t = mode === "sound" ? audio.currentTime : (performance.now() - t0) / 1000;
       paint(t);
-      if (t >= DUR - 0.02 || (mode === "sound" && audio.ended)) return done();
+      if (t >= span() - 0.02 || (mode === "sound" && audio.ended)) return done();
       raf = requestAnimationFrame(frame);
     }
     function done() {
       const wasSound = mode === "sound";
       stop(); finished(); setP(1); mode = "idle";
       if (wasSound) setPlaying(false);
-      timer = setTimeout(() => { timer = 0; setP(0); if (inView) startSilent(); }, HOLD); // hold the finished parchi, then loop
+      timer = setTimeout(() => { timer = 0; if (inView) startSilent(); }, HOLD); // hold the finished parchi, then loop
     }
-    function begin(m) { stop(); mode = m; fig.classList.add("seq"); t0 = performance.now(); paint(0); raf = requestAnimationFrame(frame); }
+    // Reset to the pencil state in one frame: no transition on the way down, only on the way in.
+    function begin(m) {
+      stop(); mode = m; fig.classList.add("seq", "snap");
+      t0 = performance.now(); paint(0);
+      void fig.offsetWidth; fig.classList.remove("snap");
+      raf = requestAnimationFrame(frame);
+    }
     function startSilent() { if (!still.matches && mode === "idle") begin("silent"); }
     function rest() { stop(); mode = "idle"; finished(); setP(0); }
 
