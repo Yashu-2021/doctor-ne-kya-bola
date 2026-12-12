@@ -781,8 +781,8 @@ html { scroll-behavior: smooth; }
 .rec-top { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); font-size: var(--t-label); color: var(--ink-2); font-weight: 600; }
 .rec-label { display: inline-flex; align-items: center; gap: var(--s2); }
 .rec-time { font-variant-numeric: tabular-nums; color: var(--ink-3); }
-.wave { --p: 0; position: relative; height: 40px; margin-top: var(--s2); overflow: hidden; }
-.wave svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.vwave { --p: 0; position: relative; height: 40px; margin-top: var(--s2); overflow: hidden; }
+.vwave svg { position: absolute; inset: 0; width: 100%; height: 100%; }
 .wave-ink { fill: var(--ink-2); opacity: .55; }
 .wave-red { fill: var(--stamp); }
 .wave-fill { position: absolute; inset: 0; overflow: hidden; transform: translateX(calc((var(--p) - 1) * 100%)); }
@@ -805,9 +805,8 @@ html { scroll-behavior: smooth; }
 .pp-pat { font-weight: 800; font-size: var(--t-body); color: var(--line-strong); letter-spacing: 2px; white-space: nowrap; }
 .pp-pat i { font-style: normal; }
 .pp-pat i.on { color: var(--ink); }
-.pp-note { display: block; font-family: var(--f-hand); font-size: var(--t-body); color: var(--ink-2); padding-right: 92px; }
-.pp-next { margin: var(--s3) 0 0; padding-right: 92px; font-weight: 800; font-size: var(--t-label); }
-.pp-next span { display: inline-block; padding: 0 var(--s3); margin-left: var(--s1); border: 2px solid var(--ink-2); border-radius: 50% 45% 55% 48% / 60% 50% 55% 45%; transform: rotate(-2deg); }
+.pp-next { margin: var(--s3) 0 0; padding-right: 100px; min-height: 76px; display: flex; flex-wrap: wrap; align-items: center; gap: var(--s1) var(--s2); font-weight: 800; font-size: var(--t-label); } /* the stamp sits beside this line, never on a row */
+.pp-next span { display: inline-block; padding: 0 var(--s3); border: 2px solid var(--ink-2); border-radius: 50% 45% 55% 48% / 60% 50% 55% 45%; transform: rotate(-2deg); }
 .pp-stamp {
   position: absolute; right: var(--s4); bottom: var(--s4); width: 84px; height: 84px; border-radius: 50%;
   display: grid; place-content: center; text-align: center; line-height: 1; color: var(--stamp);
@@ -875,7 +874,7 @@ html { scroll-behavior: smooth; }
 .hood { background: var(--ink); color: var(--paper); border-radius: 20px; padding: var(--s5); font-family: ui-monospace, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace; font-size: 13px; line-height: 1.5; }
 .hood-h { display: flex; align-items: center; justify-content: space-between; gap: var(--s3); margin: 0 0 var(--s4); padding-bottom: var(--s3); border-bottom: 1px solid var(--stamp); font-family: var(--f-body); font-size: 13px; font-weight: 800; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(247, 243, 234, .7); }
 .live-pill { display: inline-flex; align-items: center; gap: var(--s2); color: rgba(247, 243, 234, .7); letter-spacing: .8px; }
-.live-pill .live-dot { background: var(--stamp); }
+.live-pill .live-dot { background: var(--stamp); animation: none; } /* a still dot: blinking is not one of the allowed motions */
 .pipe { list-style: none; margin: 0 0 var(--s4); padding: 0; display: grid; gap: 2px; counter-reset: p; }
 .pipe li { counter-increment: p; display: grid; grid-template-columns: 3ch 7ch minmax(0, 1fr); gap: var(--s2); }
 .pipe li::before { content: counter(p, decimal-leading-zero); color: rgba(247, 243, 234, .4); }

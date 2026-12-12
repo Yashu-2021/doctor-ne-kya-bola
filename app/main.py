@@ -89,6 +89,15 @@ def heard_in_transcript(heard: str, transcript: str) -> bool:
     return any(SequenceMatcher(None, target, j).ratio() >= 0.8 for j in joined)
 
 
+def with_spoken_strength(heard: str, transcript: str) -> str:
+    """The model sometimes drops the strength ("Telma") that the transcript has ("Telma 40 subah...").
+    Put it back when the number comes right after the same name in the transcript."""
+    if not heard or re.search(r"\d", heard) or not transcript:
+        return heard
+    m = re.search(rf"(?<!\w){re.escape(heard)}\s+(\d+(?:\.\d+)?)(?!\w)", transcript, re.IGNORECASE)
+    return f"{heard} {m.group(1)}" if m else heard
+
+
 def postprocess_visit(raw: dict, keep: dict | None = None, from_audio: bool = False) -> dict:
     """Fix medicine names against the known list and add id/date.
     For audio, be stricter: a name that isn't in the transcript, or any name when the audio was noisy,
@@ -99,6 +108,7 @@ def postprocess_visit(raw: dict, keep: dict | None = None, from_audio: bool = Fa
     noisy = from_audio and (raw.get("audio_quality") == "noisy" or bool(raw.get("unclear_parts")))
     for m in raw.get("medicines", []):
         heard = (m.get("heard_name") or "").strip()
+        heard = with_spoken_strength(heard, raw.get("transcript", ""))
         sure = m.get("name_confidence") != "low"
         if from_audio and (noisy or not heard_in_transcript(heard, raw.get("transcript", ""))):
             sure = False
@@ -108,7 +118,7 @@ def postprocess_visit(raw: dict, keep: dict | None = None, from_audio: bool = Fa
             "heard_name": heard,
             "needs_check": match["needs_check"],
             "options": match["options"],
-            "dose": m.get("dose", ""),
+            "dose": "" if re.fullmatch(r"\s*(not[_ ]?said|none|null|n/?a|-+)\s*", m.get("dose") or "", re.I) else m.get("dose", ""),
             "timing": m.get("timing", []),
             "food": m.get("food", "not_said"),
             "duration_days": m.get("duration_days"),

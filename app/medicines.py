@@ -102,12 +102,14 @@ def match_medicine(heard: str, llm_confident: bool = True) -> dict:
     if best_score >= 0.999:
         return {"name": with_strength, "needs_check": not llm_confident,
                 "options": [with_strength] if llm_confident
-                else [with_strength] + [m for s, m in scored[1:3] if s >= ASK_ABOVE and m != with_strength]}
+                else [with_strength] + [f"{m} {strength}" if strength and not re.search(r"\d", m) else m
+                                        for s, m in scored[1:3] if s >= ASK_ABOVE and m != best]}
 
     if best_score >= AUTO_FIX and llm_confident:
         return {"name": with_strength, "needs_check": False, "options": [with_strength]}
 
-    options = [m for s, m in scored[:3] if s >= ASK_ABOVE]
+    # Options carry the strength the doctor said, so picking one keeps it ("Rosuvastatin 10").
+    options = [f"{m} {strength}" if strength and not re.search(r"\d", m) else m for s, m in scored[:3] if s >= ASK_ABOVE]
     heard_clean = heard.strip()
     if heard_clean.lower() not in [o.lower() for o in options]:
         options = [heard_clean] + options

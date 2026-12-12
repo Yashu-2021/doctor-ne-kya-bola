@@ -533,10 +533,15 @@
     const t0 = performance.now();
     const sample = demoSample; demoSample = null;  // a saved answer may stand in for this request only
     let r, data = {};
+    // A sample on stage never waits more than SAMPLE_WAIT_MS: if Google is slow, the saved answer shows.
+    const ctl = sample ? new AbortController() : null;
+    const slow = ctl ? setTimeout(() => ctl.abort(), SAMPLE_WAIT_MS) : 0;
     try {
-      r = await fetch(path, { method: "POST", body: form });
+      r = await fetch(path, { method: "POST", body: form, signal: ctl ? ctl.signal : undefined });
       try { data = await r.json(); } catch { /* */ }
+      clearTimeout(slow);
     } catch (e) {
+      clearTimeout(slow);
       const saved = await savedDemoAnswer(sample);
       if (saved) return saved;
       logRun(path, null, performance.now() - t0, "network"); throw e;
@@ -613,6 +618,7 @@
   // Stage safety net: while a sample demo runs, if the live request fails (no internet, Google
   // busy, quota used up) show the real answer saved earlier for that same sample, clearly marked.
   let demoSample = null;
+  const SAMPLE_WAIT_MS = 20000;
   async function savedDemoAnswer(sample) {
     if (!sample) return null;
     try {
@@ -621,7 +627,7 @@
       const d = await r.json();
       if (d.medicines) { d.id = "demo" + Date.now(); d.date = todayISO(); d.confirmed = false; }
       const ran = d.meta || {};
-      d.meta = { model: `${ran.model || "?"} (saved answer: live request failed)`, ms: ran.ms || 0 };
+      d.meta = { model: `${ran.model || "?"} (saved answer: live request failed or took over 20 s)`, ms: ran.ms || 0 };
       logRun({ photo: "/api/visit-photo", audio: "/api/visit", strip: "/api/scan", ask: "/api/ask" }[sample], d, 0, null, "saved run");
       return d;
     } catch { return null; }
@@ -752,7 +758,7 @@
 
   function medSpoken(m) {
     const parts = [m.name];
-    if (m.dose) parts.push(m.dose);
+    if (realDose(m.dose)) parts.push(m.dose);
     const tm = (m.timing || []).map((x) => TIMING[lang][x]).filter(Boolean);
     if (tm.length) parts.push(tm.join(lang === "hi" ? " और " : " and "));
     if (FOOD[lang][m.food]) parts.push(FOOD[lang][m.food]);
@@ -1329,8 +1335,11 @@
   let editing = false;
 
   // "1" or "1 goli" says nothing the 1-0-1 pattern doesn't; only show real strengths like "5 mg".
+  // The model sometimes writes "not_said" where nothing was said: treat it as no dose.
+  const realDose = (d) => (d && !/^\s*(not[_ ]?said|none|null|n\/?a|-+)\s*$/i.test(d) ? d : "");
   function showDose(d, name = "") {
     if (!d || /^\s*\d+\s*(goli|tab|tablet|tablets)?\s*$/i.test(d)) return false;
+    if (!realDose(d)) return false;
     const n = (d.match(/\d+(\.\d+)?/) || [])[0];
     return !(n && new RegExp(`(^|\\D)${n.replace(".", "\\.")}(\\D|$)`).test(name));
   }
@@ -1691,7 +1700,7 @@
     const lines = [`${t("share_head")} – ${prettyDate(v.date)}`, "", `💊 ${t("medicines")}:`];
     v.medicines.forEach((m) => {
       const tm = (m.timing || []).map((x) => TIMING[lang][x]).join(", ");
-      lines.push(`• ${m.name}${m.dose ? " " + m.dose : ""} – ${[tm, FOOD[lang][m.food], durationText(m)].filter(Boolean).join(", ")}`);
+      lines.push(`• ${m.name}${realDose(m.dose) ? " " + m.dose : ""} – ${[tm, FOOD[lang][m.food], durationText(m)].filter(Boolean).join(", ")}`);
     });
     if (v.avoid_hi.length) lines.push("", `🚫 ${t("avoid")}: ${v.avoid_hi.join(", ")}`);
     if (v.tests_hi.length) lines.push(`🧪 ${t("tests")}: ${v.tests_hi.join(", ")}`);
@@ -1883,17 +1892,24 @@
     function startSilent() { if (!still.matches && mode === "idle") begin("silent"); }
     function rest() { stop(); mode = "idle"; finished(); setP(0); }
 
+    // Sound only ever starts here, inside the button's click. `armed` is true only between a press
+    // and the end (or a second press); if anything else ever starts this element, it is paused at once.
+    let armed = false;
+    audio.addEventListener("play", () => { if (!armed) audio.pause(); });
+    audio.addEventListener("ended", () => { armed = false; });
     async function hear() {
       msg.classList.add("hidden");
-      if (btn.classList.contains("playing")) { audio.pause(); rest(); setPlaying(false); return; }
+      if (btn.classList.contains("playing")) { armed = false; audio.pause(); rest(); setPlaying(false); return; }
       stopSpeaking();
       try { audio.currentTime = 0; } catch { /* not loaded yet */ }
-      try { await audio.play(); } catch { return noSound(); }
+      armed = true;
+      try { await audio.play(); } catch { armed = false; return noSound(); }
       setPlaying(true);
       if (still.matches) { stop(); mode = "sound"; finished(); return; } // reduced motion: sound only, nothing moves
       begin("sound");
     }
     function noSound() {
+      armed = false;
       if (btn.classList.contains("playing")) { rest(); setPlaying(false); }
       msg.textContent = "The sound could not load here. The parchi shown is what this clip becomes.";
       msg.classList.remove("hidden");
@@ -1913,12 +1929,13 @@
       }, { threshold: 0.35 }).observe(fig);
     }
 
-    // Waveform from the real clip: decode once with Web Audio, draw 72 peaks. If this fails
+    // Waveform from the real clip: decode once (silently) with Web Audio, draw 72 peaks. If this fails
     // (old browser, no network), the bars already drawn in the HTML from the same clip stay.
     (async () => {
-      const Ctx = window.AudioContext || window.webkitAudioContext; if (!Ctx) return;
+      // An OfflineAudioContext only decodes: it has no speakers, so it can never make a sound.
+      const Off = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!Off) return;
       const buf = await (await fetch("/static/demo/doctor-voice.ogg")).arrayBuffer();
-      const ctx = new Ctx(); const data = await ctx.decodeAudioData(buf); if (ctx.close) ctx.close();
+      const data = await new Promise((ok, no) => { const p = new Off(1, 1, 44100).decodeAudioData(buf, ok, no); if (p && p.catch) p.catch(no); });
       const ch = data.getChannelData(0), N = 72, step = Math.floor(ch.length / N), peaks = [];
       for (let i = 0; i < N; i++) { let m = 0; for (let j = i * step; j < (i + 1) * step; j++) { const v = Math.abs(ch[j]); if (v > m) m = v; } peaks.push(m); }
       const max = Math.max(...peaks) || 1;

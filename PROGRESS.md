@@ -7,7 +7,7 @@ Stack: FastAPI in Docker serving a plain HTML, CSS and JS page (no build step, n
 ### What changed
 
 - **Hero.** The photo-to-parchi animation is replaced by the real 10-second doctor's voice note (`static/demo/doctor-voice.ogg`) and the parchi it becomes. Its waveform bars are in the HTML (72 peaks of the clip), and JS redraws them once from the decoded clip. The finished parchi is plain HTML, so it is there on first paint. JS only replays it: the waveform fills red, the rows stamp in, then the जाँचा stamp, then the next visit, and it holds for 3 s before looping. One red "Hear it" button plays the clip; nothing plays before a press. Headline is `clamp(40px, 6.4vw, 84px)`, line-height 1.0.
-- **The hero parchi matches the clip.** It shows what the clip says (Telma 40, Ecosprin 75, Rosuvastatin 10, "तीनों लगातार चलेंगी", 1 महीने बाद), not the photo sample's Telma / Glycomet GP / Pan / Dolo, because a judge who presses "Hear it" would otherwise hear different medicines from the ones on screen.
+- **The hero parchi matches the clip and the app.** It shows what the clip says and what the app's audio sample returns for the same clip: Telma 40 1-0-0, Ecosprin 75 0-1-0 after food, Rosuvastatin 10 0-0-1, all लगातार, next visit 1 महीने बाद.
 - **`doctor-voice.m4a`** is the same clip in AAC, a second `<source>` for Safari on older iPhones that can't play Ogg.
 - **Red** outside the phone is only the "Hear it" button, the waveform and the stamp (plus the live dot in Under the hood). The nav button, demo buttons and sample links, how-it-works numbers, safety icon and sticker band are Ink now.
 - **How it works**: three numbered steps with hairlines, no cards or icons.
@@ -16,6 +16,10 @@ Stack: FastAPI in Docker serving a plain HTML, CSS and JS page (no build step, n
 - **One latency figure**: only Under the hood shows one, and it is `meta.ms` from the server, the same number the app shows on an unconfirmed parchi. The hero's hardcoded "2.2 s" is gone. A saved answer used after a failed live request now shows the time that run really took and is labelled "saved run" (before, it showed 0).
 - **Phone mockup**: the app scrolls inside its own screen and the tab bar is the strip under it, so it never covers a tile or card and never floats over the page. The app has bottom padding of the bar height + 16px. The notch room is on the sticky top bar, so nothing scrolls into view above it.
 - **Entrances**: each section below the hero rises 12px and fades in once (560ms, 60ms stagger). Only transform and opacity. Off with reduced motion or with no JS (a 3 s failsafe in `<head>` shows everything if app.js never runs).
+- **Audio never plays on its own.** The only `play()` of the clip is inside the "Hear it" click. A guard pauses the element if anything else ever starts it. The waveform is decoded with an OfflineAudioContext (no speakers), so no AudioContext is created on load. There is no muted-then-unmuted start.
+- **Same parchi in the app (server fixes).** Live runs of the clip sometimes dropped the strength ("Telma" though the transcript says "Telma 40"). The server now puts back a number that comes right after the same name in the transcript, and the "Kya ye dawai thi?" options keep the spoken strength, so picking gives "Rosuvastatin 10". A dose of "not_said" from the model is no longer shown or spoken (it showed as "not_said" on the English home screen).
+- **Samples never hang on stage.** A sample request now waits at most 20 s for Google, then shows the saved answer for that sample, labelled "saved run". Before, a slow Gemini meant up to 2 minutes of spinner (seen tonight: one call took 72 s, one failed with 502).
+- The hero waveform class is `vwave`, so it no longer collides with the app's `.wave` canvas on the Ask screen. The live dot in Under the hood no longer blinks.
 - **DESIGN.md** updated to match (§2 Palette, Kalam rule, §6 page structure, §7 first ten seconds).
 
 ### Acceptance (checked on local Docker, http://localhost:8001, headless Chrome)
@@ -35,6 +39,12 @@ Stack: FastAPI in Docker serving a plain HTML, CSS and JS page (no build step, n
 | No console errors | Pass: none during a click-through at 390, 820, 1280 (tabs, language, Hear it on/off, ask sample) |
 | Samples still use local `/static/demo/fallback-*.json` | Pass: with `/api/visit-photo` blocked, the photo sample showed Telma 40, Glycomet GP 1, Pan 40, Dolo 650 from `fallback-photo.json`, labelled "saved run", 3.4 s |
 
-Screenshots: `~/Downloads/dnkb-step3-screens/` (first paint and full page at each width).
+| Silent on load, even with autoplay allowed | Pass: Chrome with `--autoplay-policy=no-user-gesture-required`, 25 s with no press: 0 AudioContexts, 0 `play()` calls, 0 speech, audio paused at 0 s while the waveform and rows ran their own loop. A script calling `play()` with no press was paused before any sound |
+| Press / press again / press | Pass: plays from 0 with "Playing · tap to stop"; second press stops and resets; third press restarts from 0 in sync |
+| App sample of the same clip gives the same parchi | Pass: 4 live runs after the fix: 3 × Telma 40, Ecosprin 75, Rosuvastatin 10, 1 महीने बाद; 1 × the third name asked, and picking "Rosuvastatin 10" gives the same parchi |
 
-Not checked: a real iPhone (Safari audio playback) and Firefox.
+**Full stage run (Chrome 156, the stage laptop's default browser, 1440×900, live Gemini):** Hear it played and ended cleanly; photo sample 2.3 s (Telma 40, Glycomet GP 1, Pan 40, Dolo 650); audio sample 2.6 s (Telma 40, Ecosprin 75, Rosuvastatin 10); strip 1.1 s (Amlokind-5 → Amlodipine); ask 1.1 s (refused, "ask the doctor"); parchis tab and English home fine; no console errors. Screenshots of every step: `~/Downloads/dnkb-stage-run/`.
+
+Screenshots: `~/Downloads/dnkb-step3-screens/` (first paint and full page at each width), `~/Downloads/dnkb-step4-screens/` (hero at 1280 and 390, full page at 390).
+
+Not checked (skipped on purpose for now): a real iPhone and Firefox.
