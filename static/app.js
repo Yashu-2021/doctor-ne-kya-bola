@@ -591,7 +591,7 @@
     if (!meds.length) return "no medicines heard";
     const out = meds.map((m) => {
       if (m.needs_check) return `${m.heard_name || m.name} ? → patient asked`;
-      if (normName(m.heard_name) && normName(m.heard_name) !== normName(m.name)) return `“${m.heard_name}” → ${m.name}`;
+      if (normName(m.heard_name) && normName(m.heard_name) !== normName(m.name)) return `${m.name} ✓ matched`; // same spelling as the parchi
       return `${m.name} ✓`;
     });
     if (d.audio_quality === "noisy") out.push("noisy audio: every name asked");
@@ -1880,7 +1880,8 @@
       steps.forEach(({ el, at }) => el.classList.toggle("off", t < at * k));
       setP(t / span());
     };
-    const finished = () => steps.forEach(({ el }) => el.classList.remove("off"));
+    // Finished = exactly the first-paint card: every row at 1, nothing left over from the replay.
+    const finished = () => { steps.forEach(({ el }) => el.classList.remove("off")); fig.classList.remove("seq"); };
     const stop = () => { cancelAnimationFrame(raf); clearTimeout(timer); raf = 0; timer = 0; };
     const setPlaying = (on) => { btn.classList.toggle("playing", on); btn.setAttribute("aria-pressed", String(on)); };
 

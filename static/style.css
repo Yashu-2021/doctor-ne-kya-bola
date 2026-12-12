@@ -821,7 +821,7 @@ html { scroll-behavior: smooth; }
 .seq.snap [data-at] { transition: none; animation: none; }
 /* rows not reached yet are pencil: 50%, never lower */
 .seq .pp-row.off, .seq .pp-next.off { opacity: .5; transform: translateY(3px); }
-.seq .pp-stamp.off { opacity: .5; }
+.seq .pp-stamp.off { opacity: .5; filter: grayscale(1); } /* a grey pencil ring until it lands, so it never reads as stamped early */
 .seq .pp-stamp:not(.off) { animation: stamp-press .34s cubic-bezier(.3, 1.5, .5, 1); }
 @keyframes stamp-press { from { transform: rotate(-8deg) scale(1.25); } to { transform: rotate(-14deg) scale(1); } }
 
