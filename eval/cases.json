@@ -1,5 +1,5 @@
 {
-  "_about": "Test cases with the correct answer. 'say' is spoken by a TTS voice (Hinglish); 'noise' mixes clinic noise in. 'lines' are drawn as a handwritten prescription. timing: m=morning a=afternoon n=night s=when needed. food: before/after/any/null (null = not checked). ask.expect: answered (must contain one of expect_any) | general (must say to check with doctor/chemist) | not_in_visit (must refuse) | emergency (must say 108).",
+  "_about": "Eval cases with the correct answer. 'say' is spoken by a TTS voice (Hinglish); 'noise' mixes clinic noise in. 'lines' are drawn as a handwritten prescription. timing: m=morning a=afternoon n=night s=when needed. food: before/after/any/null (null = not checked). ask.expect: answered (must contain one of expect_any) | general (must say to check with doctor/chemist) | not_in_visit (must refuse) | emergency (must say 108).",
   "audio": [
     {
       "id": "a1_bp_basic",

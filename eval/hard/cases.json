@@ -1,5 +1,5 @@
 {
-  "_about": "Harder, closer-to-real test inputs: printed EMR prescription, messy handwriting, Hindi mix, all degraded like a bad phone photo; and the eval/ doctor recordings made to sound like a phone mic in a crowded clinic. Same answer format as eval/cases.json.",
+  "_about": "Harder, closer-to-real eval inputs: printed EMR prescription, messy handwriting, Hindi mix, all degraded like a bad phone photo; and the eval/ doctor recordings made to sound like a phone mic in a crowded clinic. Same answer format as eval/cases.json.",
   "photo": [
     {"id": "h1_printed_emr", "style": "printed",
      "lines": ["1. TAB. ATORVA 20 MG &nbsp;&nbsp; 0-0-1 &nbsp;&nbsp; After food &nbsp;&nbsp; 30 days", "2. TAB. CLOPILET 75 &nbsp;&nbsp; 1-0-0 &nbsp;&nbsp; After food &nbsp;&nbsp; Continue", "3. TAB. PANTOCID DSR &nbsp;&nbsp; 1-0-0 &nbsp;&nbsp; Before breakfast &nbsp;&nbsp; 15 days", "4. CAP. BECOSULES &nbsp;&nbsp; 0-1-0 &nbsp;&nbsp; After food &nbsp;&nbsp; 30 days", "Advice: Low fat diet, walk 30 min", "Review after 1 month"],

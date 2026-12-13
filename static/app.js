@@ -7,8 +7,8 @@
   // ---------- text ----------
   const T = {
     hi: {
-      record_btn: "डॉक्टर की बात रिकॉर्ड करो",
-      record_sub: "क्लिनिक में, डॉक्टर के बोलते समय",
+      record_btn: "डॉक्टर की बात रिकॉर्ड करो: क्यों और कैसे",
+      record_sub: "डॉक्टर ने जो कहा, उन्हीं के शब्दों में",
       ask_btn: "पूछो",
       ask_sub: "घर पर, कौन सी दवाई कब लेनी है",
       tagline: "पर्ची पढ़ नहीं पाते? अब सुन लीजिए।",
@@ -47,14 +47,14 @@
       remind_off_title: "दवाई का रिमाइंडर चालू करें", remind_off_sub: "दवाई के समय फ़ोन बोल कर याद दिलाएगा",
       remind_on_title: "रिमाइंडर चालू है",
       remind_sheet_title: "कब याद दिलाएँ?", remind_save: "सेव करो और चालू करो", remind_off_btn: "रिमाइंडर बंद करो",
-      remind_test: "अभी आज़माएँ (10 सेकंड में)", remind_test_set: "10 सेकंड में रिमाइंडर आएगा",
+      remind_try: "अभी आज़माएँ (10 सेकंड में)", remind_try_set: "10 सेकंड में रिमाइंडर आएगा",
       remind_note: "ऐप खुला हो या पीछे चल रहा हो, तब याद दिलाएगा।",
       remind_pop_kicker: "दवाई का समय", remind_taken: "ले ली", remind_snooze: "10 मिनट बाद याद दिलाओ",
       remind_none: "अभी कोई दवाई बाकी नहीं है।",
       say_reminder: (slot, names) => `${slot} की दवाई का समय हो गया। ${names} लेनी है।`,
       install_sub: "होम स्क्रीन पर आइकन, बिना इंटरनेट भी खुलेगा",
-      q_record: "रिकॉर्ड", q_record_sub: "डॉक्टर की बात",
-      q_photo: "पर्ची फ़ोटो", q_photo_sub: "लिखी हुई पर्ची",
+      q_record: "रिकॉर्ड", q_record_sub: "क्यों और कैसे",
+      q_photo: "पर्ची फ़ोटो", q_photo_sub: "क्या लेना है",
       q_ask_sub: "बोल कर सवाल", q_scan_sub: "पत्ता दिखाओ",
       last_parchi: "आख़िरी पर्ची", and_more: (n) => `और ${n} दवाई`,
       label_from_parchi: "डॉक्टर की पर्ची से",
@@ -75,10 +75,10 @@
       now_empty_title: "अभी कोई पर्ची नहीं है",
       now_empty_sub: "डॉक्टर की बात रिकॉर्ड कीजिए, या पर्ची की फ़ोटो लीजिए।",
       now_empty_btn: "पहली पर्ची जोड़ें",
-      add_photo: "पर्ची की फ़ोटो",
-      add_photo_sub: "डॉक्टर की लिखी पर्ची",
-      add_audio: "वॉइस नोट",
-      add_audio_sub: "WhatsApp या पुरानी रिकॉर्डिंग",
+      add_photo: "पर्ची की फ़ोटो: क्या लेना है",
+      add_photo_sub: "पर्ची, जैसी डॉक्टर ने लिखी",
+      add_audio: "डॉक्टर का वॉइस नोट: क्यों और कैसे",
+      add_audio_sub: "डॉक्टर ने जो कहा, उन्हीं के शब्दों में",
       from_photo: "फ़ोटो से पढ़ी",
       read_in: (s) => `${s} सेकंड में तैयार`,
       listening: "सुन रहे हैं, बोलिए",
@@ -97,7 +97,6 @@
       fail_retry: "फिर से कोशिश",
       fail_record_again: "फिर से रिकॉर्ड करें",
       fail_retake: "फ़ोटो फिर से लें",
-      fail_sample: "सैंपल चलाइए",
       fail_home: "होम",
       proc_steps_photo: ["पर्ची पढ़ रहे हैं", "डॉक्टर की लिखावट समझ रहे हैं", "दवाई के नाम जाँच रहे हैं"],
       say_reading_parchi: "पर्ची पढ़ रहे हैं, एक सेकंड।",
@@ -159,6 +158,7 @@
       say_pick_med: "पहले दवाई का नाम चुनिए।",
       say_key: "अभी ये सुविधा चालू नहीं है, key सेट नहीं है।",
       say_no_visits: "अभी कोई विज़िट सेव नहीं है। पहले डॉक्टर की बात रिकॉर्ड कीजिए।",
+      unverified_note: "ये नाम हमारी दवाई सूची में नहीं है, जाँचा नहीं गया",
       say_yesno_tap: "समझ नहीं आया। नीचे हाँ या ना दबाइए।",
       say_med_check: (opts) => `एक दवाई का नाम साफ़ नहीं सुना। क्या ये ${opts} थी?`,
       // labels
@@ -170,10 +170,9 @@
       dont_know: "पता नहीं, डॉक्टर से पूछेंगे",
       noisy_warn: "आवाज़ साफ़ नहीं आई। कुछ बातें छूट गई हो सकती हैं।",
       record_part: "वो हिस्सा दोबारा रिकॉर्ड करो",
-      key_banner: "Key not set: GEMINI_API_KEY नहीं है। सैंपल विज़िट देख और सुन सकते हैं, पर नई रिकॉर्डिंग और सवाल के लिए key चाहिए।",
+      key_banner: "Key not set: GEMINI_API_KEY नहीं है। सेव की हुई पर्चियाँ खुलती हैं, पर नई रिकॉर्डिंग और सवाल के लिए key चाहिए।",
       mic_denied: "माइक की इजाज़त नहीं मिली। ब्राउज़र में माइक allow कीजिए।",
       server_error: "कुछ गड़बड़ हुई। थोड़ी देर बाद फिर कोशिश कीजिए।",
-      sample: "सैंपल",
       not_confirmed: "जाँच बाकी",
       clarify_med_q: "मेरी दवाइयाँ कब और कैसे लेनी हैं?",
       clarify_visit_q: "डॉक्टर ने दोबारा कब बुलाया है?",
@@ -182,8 +181,8 @@
       medicines: "दवाइयाँ",
     },
     en: {
-      record_btn: "Record the doctor",
-      record_sub: "At the clinic, while the doctor talks",
+      record_btn: "Record the doctor: why and how",
+      record_sub: "What the doctor said, in their own words",
       ask_btn: "Ask",
       ask_sub: "At home: which medicine, when",
       tagline: "Can't read the prescription? Now just listen.",
@@ -222,14 +221,14 @@
       remind_off_title: "Turn on medicine reminders", remind_off_sub: "The phone will say it out loud at dose time",
       remind_on_title: "Reminders on",
       remind_sheet_title: "When should we remind you?", remind_save: "Save and turn on", remind_off_btn: "Turn reminders off",
-      remind_test: "Try it now (in 10 seconds)", remind_test_set: "Reminder in 10 seconds",
+      remind_try: "Try it now (in 10 seconds)", remind_try_set: "Reminder in 10 seconds",
       remind_note: "Works while the app is open or running in the background.",
       remind_pop_kicker: "Medicine time", remind_taken: "Taken", remind_snooze: "Remind me in 10 minutes",
       remind_none: "No medicines left to take right now.",
       say_reminder: (slot, names) => `It's time for your ${slot} medicines: ${names}.`,
       install_sub: "Icon on the home screen, opens even offline",
-      q_record: "Record", q_record_sub: "the doctor",
-      q_photo: "Prescription photo", q_photo_sub: "handwritten",
+      q_record: "Record", q_record_sub: "why and how",
+      q_photo: "Prescription photo", q_photo_sub: "what to take",
       q_ask_sub: "by voice", q_scan_sub: "show a strip",
       last_parchi: "Latest prescription", and_more: (n) => `${n} more`,
       label_from_parchi: "From the doctor's prescription",
@@ -250,10 +249,10 @@
       now_empty_title: "No prescription yet",
       now_empty_sub: "Record the doctor, or take a photo of the prescription.",
       now_empty_btn: "Add your first prescription",
-      add_photo: "Prescription photo",
-      add_photo_sub: "The doctor's written prescription",
-      add_audio: "Voice note",
-      add_audio_sub: "WhatsApp or an old recording",
+      add_photo: "Prescription photo: what to take",
+      add_photo_sub: "The prescription, as the doctor wrote it",
+      add_audio: "Doctor's voice note: why and how",
+      add_audio_sub: "What the doctor said, in their own words",
       from_photo: "Read from photo",
       read_in: (s) => `ready in ${s} s`,
       listening: "Listening, go ahead",
@@ -272,7 +271,6 @@
       fail_retry: "Try again",
       fail_record_again: "Record again",
       fail_retake: "Take the photo again",
-      fail_sample: "Use the sample",
       fail_home: "Home",
       proc_steps_photo: ["Reading the prescription", "Understanding the handwriting", "Checking medicine names"],
       say_reading_parchi: "Reading the prescription, one second.",
@@ -333,6 +331,7 @@
       say_pick_med: "First choose the medicine name.",
       say_key: "This feature is not on yet. The key is not set.",
       say_no_visits: "No visit is saved yet. First record the doctor.",
+      unverified_note: "Not in our medicine list: unverified",
       say_yesno_tap: "I did not catch that. Please tap Yes or No below.",
       say_med_check: (opts) => `I did not hear one medicine name clearly. Was it ${opts}?`,
       avoid: "Avoid",
@@ -343,10 +342,9 @@
       dont_know: "Not sure, will ask doctor",
       noisy_warn: "The sound was not clear. Something may be missing.",
       record_part: "Record that part again",
-      key_banner: "Key not set: GEMINI_API_KEY is missing. You can view and hear the sample visit, but new recordings and questions need the key.",
+      key_banner: "Key not set: GEMINI_API_KEY is missing. Saved prescriptions still open, but new recordings and questions need the key.",
       mic_denied: "Microphone permission was denied. Please allow the mic in the browser.",
       server_error: "Something went wrong. Please try again in a bit.",
-      sample: "Sample",
       not_confirmed: "To check",
       clarify_med_q: "When and how should I take my medicines?",
       clarify_visit_q: "When did the doctor ask me to come back?",
@@ -387,7 +385,6 @@
   // ---------- state ----------
   const LS_VISITS = "dnkb_visits_v1";
   const LS_LANG = "dnkb_lang";
-  const LS_SEEDED = "dnkb_seeded_v1";
 
   const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
@@ -395,7 +392,12 @@
   };
 
   let lang = store.get(LS_LANG, "hi");
-  let visits = store.get(LS_VISITS, []);
+  // Older versions put one made-up visit on every new phone. Every real visit gets its id from the
+  // server (10 hex characters), so anything else is that visit, and it is dropped here.
+  const storedVisits = store.get(LS_VISITS, []);
+  let visits = storedVisits.filter((v) => /^[0-9a-f]{10}$/.exec(v.id || ""));
+  if (visits.length !== storedVisits.length) store.set(LS_VISITS, visits);
+  try { localStorage.removeItem("dnkb_seeded_v1"); } catch { /* */ }
   let keySet = false;
   let current = null;          // visit being shown
   let mode = "saved";          // "confirm" (new, unconfirmed) | "saved"
@@ -406,27 +408,6 @@
   const t = (k) => T[lang][k];
 
   function saveVisits() { store.set(LS_VISITS, visits); }
-
-  function seedSample() {
-    if (store.get(LS_SEEDED, false)) return;
-    const d = new Date(); d.setDate(d.getDate() - 3);
-    visits.push({
-      id: "sample", sample: true, date: d.toISOString().slice(0, 10), confirmed: true, audio_quality: "clear",
-      transcript: "Amlodipine 5 mg subah khaane ke baad, ek mahina. Metformin 500 subah aur raat khaane ke baad, lagataar. Namak kam khana hai, mithai band. Roz aadha ghanta tehelna hai. Sugar ki fasting jaanch karwa lena. 15 din baad dikhana.",
-      medicines: [
-        { name: "Amlodipine", heard_name: "Amlodipine", needs_check: false, options: ["Amlodipine"], dose: "5 mg",
-          timing: ["morning"], food: "after_food", duration_days: 30, lifelong: false, purpose_hi: "बीपी के लिए" },
-        { name: "Metformin", heard_name: "Metformin", needs_check: false, options: ["Metformin"], dose: "500 mg",
-          timing: ["morning", "night"], food: "after_food", duration_days: null, lifelong: true, purpose_hi: "शुगर के लिए" },
-      ],
-      avoid_hi: ["नमक कम खाना है", "मिठाई बंद"],
-      tests_hi: ["शुगर की फास्टिंग जाँच"],
-      other_advice_hi: ["रोज़ आधा घंटा टहलना है"],
-      next_visit_hi: "15 दिन बाद", next_visit_days: 15, unclear_parts: [],
-    });
-    saveVisits();
-    store.set(LS_SEEDED, true);
-  }
 
   // ---------- speech out ----------
   let voices = [];
@@ -564,8 +545,8 @@
     const said = await listenOnce();
     const NO = /(नहीं|नही|ना\b|गलत|\bna\b|\bnahi|\bnahin|galat|\bno\b|wrong)/;
     const YES = /(हाँ|हां|\bहा\b|जी|सही|ठीक|\bhaan?\b|\bha\b|\bji\b|sahi|theek|thik|\byes\b|\bok|correct)/;
-    if (DONT_KNOW.test(said)) return null;  // "pata nahi" is not a "nahi"
-    return NO.test(said) ? "no" : YES.test(said) ? "yes" : null;
+    if (DONT_KNOW.exec(said)) return null;  // "pata nahi" is not a "nahi"
+    return NO.exec(said) ? "no" : YES.exec(said) ? "yes" : null;
   }
   // "Kya ye dawai thi?" answered by voice: "pehla" / "doosra" / the name itself / "pata nahi".
   const ORDINALS = [
@@ -576,12 +557,12 @@
   const DONT_KNOW = /(पता नहीं|पता नही|नहीं पता|नही पता|मालूम नहीं|नहीं मालूम|\bpata nahi|\bpata nahin|\bnahi pata|\bnahin pata|\bmaloom nahi|don'?t know|not sure|डॉक्टर से)/;
   function pickFromSpeech(said, options) {
     if (!said) return null;
-    if (DONT_KNOW.test(said)) return "__unknown";
+    if (DONT_KNOW.exec(said)) return "__unknown";
     const norm = (x) => x.toLowerCase().replace(/[^a-z0-9]/g, "");
     const flat = norm(said);
     const byName = options.find((o) => norm(o).length >= 5 && flat.includes(norm(o).slice(0, 6)));
     if (byName) return byName;
-    const i = ORDINALS.findIndex((rx) => rx.test(said));
+    const i = ORDINALS.findIndex((rx) => rx.exec(said));
     return i >= 0 && options[i] ? options[i] : null;
   }
   function stopListening() { if (activeRec) { try { activeRec.abort(); } catch { /* */ } activeRec = null; } }
@@ -589,16 +570,9 @@
   // ---------- api ----------
   async function api(path, form) {
     const t0 = performance.now();
-    const sample = demoSample; demoSample = null;  // a saved answer may stand in for this request only
-    if (sample && savedNow) {
-      savedNow = false;
-      const saved = await savedDemoAnswer(sample, "saved run, live service failed just before");
-      if (saved) return saved;
-    }
-    savedNow = false;
     let r, data = {};
     // Every request ends within REQUEST_WAIT_MS: the server gives the model 12 s, this adds upload time.
-    // A sample then shows its saved run; anything else shows a plain sentence and a retry button.
+    // Past it the person sees a plain sentence and a retry button.
     const ctl = new AbortController();
     const slow = setTimeout(() => ctl.abort(), REQUEST_WAIT_MS);
     try {
@@ -607,15 +581,11 @@
       clearTimeout(slow);
     } catch (e) {
       clearTimeout(slow);
-      const saved = await savedDemoAnswer(sample);
-      if (saved) return saved;
       const code = e && e.name === "AbortError" ? "timeout" : "network";
       logRun(path, null, performance.now() - t0, code);
       const err = new Error(code); err.code = code; throw err;
     }
     if (!r.ok) {
-      const saved = data.error !== "key_not_set" ? await savedDemoAnswer(sample) : null;
-      if (saved) return saved;
       logRun(path, data, performance.now() - t0, data.error || "http_" + r.status);
       const e = new Error(data.message || "error"); e.code = data.error || "http_" + r.status;
       e.rawText = data.raw_text || ""; throw e;
@@ -624,7 +594,7 @@
     return data;
   }
 
-  // ---------- demo panel (laptop view): live log of what ran, and the measured benchmark ----------
+  // ---------- "Under the hood" panel (laptop view): live log of what ran ----------
   const RUN_LABEL = {
     "/api/visit": "Doctor audio → parchi", "/api/visit-photo": "Prescription photo → parchi",
     "/api/correct": "Spoken correction", "/api/ask": "Question by voice", "/api/scan": "Strip photo → which medicine",
@@ -662,7 +632,7 @@
     if (!c.length) return (d && d.meta && d.meta.model) ? short(d.meta.model) : "—";
     const steps = c.map((x) => `${short(x.model)}${x.key > 1 ? ` (key ${x.key})` : ""} ${x.result === "ok" ? "✓" : x.result} ${(x.ms / 1000).toFixed(1)} s`);
     const budget = (d.meta && d.meta.budget_s) || 12;
-    return `${steps.join(" → ")}   (one ${budget} s budget for 4 models; past it: retry, or the saved run for samples)`;
+    return `${steps.join(" → ")}   (one ${budget} s budget for 4 models; past it: a retry button)`;
   }
   function namesText(path, d) {
     if (path !== "/api/visit" && path !== "/api/visit-photo" && path !== "/api/correct") return runSummary(path, d);
@@ -672,7 +642,9 @@
     return `${known} known · ` + meds.map((m) => {
       const k = m.match || {};
       if (m.needs_check) return `${m.heard_name || m.name} ? (${k.why || "unsure"})`;
-      if (k.how === "corrected") return `${m.name} ✓ corrected ${k.score} from “${m.heard_name}”`;
+      if (k.how === "corrected") return `${m.name} ✓ corrected ${k.score} from “${m.heard_name}”`;  // older saved runs
+      if (k.how === "alias") return `${m.name} ✓ listed alias “${m.heard_name}”`;
+      if (m.unverified) return `${m.name} · unverified: heard clearly, not in the list, shown as heard`;
       return `${m.name} ✓ ${k.how === "exact" ? "exact" : ""}`.trim();
     }).join("  ·  ");
   }
@@ -688,7 +660,7 @@
     const meds = (d && d.medicines) || [];
     const ask = meds.filter((m) => m.needs_check);
     if (!meds.length) return "—";
-    if (!ask.length) return "nothing: every name was heard in the transcript and matched";
+    if (!ask.length) return "nothing: every name was heard clearly";
     return ask.map((m) => `“Kya ye dawai thi? ${m.options.map((o, i) => `${i + 1}) ${o}`).join(" ")}” because ${(m.match && m.match.why) || "unsure"}`).join("  ·  ");
   }
   function logRun(path, data, wallMs, error, label) {
@@ -701,7 +673,7 @@
       audio_unreadable: "ffmpeg could not open the file → no model call", bad_response: "answer was not valid JSON → retry button shown",
       model_busy: "every model busy → retry button shown" };
     set("ev-chain", error ? `${chainText(data, true) === "—" ? "" : chainText(data, true) + "  →  "}${ERR_TEXT[error] || error}` : chainText(data));
-    const skipped = !error && /^not called/.test((data && data.meta && data.meta.model) || "");
+    const skipped = !error && /^not called/.exec((data && data.meta && data.meta.model) || "");
     set("ev-ms", skipped ? "" : error ? `failed after ${(wallMs / 1000).toFixed(1)} s` : `${(ms / 1000).toFixed(1)} s`);
     set("ev-noise", snr == null ? "" : snr < 5 ? `${snr} dB: no speech found, so the model was not called`
       : `speech ${snr} dB above background (${snr < 12 ? "noisy: every name is asked" : "clear"})`);
@@ -718,42 +690,7 @@
     el.textContent += `  →  patient said “${said || "(tap)"}” → ${choice === "__unknown" ? "ask the doctor" : choice}`;
   }
 
-  async function fileFrom(url, name, type) {
-    const r = await fetch(url); const blob = await r.blob();
-    return new File([blob], name, { type });
-  }
-
-  // Stage safety net: while a sample demo runs, if the live request fails (no internet, Google
-  // busy, quota used up) show the real answer saved earlier for that same sample, clearly marked.
-  let demoSample = null, savedNow = false;
   const REQUEST_WAIT_MS = 14000;
-  async function savedDemoAnswer(sample, why = "saved run") {
-    if (!sample) return null;
-    try {
-      const r = await fetch(`/static/demo/fallback-${sample}.json`);
-      if (!r.ok) return null;
-      const d = await r.json();
-      if (d.medicines) { d.id = "demo" + Date.now(); d.date = todayISO(); d.confirmed = false; }
-      const ran = d.meta || {};
-      d.meta = { ...ran, model: `${ran.model || "?"} (saved answer: live request failed or took over 14 s)`, ms: ran.ms || 0 };
-      logRun({ photo: "/api/visit-photo", audio: "/api/visit", strip: "/api/scan", ask: "/api/ask" }[sample], d, 0, null, why);
-      return d;
-    } catch { return null; }
-  }
-
-  async function runDemo(kind) {
-    demoSample = kind;
-    stopSpeaking(); stopListening();
-    if (!(await needKey())) return;
-    if (kind === "audio") return addFromAudioFile(await fileFrom("/static/demo/doctor-voice.ogg", "doctor-voice.ogg", "audio/ogg"));
-    if (kind === "photo") return addFromPrescriptionPhoto(await fileFrom("/static/demo/prescription.jpg", "prescription.jpg", "image/jpeg"));
-    if (kind === "strip") {
-      if (!scanNames().length) { await speak(t("say_scan_none")); return; }
-      show("screen-scan"); resetScanView();
-      return sendScan(await fileFrom("/static/demo/strip.jpg", "strip.jpg", "image/jpeg"));
-    }
-    if (kind === "ask") { openAsk(); return sendQuestion({ text: "BP ki goli double kar doon kya aaj?" }); }
-  }
 
   async function checkHealth() {
     try {
@@ -817,7 +754,7 @@
   // so the bar never covers content and never floats over the page.
   const appScroller = () => document.querySelector(".app");
   function scrollAppTop() { appScroller().scrollTop = 0; }
-  // Demo buttons sit above the app on narrow screens: bring the app into view when one is used.
+  // The try buttons sit above the app on narrow screens: bring the app into view when one is used.
   function revealApp() {
     const dev = document.querySelector(".device");
     const r = dev.getBoundingClientRect();
@@ -828,20 +765,18 @@
   const FAIL_KEY = { timeout: "fail_timeout", model_busy: "fail_busy", bad_response: "fail_bad",
     audio_unreadable: "fail_audio", network: "fail_network", empty_audio: "say_empty" };
   const failText = (e) => t(FAIL_KEY[e && e.code] || "fail_busy");
-  function showFail(boxId, { msg, heard = "", heardLabel = "", retry = null, redo = null, redoLabel = "", sample = null, home = true }) {
+  function showFail(boxId, { msg, heard = "", heardLabel = "", retry = null, redo = null, redoLabel = "", home = true }) {
     const box = $(boxId);
     box.innerHTML = `<p class="fail-msg">${ic("alert")}<span>${esc(msg)}</span></p>
       ${heard ? `<p class="fail-label">${esc(heardLabel)}</p><blockquote class="fail-heard">${esc(heard)}</blockquote>` : ""}
       <div class="fail-actions">
         ${retry ? `<button class="btn btn-ask" data-fail="retry">${esc(t("fail_retry"))}</button>` : ""}
         ${redo ? `<button class="btn ${retry ? "btn-ink" : "btn-ask"}" data-fail="redo">${esc(redoLabel || t("fail_retry"))}</button>` : ""}
-        ${sample ? `<button class="btn btn-ink" data-fail="sample">${esc(t("fail_sample"))}</button>` : ""}
         ${home ? `<button class="btn btn-ink" data-fail="home">${esc(t("fail_home"))}</button>` : ""}
       </div>`;
     box.classList.remove("hidden");
     const on = (k, fn) => { const b = box.querySelector(`[data-fail="${k}"]`); if (b) b.addEventListener("click", () => { box.classList.add("hidden"); fn(); }); };
-    // The live service just failed, so the sample goes straight to its saved run (no second wait).
-    on("retry", retry); on("redo", redo); on("sample", () => { savedNow = true; runDemo(sample); }); on("home", goHome);
+    on("retry", retry); on("redo", redo); on("home", goHome);
     speak(msg);
   }
   function procFail(opts) {
@@ -861,7 +796,7 @@
     document.documentElement.lang = lang;
     document.querySelectorAll(".lang-opt").forEach((el) => el.classList.toggle("on", el.dataset.l === lang));
     document.querySelectorAll("[data-t]").forEach((el) => { el.textContent = t(el.dataset.t); });
-    $("ask-input").placeholder = lang === "hi" ? "जैसे: रात को कौन सी गोली है?" : "e.g. Which tablet at night?";
+    $("ask-input").placeholder = lang === "hi" ? "अपना सवाल लिखिए" : "Type your question";
     renderKeyBanner();
   }
   function esc(s) { return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c])); }
@@ -1142,8 +1077,7 @@
       </div>`;
     list.innerHTML = stats + sorted.map((v, i) => {
       const src = v.source === "photo" ? t("from_photo") : t("from_voice");
-      const sub = v.sample ? `${src} · ${t("sample")}` : src;
-      return slipHTML(v, prettyDate(v.date), sub, i % 2 ? "tilt-r" : "");
+      return slipHTML(v, prettyDate(v.date), src, i % 2 ? "tilt-r" : "");
     }).join("");
   }
 
@@ -1258,7 +1192,7 @@
     if (medNames.length) medRegex = new RegExp("\\b(" + medNames.map(escRe).join("|") + ")\\b", "gi");
   }).catch(() => {});
 
-  function liveSupported() { return !!SR && !/Android/i.test(navigator.userAgent); }
+  function liveSupported() { return !!SR && !/Android/i.exec(navigator.userAgent); }
 
   function renderLive(text) {
     const shown = text.length > 220 ? "…" + text.slice(-220) : text;
@@ -1399,7 +1333,7 @@
     } catch (e) {
       $("vf-msg").classList.add("hidden"); $("viewfinder").classList.remove("scanning");
       if (e.code === "key_not_set") { handleApiError(e); resetScanView(); startScanCamera(); }
-      else showFail("scan-fail", { msg: failText(e), retry: () => { scanBusy = false; sendScan(blob); }, sample: "strip",
+      else showFail("scan-fail", { msg: failText(e), retry: () => { scanBusy = false; sendScan(blob); },
         redo: () => { resetScanView(); startScanCamera(); }, redoLabel: t("fail_retake") });
     } finally {
       scanBusy = false;
@@ -1474,12 +1408,12 @@
 
   // "1" or "1 goli" says nothing the 1-0-1 pattern doesn't; only show real strengths like "5 mg".
   // The model sometimes writes "not_said" where nothing was said: treat it as no dose.
-  const realDose = (d) => (d && !/^\s*(not[_ ]?said|none|null|n\/?a|-+)\s*$/i.test(d) ? d : "");
+  const realDose = (d) => (d && !/^\s*(not[_ ]?said|none|null|n\/?a|-+)\s*$/i.exec(d) ? d : "");
   function showDose(d, name = "") {
-    if (!d || /^\s*\d+\s*(goli|tab|tablet|tablets)?\s*$/i.test(d)) return false;
+    if (!d || /^\s*\d+\s*(goli|tab|tablet|tablets)?\s*$/i.exec(d)) return false;
     if (!realDose(d)) return false;
     const n = (d.match(/\d+(\.\d+)?/) || [])[0];
-    return !(n && new RegExp(`(^|\\D)${n.replace(".", "\\.")}(\\D|$)`).test(name));
+    return !(n && new RegExp(`(^|\\D)${n.replace(".", "\\.")}(\\D|$)`).exec(name));
   }
 
   // Food + duration, written under the dose like a doctor's note.
@@ -1523,6 +1457,7 @@
           ${showDose(m.dose, m.name) || editing ? `<span class="rx-dose" ${ce} data-med="${i}" data-field="dose">${esc(m.dose)}</span>` : ""}
           ${speakerBtn(say)}
         </div>
+        ${m.unverified ? `<p class="rx-note">${esc(t("unverified_note"))}</p>` : ""}
         ${m.purpose_hi ? `<p class="purpose">${esc(m.purpose_hi)}</p>` : ""}
         ${dosePatternHTML(m)}
         ${medNoteHTML(m)}
@@ -1676,35 +1611,35 @@
     if (!res.heardSpeech || res.ms < 1500) {
       show("screen-processing");
       logRun("/api/visit", { meta: { model: "not called: the mic level meter heard no speech", ms: 0 } }, 0, null, "nothing sent");
-      return procFail({ msg: t("say_empty"), redo: startDoctorRecording, redoLabel: t("fail_record_again"), sample: "audio" });
+      return procFail({ msg: t("say_empty"), redo: startDoctorRecording, redoLabel: t("fail_record_again") });
     }
     show("screen-processing"); speak(t("say_processing"));
     const fd = new FormData(); fd.append("audio", res.blob, "visit.webm");
-    await createVisit("/api/visit", fd, "audio", startDoctorRecording);
+    await createVisit("/api/visit", fd, startDoctorRecording);
   }
 
   // Send audio or a photo, then show the new parchi for the patient to confirm.
   // Every outcome is a visible end state: the parchi, or a plain failure with what was heard or read.
-  async function createVisit(path, fd, sample, redo = null) {
+  async function createVisit(path, fd, redo = null) {
     const photo = path === "/api/visit-photo";
     const again = () => {
       show("screen-processing");
       if (photo) { $("proc-photo-wrap").classList.remove("hidden"); $("proc-writing").classList.add("hidden"); }
-      speak(t("say_processing")); createVisit(path, fd, sample, redo);
+      speak(t("say_processing")); createVisit(path, fd, redo);
     };
     try {
       const v = await api(path, fd);
       if (v.audio_quality === "empty" || (!v.medicines.length && !v.avoid_hi.length && !v.next_visit_hi && !v.tests_hi.length && !v.other_advice_hi.length)) {
         return procFail({ msg: t(photo ? "fail_no_meds_photo" : (v.transcript ? "fail_no_meds_audio" : "say_empty")),
           heard: v.transcript, heardLabel: t(photo ? "fail_read" : "fail_heard"),
-          redo, redoLabel: redo ? t("fail_record_again") : "", sample });
+          redo, redoLabel: redo ? t("fail_record_again") : "" });
       }
       visits.push(v); saveVisits();
       openVisit(v, "confirm");
     } catch (e) {
       if (e.code === "key_not_set") { handleApiError(e); return goHome(); }
       procFail({ msg: failText(e), heard: e.rawText, heardLabel: t("fail_read"),
-        retry: e.code === "audio_unreadable" ? null : again, sample });
+        retry: e.code === "audio_unreadable" ? null : again });
     }
   }
 
@@ -1715,7 +1650,7 @@
     if (file.size > 15 * 1024 * 1024) { showError(t("file_too_big")); speak(t("file_too_big")); return; }
     show("screen-processing"); speak(t("say_processing"));
     const fd = new FormData(); fd.append("audio", file, file.name || "voice-note");
-    await createVisit("/api/visit", fd, "audio");
+    await createVisit("/api/visit", fd);
   }
 
   // A photo of the paper prescription: shown being "read" while the model works.
@@ -1730,7 +1665,7 @@
     startProcSteps(t("proc_steps_photo"));
     speak(t("say_reading_parchi"));
     const fd = new FormData(); fd.append("image", blob, "prescription.jpg");
-    await createVisit("/api/visit-photo", fd, "photo");
+    await createVisit("/api/visit-photo", fd);
   }
 
   // Phone photos can be 5-10 MB; scale to ~1600 px so upload is quick and handwriting stays readable.
@@ -1770,7 +1705,6 @@
     fd.append("audio", res.blob, "fix.webm");
     try {
       const v = await api("/api/correct", fd);
-      v.sample = current.sample;
       current = v; persistCurrent();
       openVisit(v, "confirm");
     } catch (e) { handleApiError(e); openVisit(current, mode, false); }
@@ -1783,10 +1717,15 @@
   function finishEdit() {
     document.querySelectorAll("[data-field]").forEach((el) => {
       const m = current.medicines[+el.dataset.med];
-      if (m) m[el.dataset.field] = el.textContent.trim();
+      if (!m) return;
+      const val = el.textContent.trim();
+      // An unsure name stays unsure after an edit: a typed name becomes the first choice to confirm,
+      // and only a tap or a spoken pick confirms it.
+      if (el.dataset.field === "name" && m.needs_check && val && val !== m.name)
+        m.options = [val, ...(m.options || []).filter((o) => o !== val)];
+      m[el.dataset.field] = val;
     });
     editing = false; delete $("fix-box").dataset.open;
-    current.medicines.forEach((m) => { m.needs_check = false; });
     persistCurrent(); mode = "confirm"; renderSummary();
     speak(visitSpoken(current, true)).then(askYesNo);
   }
@@ -1851,7 +1790,7 @@
     } catch (e) {
       $("ask-status").textContent = "";
       if (e.code === "key_not_set") return handleApiError(e);
-      showFail("ask-fail", { msg: failText(e), retry: () => sendQuestion({ audio, text }), sample: "ask", home: false });
+      showFail("ask-fail", { msg: failText(e), retry: () => sendQuestion({ audio, text }), home: false });
     }
   }
 
@@ -1973,8 +1912,7 @@
     if (f) fn(f);
   });
   onPick("presc-file", addFromPrescriptionPhoto);
-  document.querySelectorAll("[data-demo]").forEach((b) => b.addEventListener("click", () => { revealApp(); runDemo(b.dataset.demo); }));
-  // The main demo buttons do the real thing: pick your own photo / voice note, open the camera or mic.
+  // The try buttons: pick your own photo / voice note, open the camera or mic.
   document.querySelectorAll("[data-real]").forEach((b) => b.addEventListener("click", () => {
     const k = b.dataset.real;
     revealApp();
@@ -2001,7 +1939,7 @@
     $("ask-input").value = ""; sendQuestion({ text: q });
   });
   $("screen-ask").addEventListener("click", (e) => {
-    const b = e.target.closest(".examples .chip"); if (b) sendQuestion({ text: b.dataset.q });
+    const b = e.target.closest(".suggest .chip"); if (b) sendQuestion({ text: b.dataset.q });
   });
 
   document.querySelector('.tab[data-tab="screen-home"]').classList.add("on");
@@ -2027,12 +1965,12 @@
     closeRemindSheet(); renderRemindBar(); celebrate(t("remind_on_title"));
   });
   $("remind-off").addEventListener("click", () => { const r = remState(); r.on = false; saveRem(r); closeRemindSheet(); renderRemindBar(); });
-  $("remind-test").addEventListener("click", async () => {
+  $("remind-try").addEventListener("click", async () => {
     await askNotifyPermission();
     const slot = [currentSlot(), ...SLOTS].find((s) => slotMedsLeft(s).length);
     closeRemindSheet();
     if (!slot) { speak(t("remind_none")); return; }
-    speak(t("remind_test_set"));
+    speak(t("remind_try_set"));
     setTimeout(() => fireReminder(slot), 10000);
   });
   $("rp-taken").addEventListener("click", () => {
@@ -2053,14 +1991,13 @@
     await installPrompt.userChoice.catch(() => {});
     installPrompt = null; $("install-card").classList.add("hidden");
   });
-  seedSample();
   applyLang();
   renderHome();
   checkHealth();
 
-  // "Under the hood" starts with the real saved run of the same clip the hero plays.
-  fetch("/static/demo/fallback-audio.json").then((r) => r.json())
-    .then((d) => logRun("/api/visit", d, 0, null, "the hero clip, saved run")).catch(() => {});
+  // "Under the hood" starts with the recorded run of the same clip the hero plays: the card above is that run.
+  fetch("/static/media/hero-run.json").then((r) => r.json())
+    .then((d) => logRun("/api/visit", d, 0, null, "the clip above, run on " + d.ran_on)).catch(() => {});
 
   // ---------- hero: the real 10-second clip and the parchi it becomes ----------
   // The finished parchi is plain HTML. This only replays it as an enhancement: rows hide, then
@@ -2153,7 +2090,7 @@
     (async () => {
       // An OfflineAudioContext only decodes: it has no speakers, so it can never make a sound.
       const Off = window.OfflineAudioContext || window.webkitOfflineAudioContext; if (!Off) return;
-      const buf = await (await fetch("/static/demo/doctor-voice.ogg")).arrayBuffer();
+      const buf = await (await fetch("/static/media/doctor-voice.ogg")).arrayBuffer();
       const data = await new Promise((ok, no) => { const p = new Off(1, 1, 44100).decodeAudioData(buf, ok, no); if (p && p.catch) p.catch(no); });
       const ch = data.getChannelData(0), N = 72, step = Math.floor(ch.length / N), peaks = [];
       for (let i = 0; i < N; i++) { let m = 0; for (let j = i * step; j < (i + 1) * step; j++) { const v = Math.abs(ch[j]); if (v > m) m = v; } peaks.push(m); }

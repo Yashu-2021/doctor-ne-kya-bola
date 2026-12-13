@@ -23,13 +23,11 @@ Whichever way, you get the same clean parchi: each medicine with its timing writ
 After that:
 
 - The home screen shows what to take **right now** (morning / afternoon / night) with a big tick button. If an earlier dose wasn't ticked, it says so instead of pretending everything's done.
-- **Poochho:** ask by voice, like *"Khaane se pehle kaunsi goli thi?"*, and get a short spoken answer in whatever language you asked in. Answers from the parchi are marked as such. For everyday questions the doctor didn't cover (*"sar dard ke liye kya le sakti hoon?"*, *"iron aur calcium kab lein?"*) it gives plain general information, clearly marked as not from your doctor, checks it against the medicines you're on (it'll mention that painkillers and Ecosprin don't mix, for example), never gives a dose, and always ends with "check with the doctor or chemist first".
+- **Poochho:** ask by voice, like *"Khaane se pehle kaunsi goli thi?"*, and get a short spoken answer in whatever language you asked in. Answers from the parchi are marked as such. For everyday questions the doctor didn't cover (*"sar dard ke liye kya le sakti hoon?"*, *"iron aur calcium kab lein?"*) it gives plain general information, clearly marked as not from your doctor, checks it against the medicines you're on (it'll mention that painkillers and blood thinners like aspirin don't mix), never gives a dose, and always ends with "check with the doctor or chemist first".
 - **Pehchaano:** hold a tablet strip up to the camera and it tells you which of your medicines it is and when to take it. It understands brands, so "Amlokind-5" is matched to the doctor's Amlodipine. If the strip isn't one the doctor prescribed, it says that.
 - **Reminders:** at each dose time the phone says it out loud (*"रात की दवाई का समय हो गया, Metformin लेनी है"*), shows a notification, and one tap on **ले ली** ticks it. You pick the times for morning, afternoon and night; there's a "try it in 10 seconds" button too.
 - Share the parchi on WhatsApp with family in another city.
 - **Install it like an app** from Chrome ("Add to home screen"). It opens without internet too: saved parchis, the daily chart and reminders all work offline.
-
-There's a sample parchi loaded on first run, so you can try it without recording anything.
 
 ## When things go wrong
 
@@ -39,7 +37,7 @@ This was the part I spent the most time on, because a wrong medicine is worse th
 |---|---|
 | Noisy clinic | It says the audio wasn't clear, lists what it couldn't hear, and lets you re-record just that part |
 | Family talking over the doctor | Only the doctor's instructions are kept |
-| Misheard medicine name | Checked against ~200 common Indian medicines and brands. Close ones are fixed ("amlo dipin" → Amlodipine, "pan forty" → Pan 40). If it's not sure, it asks *"Kya ye dawai thi?"* with 2–3 options. It never quietly guesses |
+| Misheard medicine name | Checked against a list of 209 common Indian medicines and brands ("pan forty" → Pan 40). A name heard clearly but not on the list is shown as heard and marked unverified. If it isn't sure what it heard, it asks *"Kya ye dawai thi?"* with 2–3 options. It never swaps one name for another |
 | "Ek mahine baad dikhana" | Treated as the next visit, not as "take this for a month" |
 | Elderly users pausing mid-question | Recording waits for ~3 seconds of silence before stopping |
 | Question it can't place | *"Dawai ke baare mein pooch rahe hain ya agli visit ke baare mein?"* with two buttons |
@@ -48,11 +46,10 @@ This was the part I spent the most time on, because a wrong medicine is worse th
 | Chest pain, breathlessness, fainting | Tells them to call 108 / go to hospital now, with a call button |
 | Asked in Hindi but app set to English (or the other way) | Answers in the language they spoke |
 | Google's API busy or out of quota | Falls back to another model, then to a backup key; if all fail, it says "try again" |
-| No internet during a demo | The sample demo buttons show the answer saved earlier for that same sample, marked as saved in the live log |
 
 ## How accurate is it?
 
-I didn't want to just claim it works, so `eval/` has a small test set that hits the real API the same way the phone does:
+I didn't want to just claim it works, so `eval/` has a small set of cases with known answers that hits the real API the same way the phone does:
 
 - 8 doctor recordings in fast Hinglish (generated with a TTS voice). 4 have clinic noise mixed in, and in one the doctor keeps talking to the family.
 - 4 handwritten-style parchis using Rx shorthand.
@@ -74,7 +71,7 @@ Questions: all 9 handled correctly (answers from the parchi, general info with t
 
 "Silent mistake" means it showed a wrong medicine or dropped one without telling you. The audio misses above were all names it wasn't sure about, and it asked the patient instead of guessing.
 
-To be honest about the limits: the test audio is synthetic speech with added noise, and the parchis are rendered handwriting fonts, not real doctors' handwriting. Real recordings will be harder. Testing with real (consented) clinic recordings is the next thing to do.
+To be honest about the limits: the eval audio is synthetic speech with added noise, and the parchis are rendered handwriting fonts, not real doctors' handwriting. Real recordings will be harder. Trying it with real (consented) clinic recordings is the next thing to do.
 
 To run it yourself:
 
@@ -90,7 +87,7 @@ The design notes and the palette, type and layout rules are in [DESIGN.md](DESIG
 ## Run it
 
 ```bash
-cp .env.example .env      # put your GEMINI_API_KEY in here
+cp .env.template .env      # put your GEMINI_API_KEY in here
 docker compose up --build
 ```
 
@@ -98,10 +95,10 @@ Open http://localhost:8000 in Chrome and allow the mic. (The mic only works on l
 
 | Variable | What it's for | Default |
 |---|---|---|
-| `GEMINI_API_KEY` | Everything that uses the model | empty: the app still opens with the sample parchi |
+| `GEMINI_API_KEY` | Everything that uses the model | empty: the app still opens and shows saved prescriptions |
 | `GEMINI_MODEL` | Main model | `gemini-3.5-flash-lite` |
 | `GEMINI_MODEL_ACCURATE` | Optional slower model just for the doctor's audio, e.g. `gemini-2.5-flash`. On a free key that one only allows ~20 requests a day | empty (uses `GEMINI_MODEL`) |
-| `GEMINI_API_KEYS` | Optional backup keys, comma-separated. If the first key runs out of its daily free quota (easy to hit when many people try the demo), the next one takes over | empty |
+| `GEMINI_API_KEYS` | Optional backup keys, comma-separated. If the first key runs out of its daily free quota (easy to hit when many people try it), the next one takes over | empty |
 | `GEMINI_FALLBACK_MODELS` | Backups when the main model is busy | `gemini-2.5-flash,gemini-flash-lite-latest,gemini-3.5-flash` |
 | `APP_PORT` | If 8000 is already in use | `8000` |
 
@@ -123,8 +120,7 @@ parchis saved in the phone's local storage, not on the server
 A few choices worth explaining:
 
 - Gemini takes the audio directly and returns JSON in a fixed schema. No separate speech-to-text step to tune for Hinglish.
-- For photos, the prompt includes the list of common medicine names as a spelling hint, with a rule not to add a medicine just because it's on the list. This fixed most misread names ("Tenpa" → Pan 40).
-- When we passed the brand list to the model for voice, it substituted medicines. Crocin 650 came back as Dolo 650 in three runs out of five, and Tazloc 40 silently became Telma 40. We removed the list from the model's input for voice. The model now writes each name as it hears it. Our own matcher against 208 Indian brands corrects the name or asks the patient. After the change, six runs out of six kept Crocin, and Tazloc correctly triggered a question instead of a guess.
+- When we passed the brand list to the model for voice, it substituted medicines. Crocin 650 came back as Dolo 650 in three runs out of five, and Tazloc 40 silently became Telma 40. We removed the list from the model's input on every path (voice, photo, spoken correction), and no prompt names a brand. The model writes each name as it hears or reads it. Our own matcher checks it against 209 Indian medicines: a listed name is used, a clearly heard name that isn't listed is shown as heard and marked unverified, and an unclear name is asked. It never replaces one name with another.
 - Temperature is 0 so the same recording gives the same parchi.
 - Parchis stay on the phone. Audio and photos go to the model only to be read.
 
@@ -134,8 +130,8 @@ app/gemini.py       Gemini client, retries and fallbacks, audio conversion
 app/prompts.py      prompts and JSON schemas
 app/medicines.py    medicine list + misheard-name matching
 static/             the web app (index.html, app.js, style.css)
-static/demo/        sample audio, parchi and strip for the demo buttons
-eval/               test cases, data builder and scorer
+static/media/       the hero clip and the run it produced
+eval/               cases with known answers, data builder and scorer
 ```
 
 ## Not done yet

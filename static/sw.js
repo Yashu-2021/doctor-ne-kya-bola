@@ -1,4 +1,4 @@
-// Lets the app open without internet (the screens, saved prescriptions and sample demos),
+// Lets the app open without internet (the screens and saved prescriptions),
 // and shows medicine reminders as phone notifications. Requests to /api always go to the server.
 const CACHE = "dnkb-v1";
 

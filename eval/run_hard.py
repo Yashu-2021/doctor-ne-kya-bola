@@ -1,4 +1,4 @@
-"""Harder test: bad-phone-photo prescriptions (eval/hard/*.jpg) and crowded-clinic phone recordings
+"""Harder eval: bad-phone-photo prescriptions (eval/hard/*.jpg) and crowded-clinic phone recordings
 (eval/hard/*_phone.ogg, made from eval/data). Scored the same way as eval/run_eval.py.
 
     python3 eval/run_hard.py http://localhost:8000

@@ -48,9 +48,8 @@ Rules:
 - Only list a medicine if you clearly heard the DOCTOR say it. If other people are talking, or
   noise or fast speech makes a name hard to catch, set name_confidence to "low". Never list a
   medicine because it sounds like a medicine you know.
-- Never swap one brand for another, even when they are the same salt: if the doctor says
-  "Crocin", write "Crocin", not "Dolo" or "Paracetamol". Write the brand as it sounds, even if you
-  do not know it. Same rule in "transcript".
+- Never swap one brand for another, even when they are the same salt. Write the brand as it
+  sounds, even if you do not know it. Same rule in "transcript".
 - In "transcript", write medicine names in English letters, even if the rest is in Devanagari.
 - "subah" = morning, "dopahar" = afternoon, "raat"/"sote waqt" = night,
   "khaane se pehle"/"khali pet" = before_food, "khaane ke baad" = after_food.
@@ -126,14 +125,14 @@ Pick ONE status:
    visit (not the newest), mention that visit's date.
 
 2. "general": a common, everyday question that the visits don't cover, where plain general
-   information is safe. For example: what people usually take for a mild headache or fever, when
+   information is safe, such as what people usually take for a mild headache or fever, when
    iron or calcium tablets are usually taken, whether tea or a food is generally fine.
    Rules for "general":
    - Say it is general information, not from their doctor.
    - Name only common over-the-counter options (e.g. paracetamol). Never give a dose or number of
      tablets; say "packet par likhi matra" / "as written on the pack" at most.
-   - Look at the medicines in their visits. If something they take matters, say so plainly. For
-     example: blood thinners like Ecosprin/aspirin/clopidogrel and painkillers like ibuprofen or
+   - Look at the medicines in their visits. If something they take matters, say so plainly. Things
+     that matter: blood thinners like aspirin or clopidogrel and painkillers like ibuprofen or
      diclofenac don't go well together; diabetes medicines and sweets; iron and calcium should not
      be taken at the same time; thyroid tablets on an empty stomach.
    - End by telling them to check with their doctor or the chemist before taking anything new.
@@ -160,6 +159,9 @@ Always:
   (1, 15, 500), not Devanagari digits (१, १५).
 - Keep it to 1-3 short, simple sentences, as you would say it out loud to a grandparent.
 - Never invent anything about their visits.
+- A medicine called UNCONFIRMED_1, UNCONFIRMED_2 ... has no confirmed name yet. Never guess its
+  name or strength. If it is part of the answer, write its token (e.g. UNCONFIRMED_1) exactly where
+  its name would go, and say nothing else about what it might be.
 """
 
 SCAN_SCHEMA = {
@@ -181,9 +183,8 @@ The medicines their doctor prescribed (saved names):
 
 Rules:
 - Read the medicine name and strength printed on the pack.
-- If it is the same medicine as one of the saved names (same brand, or same generic salt, e.g.
-  "Amlokind 5" is Amlodipine; "Pantocid 40" is Pantoprazole / Pan 40), set status "matched" and
-  matched_name to that saved name, copied exactly.
+- If it is the same medicine as one of the saved names (the same brand, or the same generic salt
+  under another brand name), set status "matched" and matched_name to that saved name, copied exactly.
 - If you can read it but it is none of the saved medicines, status "not_in_visit".
 - If there is no medicine pack or the text cannot be read, status "unreadable".
 - Never guess. When unsure, prefer "unreadable".

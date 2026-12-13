@@ -4,7 +4,7 @@ The parchi is something every patient already knows, so the app keeps that look 
 
 Everything else is kept quiet so the parchi stands out: big text, big buttons, a bottom bar like the apps people already use (WhatsApp, PhonePe), and one main thing per screen.
 
-On a laptop, the page shows a short intro and one-click demos next to the phone, so judges can try it without a microphone.
+On a laptop, the page shows a short intro and one-click try buttons next to the phone, so someone on a laptop can try it without a microphone.
 
 ## Direction (Dec 2026)
 
@@ -12,7 +12,7 @@ This is the plan for the next pass on the site and the app. Where it says "now",
 
 ### 1. How it should feel
 
-It should feel like a good parchi from a doctor you trust: warm paper, dark ink, one red stamp, and nothing in a hurry. An elderly patient in a small town opens it and sees the medicine they have to take now, in big Hindi letters, with one round button to say they took it. No colour asks for attention unless something needs doing. A judge who looks for ten seconds should see one thing happen without clicking: an unreadable handwritten prescription turns into a clear Hindi one that gets read aloud and stamped. Right below it is the real app on a phone, already showing a medicine. Both of them should come away thinking it's calm, it's for someone's grandmother, and it works.
+It should feel like a good parchi from a doctor you trust: warm paper, dark ink, one red stamp, and nothing in a hurry. An elderly patient in a small town opens it and sees the medicine they have to take now, in big Hindi letters, with one round button to say they took it. No colour asks for attention unless something needs doing. Someone who looks for ten seconds should see one thing happen without clicking: an unreadable handwritten prescription turns into a clear Hindi one that gets read aloud and stamped. Right below it is the real app on a phone, already showing a medicine. Both of them should come away thinking it's calm, it's for someone's grandmother, and it works.
 
 ### 2. Palette
 
@@ -31,7 +31,7 @@ One palette for the site and the app. Red is the only accent. Blue, green and am
 | Ink 3 | `#6F6658` | Labels, hints, dates. Replaces `#7C7364`, which is 4.2:1 on Paper and too faint for older eyes. This one is 5.1:1 |
 | Stamp red | `#C23B22` | The one accent: main buttons, ℞, the जाँचा stamp, the active tab, the kicker text on the site. White text on it is 5.3:1 |
 | Stamp dark | `#9E2C17` | Pressed state, and red text on Stamp soft |
-| Stamp soft | `#FBE7E1` | Icon backgrounds on the action cards and demo buttons |
+| Stamp soft | `#FBE7E1` | Icon backgrounds on the action cards and try buttons |
 | Pen blue | `#1F47A3` | Only the doctor's own words: the handwriting, the 1s in 1-0-1, the circled next-visit date. Never a button or a tile |
 | Pen soft | `#E6ECF8` | Background of a "general info, not from your doctor" answer |
 | Green | `#1D7A52` | Taken, yes, an answer from the prescription. Text on Green soft uses `#155C3D` |
@@ -80,7 +80,7 @@ Nothing in the app goes below 15px. Now 26 rules in the stylesheet use 11 to 13p
   - 24: between blocks on one screen.
   - 32: between groups on a screen, and padding inside the site's cards.
   - 48: the site's side gutters.
-  - 72: between sections on the site. Now it's 120, which is part of why the demo is so far down.
+  - 72: between sections on the site. Now it's 120, which is part of why the try section is so far down.
 - **Radius**, three values.
   - 8: paper things only (the parchi, the slips, the photo of the prescription). Paper has small corners.
   - 16: everything else that's a box: cards, action cards, buttons, inputs, sheets, the run log.
@@ -109,15 +109,15 @@ The order after trimming:
 2. **Hero, on Paper.** No dark block.
    - The headline "पर्ची पढ़ नहीं पाते? अब सुन लीजिए।" in Tiro, `clamp(40px, 6.4vw, 84px)`, line-height 1.0. The second line is Ink 2, not red.
    - One sentence in English.
-   - The visit: the waveform of a real 10-second doctor's voice note (`/static/demo/doctor-voice.ogg`), and beside or under it the parchi that clip becomes.
-   - One red "Hear it" button with a play triangle, and one quiet underlined link, "Try the live demo →".
+   - The visit: the waveform of a real 10-second doctor's voice note (`/static/media/doctor-voice.ogg`), and beside or under it the parchi that clip becomes.
+   - One red "Hear it" button with a play triangle, and one quiet underlined link, "Try it on your own prescription →".
 3. **How it works.** Three numbered steps (1, 2, 3 in Tiro, Ink 3), one line each, hairlines between, no cards, no icons.
 4. **The sticker band stays**, as a static printed strip between two hairlines: each phrase a small chip (Paper, 1px Ink hairline at 20%, round, 13px), 8px apart. The chips wrap onto a new line when they run out of room, so nothing is ever cut and no separator can start a line. No dark fill, no scrolling, no marquee.
-5. **Demo.**
-   - Left: the four "try it" buttons with their sample links, and under them "Under the hood".
+5. **Try it.**
+   - Left: the four "try it" buttons, and under them "Under the hood".
    - Right: the phone, sticky. Its tab bar is the last strip of the phone's own screen. The app scrolls above it, with bottom padding of the bar height plus 16px, so the bar never covers a tile or a card and never floats over the page.
-   - **Under the hood** is one card in Ink `#1D1A15`, radius 20, as wide as the demo column (not full-bleed). The text is mono, 13–14px. It has one red hairline under its heading and one red live dot. It shows the 6 pipeline steps, then the latest request only: what ran, the model, the latency and what the name check did. On load it shows the saved run of the hero clip.
-   - **One safety line under the demo**, in body type (Mukta 19px, Ink 2, with a small shield icon in Ink): *"It never replaces the doctor, and it never changes the doctor's plan."*
+   - **Under the hood** is one card in Ink `#1D1A15`, radius 20, as wide as the try column (not full-bleed). The text is mono, 13–14px. It has one red hairline under its heading and one red live dot. It shows the 6 pipeline steps, then the latest request only: what ran, the model, the latency and what the name check did. On load it shows the saved run of the hero clip.
+   - **One safety line under the try section**, in body type (Mukta 19px, Ink 2, with a small shield icon in Ink): *"It never replaces the doctor, and it never changes the doctor's plan."*
 6. **Footer.** One line: name, one sentence, GitHub link.
 
 **Red, outside the phone.** At most three places on a screen: the "Hear it" button, the waveform as it plays, and the जाँचा stamp on the parchi. The live dot in "Under the hood" is the only other red. Inside the phone mockup the app keeps its own colours (Pen blue, Green, Amber), because there they mean something.
@@ -127,22 +127,22 @@ The order after trimming:
 What goes:
 
 - The Accuracy section, already hidden: I don't show numbers on the page. They stay in the README.
-- The Safety section's three cards. They become the one line under the demo. The demo also shows them live: the "BP ki goli double kar doon?" sample is refused on the spot, and an unsure name brings up the "Kya ye dawai thi?" picker. The full list stays in the README under "When things go wrong".
+- The Safety section's three cards. They become the one line under the try section. The app also shows them live: "BP ki goli double kar doon?" is refused on the spot, and an unsure name brings up the "Kya ye dawai thi?" picker. The full list stays in the README under "When things go wrong".
 
 The result: the phone moves from about 2,460px down the page now to about 720px, so its top is visible on the first screen at 1440×900.
 
 **Widths.** It has to hold at 390, 820, 1000 and 1280 (and everything in between), with no sideways scrollbar at any width.
 
-- **The landing part never disappears.** Now it is hidden below 1024px, so a judge who opens the link on a phone or tablet never sees what the product is. At every width the order is the same: nav, hero, band, how it works, demo, safety line, footer.
-- **1000px and up:** demo buttons and the panel on the left, the phone frame on the right.
-- **Below 1000px:** everything stacks. The phone frame is shown centred down to 760px. Below that there's no frame and the app itself is the demo section, full width.
+- **The landing part never disappears.** Now it is hidden below 1024px, so someone who opens the link on a phone or tablet never sees what the product is. At every width the order is the same: nav, hero, band, how it works, try it, safety line, footer.
+- **1000px and up:** try buttons and the panel on the left, the phone frame on the right.
+- **Below 1000px:** everything stacks. The phone frame is shown centred down to 760px. Below that there's no frame and the app itself is the try section, full width.
 - **The app column and its tab bar are the same width.** Now, on a tablet, the app is 480px wide while its tab bar stretches across the whole screen. The tab bar belongs to the app column, and it only shows while the app is on screen, not over the hero.
 - **Installed on a phone (opened from the home screen), only the app shows.** The patient never sees the landing part.
 
 ### 7. The first ten seconds (laptop, 1440×900)
 
 - **0 s, first paint.** The headline, the sentence, the waveform and the **finished parchi** are all there. The parchi is plain HTML and says exactly what the clip says, the same as the app's own result for that clip: Telma 40 1-0-0, Ecosprin 75 0-1-0 after food, Rosuvastatin 10 0-0-1, all लगातार, the जाँचा stamp and "दोबारा दिखाना: 1 महीने बाद". With no JavaScript, no audio or no network, this is what stays.
-- **When the hero is on screen,** after 2 s on the finished parchi, the visit replays **silently**: it resets in one frame to the pencil state (rows not reached yet at 50%, never lower), builds in about 4 s (rows, then the stamp pressing in, then the next visit) while the waveform fills red, then holds the finished parchi fully for 6 s, and again. So the finished card is what a judge sees most of the time. The times are a pace, not word timing, and the copy never claims they line up with words. When the hero scrolls away it stops on the finished parchi.
+- **When the hero is on screen,** after 2 s on the finished parchi, the visit replays **silently**: it resets in one frame to the pencil state (rows not reached yet at 50%, never lower), builds in about 4 s (rows, then the stamp pressing in, then the next visit) while the waveform fills red, then holds the finished parchi fully for 6 s, and again. So the finished card is what a visitor sees most of the time. The times are a pace, not word timing, and the copy never claims they line up with words. When the hero scrolls away it stops on the finished parchi.
 - **"Hear it".** Sound starts only inside this button's click, never on load and never from anything else: if the audio element is ever started some other way, it is paused at once. One press restarts the sequence on the audio's own clock (rows at about 1.2, 3.4 and 5.6 s, stamp 7.8 s, next visit 9.0 s), followed by the same 6 s hold, and the button shows "Playing · tap to stop"; a second press stops it. If the sound can't load, one line says so and the parchi stays filled. The waveform is decoded with an OfflineAudioContext, which cannot make a sound.
 - **Entrances.** Each section below the hero comes in once as it enters view: a 12px rise and fade over 560ms, 60ms apart. Only transform and opacity move. There is no scroll-jacking, parallax, 3D or cursor effect.
 - **Reduce motion.** Nothing moves: the finished parchi, a still waveform and every section visible. "Hear it" still plays the sound.

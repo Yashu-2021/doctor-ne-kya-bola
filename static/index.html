@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Mukta:wght@400;600;800&family=Tiro+Devanagari+Hindi&display=swap" />
   <!-- Bump ?v= whenever style.css or app.js changes, so browsers don't use an old cached copy. -->
-  <link rel="stylesheet" href="/static/style.css?v=77" />
+  <link rel="stylesheet" href="/static/style.css?v=79" />
   <script>
     // Entrances are an enhancement: only hide-then-reveal when JS runs and motion is allowed.
     // If app.js never takes over within 3 s, show everything.
@@ -70,7 +70,7 @@
   <div class="landing" id="landing">
     <header class="ld-nav">
       <div class="ld-brand"><span class="rx-mark sm" aria-hidden="true">℞</span> Doctor Ne Kya Bola</div>
-      <a href="#demo" class="ld-cta-sm">Try it</a>
+      <a href="#try" class="ld-cta-sm">Try it</a>
     </header>
 
     <section class="hero">
@@ -93,14 +93,14 @@
           <ol class="pp-rows">
             <li class="pp-row" data-at="1.2"><b>Telma 40</b><span class="pp-pat"><i class="on">1</i>—<i>0</i>—<i>0</i></span><small>सुबह · रोज़, लगातार</small></li>
             <li class="pp-row" data-at="3.4"><b>Ecosprin 75</b><span class="pp-pat"><i>0</i>—<i class="on">1</i>—<i>0</i></span><small>दोपहर, खाने के बाद · लगातार</small></li>
-            <li class="pp-row" data-at="5.6"><b>Rosuvastatin 10</b><span class="pp-pat"><i>0</i>—<i>0</i>—<i class="on">1</i></span><small>रात · लगातार</small></li>
+            <li class="pp-row" data-at="5.6"><b>Rosuvas statin 10</b><span class="pp-pat"><i>0</i>—<i>0</i>—<i class="on">1</i></span><small class="pp-note">ये नाम हमारी दवाई सूची में नहीं है, जाँचा नहीं गया</small><small>रात · लगातार</small></li>
           </ol>
           <p class="pp-next" data-at="9.0">दोबारा दिखाना: <span>1 महीने बाद</span></p>
           <div class="pp-stamp" data-at="7.8" aria-label="जाँचा"><span>✓</span><b>जाँचा</b></div>
         </div>
         <audio id="visit-audio" preload="none">
-          <source src="/static/demo/doctor-voice.ogg" type="audio/ogg" />
-          <source src="/static/demo/doctor-voice.m4a" type="audio/mp4" />
+          <source src="/static/media/doctor-voice.ogg" type="audio/ogg" />
+          <source src="/static/media/doctor-voice.m4a" type="audio/mp4" />
         </audio>
       </figure>
 
@@ -109,7 +109,7 @@
           <svg class="ic hb-play"><use href="#i-play"/></svg><svg class="ic hb-stop"><use href="#i-stop"/></svg>
           <span class="hb-label">Hear it</span><span class="hb-playing">Playing · tap to stop</span>
         </button>
-        <a href="#demo" class="hero-link">Try the live demo →</a>
+        <a href="#try" class="hero-link">Try it on your own prescription →</a>
         <p class="hear-msg hidden" id="hear-msg" role="status"></p>
       </div>
     </section>
@@ -123,26 +123,22 @@
     <ul class="band" aria-label="Things doctors say" data-enter><li>subah khaane ke baad</li><li>1-0-1</li><li>khaali pet</li><li>SOS</li><li>raat ko sote waqt</li><li>15 din baad dikhana</li><li>mithai band</li></ul>
   </div>
 
-  <div class="stage" id="demo">
+  <div class="stage" id="try">
   <!-- Try buttons: next to the phone on wide screens, above it on narrow ones -->
-  <aside class="pitch" aria-label="Try the demo" data-enter>
+  <aside class="pitch" aria-label="Try it" data-enter>
     <h2 class="pitch-h2">Try it with your own prescription</h2>
-    <div class="demo-list">
-      <div class="demo-item">
-        <button class="demo-btn" data-real="photo"><span class="demo-ic"><svg class="ic"><use href="#i-doc"/></svg></span><span class="demo-tx"><b>Upload a prescription photo</b><small>Handwritten is fine: 1-0-1, AC/PC, SOS</small></span><svg class="ic demo-go"><use href="#i-arrow"/></svg></button>
-        <button class="demo-sample" data-demo="photo">or try a sample prescription</button>
+    <div class="try-list">
+      <div class="try-item">
+        <button class="try-btn" data-real="photo"><span class="try-ic"><svg class="ic"><use href="#i-doc"/></svg></span><span class="try-tx"><b>Prescription photo: what to take</b><small>The prescription, as the doctor wrote it</small></span><svg class="ic try-go"><use href="#i-arrow"/></svg></button>
       </div>
-      <div class="demo-item">
-        <button class="demo-btn" data-real="audio"><span class="demo-ic"><svg class="ic"><use href="#i-wave"/></svg></span><span class="demo-tx"><b>Upload the doctor's voice note</b><small>WhatsApp audio or any recording</small></span><svg class="ic demo-go"><use href="#i-arrow"/></svg></button>
-        <button class="demo-sample" data-demo="audio">or try a sample (noisy clinic)</button>
+      <div class="try-item">
+        <button class="try-btn" data-real="audio"><span class="try-ic"><svg class="ic"><use href="#i-wave"/></svg></span><span class="try-tx"><b>Doctor's voice note: why and how</b><small>What the doctor said, in their own words</small></span><svg class="ic try-go"><use href="#i-arrow"/></svg></button>
       </div>
-      <div class="demo-item">
-        <button class="demo-btn" data-real="strip"><span class="demo-ic"><svg class="ic"><use href="#i-scanpill"/></svg></span><span class="demo-tx"><b>Show a tablet strip</b><small>Opens the camera</small></span><svg class="ic demo-go"><use href="#i-arrow"/></svg></button>
-        <button class="demo-sample" data-demo="strip">or try a sample strip</button>
+      <div class="try-item">
+        <button class="try-btn" data-real="strip"><span class="try-ic"><svg class="ic"><use href="#i-scanpill"/></svg></span><span class="try-tx"><b>Show a tablet strip</b><small>Opens the camera</small></span><svg class="ic try-go"><use href="#i-arrow"/></svg></button>
       </div>
-      <div class="demo-item">
-        <button class="demo-btn" data-real="ask"><span class="demo-ic"><svg class="ic"><use href="#i-ask"/></svg></span><span class="demo-tx"><b>Ask a question by voice</b><small>Opens the mic</small></span><svg class="ic demo-go"><use href="#i-arrow"/></svg></button>
-        <button class="demo-sample" data-demo="ask">or try “BP ki goli double kar doon?”</button>
+      <div class="try-item">
+        <button class="try-btn" data-real="ask"><span class="try-ic"><svg class="ic"><use href="#i-ask"/></svg></span><span class="try-tx"><b>Ask a question by voice</b><small>Opens the mic</small></span><svg class="ic try-go"><use href="#i-arrow"/></svg></button>
       </div>
     </div>
   </aside>
@@ -322,9 +318,9 @@
         </form>
       </details>
 
-      <div class="examples my-meds hidden" id="my-med-chips"></div>
+      <div class="suggest my-meds hidden" id="my-med-chips"></div>
 
-      <div class="examples">
+      <div class="suggest">
         <p data-t="try_asking"></p>
         <button class="chip" data-q="Khaane se pehle kaunsi goli thi?">“Khaane se pehle kaunsi goli thi?”</button>
         <button class="chip" data-q="Doctor ne dobara kab bulaya?">“Doctor ne dobara kab bulaya?”</button>
@@ -378,7 +374,7 @@
         <label class="rt"><span class="rt-ic"><svg class="ic"><use href="#i-moon"/></svg></span><span class="rt-name" data-slot-name="night"></span><input type="time" id="rt-night" /></label>
       </div>
       <button class="btn btn-primary wide" id="remind-save"><svg class="ic"><use href="#i-bell"/></svg> <span data-t="remind_save"></span></button>
-      <button class="btn btn-ghost wide" id="remind-test"><svg class="ic"><use href="#i-play"/></svg> <span data-t="remind_test"></span></button>
+      <button class="btn btn-ghost wide" id="remind-try"><svg class="ic"><use href="#i-play"/></svg> <span data-t="remind_try"></span></button>
       <button class="link-btn hidden" id="remind-off" data-t="remind_off_btn"></button>
       <p class="remind-note" data-t="remind_note"></p>
     </div>
@@ -412,12 +408,12 @@
       <li><b>audio</b><span>ffmpeg → 16 kHz wav</span></li>
       <li><b>noise</b><span>speech vs background, in dB</span></li>
       <li><b>model</b><span>Gemini, JSON schema, temp 0, 12 s budget</span></li>
-      <li><b>names</b><span>fuzzy match to <span id="names-known">208</span> Indian brands</span></li>
+      <li><b>names</b><span>checked against <span id="names-known">209</span> Indian medicines</span></li>
       <li><b>dose</b><span>1-0-1 · BD · HS · subah/raat parsed</span></li>
       <li><b>heard</b><span>name must be in the transcript</span></li>
       <li><b>parchi</b><span>not sure → patient is asked</span></li>
     </ol>
-    <p class="built">Built here, not by the model: the noise meter, the name matcher, the dose parser, the transcript check, the ask-the-patient step and the 12 s fallback chain. The model gives the transcript and a first draft. For voice it gets no brand list, so every name fix comes from our matcher.</p>
+    <p class="built">Built here, not by the model: the noise meter, the name matcher, the dose parser, the transcript check, the ask-the-patient step and the 12 s fallback chain. The model gives the transcript and a first draft. It never sees the brand list, so it can't swap one name for another; a name not on the list is shown as heard, marked unverified.</p>
     <dl class="evidence" id="evidence">
       <div><dt>request</dt><dd id="ev-what">—</dd></div>
       <div><dt>chain</dt><dd id="ev-chain">—</dd></div>
@@ -438,6 +434,6 @@
     <a href="https://github.com/Yashu-2021/doctor-ne-kya-bola" target="_blank" rel="noopener">Source on GitHub →</a>
   </footer>
 
-  <script src="/static/app.js?v=82"></script>
+  <script src="/static/app.js?v=86"></script>
 </body>
 </html>

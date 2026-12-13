@@ -1,0 +1,1239 @@
+{
+ "$schema": "/app/app/data/medicines.schema.json",
+ "medicines": [
+  {
+   "brand": "Amlodipine",
+   "salt": "amlodipine",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Telmisartan",
+   "salt": "telmisartan",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Losartan",
+   "salt": "losartan",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Olmesartan",
+   "salt": "olmesartan",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Cilnidipine",
+   "salt": "cilnidipine",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Ramipril",
+   "salt": "ramipril",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Enalapril",
+   "salt": "enalapril",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Metoprolol",
+   "salt": "metoprolol",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Atenolol",
+   "salt": "atenolol",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Nebivolol",
+   "salt": "nebivolol",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Carvedilol",
+   "salt": "carvedilol",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Bisoprolol",
+   "salt": "bisoprolol",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Hydrochlorothiazide",
+   "salt": "hydrochlorothiazide",
+   "strength": "",
+   "aliases": [
+    "HCTZ"
+   ]
+  },
+  {
+   "brand": "Chlorthalidone",
+   "salt": "chlorthalidone",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Furosemide",
+   "salt": "furosemide",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Torsemide",
+   "salt": "torsemide",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Spironolactone",
+   "salt": "spironolactone",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Isosorbide Mononitrate",
+   "salt": "isosorbide mononitrate",
+   "strength": "",
+   "aliases": [
+    "ISMN"
+   ]
+  },
+  {
+   "brand": "Clopidogrel",
+   "salt": "clopidogrel",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Aspirin",
+   "salt": "aspirin",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Ecosprin",
+   "salt": "aspirin",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Atorvastatin",
+   "salt": "atorvastatin",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Rosuvastatin",
+   "salt": "rosuvastatin",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Warfarin",
+   "salt": "warfarin",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Telma",
+   "salt": "telmisartan",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Telma H",
+   "salt": "telmisartan + hydrochlorothiazide",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Amlong",
+   "salt": "amlodipine",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Stamlo",
+   "salt": "amlodipine",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Rosuvas",
+   "salt": "rosuvastatin",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Atorva",
+   "salt": "atorvastatin",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Storvas",
+   "salt": "atorvastatin",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Cilacar",
+   "salt": "cilnidipine",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Met XL",
+   "salt": "metoprolol succinate",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Metformin",
+   "salt": "metformin",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Glimepiride",
+   "salt": "glimepiride",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Gliclazide",
+   "salt": "gliclazide",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Vildagliptin",
+   "salt": "vildagliptin",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Sitagliptin",
+   "salt": "sitagliptin",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Teneligliptin",
+   "salt": "teneligliptin",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Dapagliflozin",
+   "salt": "dapagliflozin",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Empagliflozin",
+   "salt": "empagliflozin",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Pioglitazone",
+   "salt": "pioglitazone",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Voglibose",
+   "salt": "voglibose",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Insulin",
+   "salt": "insulin",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Glycomet",
+   "salt": "metformin",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Glycomet GP",
+   "salt": "glimepiride + metformin",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Janumet",
+   "salt": "sitagliptin + metformin",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Galvus Met",
+   "salt": "vildagliptin + metformin",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Amaryl",
+   "salt": "glimepiride",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Istamet",
+   "salt": "sitagliptin + metformin",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Thyroxine",
+   "salt": "thyroxine",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Levothyroxine",
+   "salt": "levothyroxine",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Thyronorm",
+   "salt": "levothyroxine",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Eltroxin",
+   "salt": "levothyroxine",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Carbimazole",
+   "salt": "carbimazole",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Pantoprazole",
+   "salt": "pantoprazole",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Pan 40",
+   "salt": "pantoprazole",
+   "strength": "40 mg",
+   "aliases": []
+  },
+  {
+   "brand": "Pan D",
+   "salt": "pantoprazole + domperidone",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Pantop",
+   "salt": "pantoprazole",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Omeprazole",
+   "salt": "omeprazole",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Rabeprazole",
+   "salt": "rabeprazole",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Esomeprazole",
+   "salt": "esomeprazole",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Famotidine",
+   "salt": "famotidine",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Domperidone",
+   "salt": "domperidone",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Ondansetron",
+   "salt": "ondansetron",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Sucralfate",
+   "salt": "sucralfate",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Lactulose",
+   "salt": "lactulose",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Cremaffin",
+   "salt": "",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Digene",
+   "salt": "",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Razo D",
+   "salt": "rabeprazole + domperidone",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "ORS",
+   "salt": "oral rehydration salts",
+   "strength": "",
+   "aliases": [
+    "Oral rehydration solution"
+   ]
+  },
+  {
+   "brand": "Paracetamol",
+   "salt": "paracetamol",
+   "strength": "",
+   "aliases": [
+    "PCM"
+   ]
+  },
+  {
+   "brand": "Dolo",
+   "salt": "paracetamol",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Crocin",
+   "salt": "paracetamol",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Calpol",
+   "salt": "paracetamol",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Ibuprofen",
+   "salt": "ibuprofen",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Combiflam",
+   "salt": "ibuprofen + paracetamol",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Diclofenac",
+   "salt": "diclofenac",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Aceclofenac",
+   "salt": "aceclofenac",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Zerodol",
+   "salt": "aceclofenac",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Tramadol",
+   "salt": "tramadol",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Etoricoxib",
+   "salt": "etoricoxib",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Pregabalin",
+   "salt": "pregabalin",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Gabapentin",
+   "salt": "gabapentin",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Methylcobalamin",
+   "salt": "methylcobalamin",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Neurobion Forte",
+   "salt": "thiamine + pyridoxine + cyanocobalamin",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Becosules",
+   "salt": "",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Vitamin D3",
+   "salt": "cholecalciferol",
+   "strength": "",
+   "aliases": [
+    "Vit D3"
+   ]
+  },
+  {
+   "brand": "Calcium",
+   "salt": "calcium",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Folic Acid",
+   "salt": "folic acid",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Iron",
+   "salt": "iron",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Livogen",
+   "salt": "ferrous fumarate + folic acid",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Limcee",
+   "salt": "ascorbic acid",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Zincovit",
+   "salt": "",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Cetirizine",
+   "salt": "cetirizine",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Levocetirizine",
+   "salt": "levocetirizine",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Montelukast",
+   "salt": "montelukast",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Montair LC",
+   "salt": "montelukast + levocetirizine",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Fexofenadine",
+   "salt": "fexofenadine",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Allegra",
+   "salt": "fexofenadine",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Salbutamol",
+   "salt": "salbutamol",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Asthalin",
+   "salt": "salbutamol",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Budesonide",
+   "salt": "budesonide",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Duolin",
+   "salt": "levosalbutamol + ipratropium",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Deriphyllin",
+   "salt": "etofylline + theophylline",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Azithromycin",
+   "salt": "azithromycin",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Amoxicillin",
+   "salt": "amoxicillin",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Cefixime",
+   "salt": "cefixime",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Cefuroxime",
+   "salt": "cefuroxime",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Ciprofloxacin",
+   "salt": "ciprofloxacin",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Ofloxacin",
+   "salt": "ofloxacin",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Levofloxacin",
+   "salt": "levofloxacin",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Metronidazole",
+   "salt": "metronidazole",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Doxycycline",
+   "salt": "doxycycline",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Nitrofurantoin",
+   "salt": "nitrofurantoin",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Prednisolone",
+   "salt": "prednisolone",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Allopurinol",
+   "salt": "allopurinol",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Febuxostat",
+   "salt": "febuxostat",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Alprazolam",
+   "salt": "alprazolam",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Clonazepam",
+   "salt": "clonazepam",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Pantocid",
+   "salt": "pantoprazole",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Pantocid DSR",
+   "salt": "pantoprazole + domperidone",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Pan DSR",
+   "salt": "pantoprazole + domperidone",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Rabekind",
+   "salt": "rabeprazole",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Omez",
+   "salt": "omeprazole",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Nexpro",
+   "salt": "esomeprazole",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Aciloc",
+   "salt": "ranitidine",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Gelusil",
+   "salt": "",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Mucaine",
+   "salt": "",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Azithral",
+   "salt": "azithromycin",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Azee",
+   "salt": "azithromycin",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Mox",
+   "salt": "amoxicillin",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Novamox",
+   "salt": "amoxicillin",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Taxim O",
+   "salt": "cefixime",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Zifi",
+   "salt": "cefixime",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Ciplox",
+   "salt": "ciprofloxacin",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Oflox",
+   "salt": "ofloxacin",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Norflox",
+   "salt": "norfloxacin",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Ascoril",
+   "salt": "",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Benadryl",
+   "salt": "",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Grilinctus",
+   "salt": "",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Alex",
+   "salt": "",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Sinarest",
+   "salt": "",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Okacet",
+   "salt": "cetirizine",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Levocet",
+   "salt": "levocetirizine",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Avil",
+   "salt": "pheniramine",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Amlokind",
+   "salt": "amlodipine",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Amlopres",
+   "salt": "amlodipine",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Telmikind",
+   "salt": "telmisartan",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Losar",
+   "salt": "losartan",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Repace",
+   "salt": "losartan",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Concor",
+   "salt": "bisoprolol",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Betaloc",
+   "salt": "metoprolol",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Arkamin",
+   "salt": "clonidine",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Ecosprin AV",
+   "salt": "aspirin + atorvastatin",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Clopilet",
+   "salt": "clopidogrel",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Rosuvas F",
+   "salt": "rosuvastatin + fenofibrate",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Atorlip",
+   "salt": "atorvastatin",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Lipvas",
+   "salt": "atorvastatin",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Gluconorm",
+   "salt": "",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Glynase",
+   "salt": "glipizide",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Galvus",
+   "salt": "vildagliptin",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Zita Met",
+   "salt": "teneligliptin + metformin",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Trajenta",
+   "salt": "linagliptin",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Jardiance",
+   "salt": "empagliflozin",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Forxiga",
+   "salt": "dapagliflozin",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Voglibose MD",
+   "salt": "voglibose",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Thyrox",
+   "salt": "levothyroxine",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Neomercazole",
+   "salt": "carbimazole",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Ultracet",
+   "salt": "tramadol + paracetamol",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Voveran",
+   "salt": "diclofenac",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Hifenac",
+   "salt": "aceclofenac",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Nise",
+   "salt": "nimesulide",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Meftal Spas",
+   "salt": "mefenamic acid + dicyclomine",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Cyclopam",
+   "salt": "dicyclomine + paracetamol",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Drotin",
+   "salt": "drotaverine",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Buscopan",
+   "salt": "hyoscine butylbromide",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Ondem",
+   "salt": "ondansetron",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Emeset",
+   "salt": "ondansetron",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Lomotil",
+   "salt": "diphenoxylate + atropine",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Eldoper",
+   "salt": "loperamide",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Sporlac",
+   "salt": "",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Econorm",
+   "salt": "saccharomyces boulardii",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Uprise D3",
+   "salt": "cholecalciferol",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Calcirol",
+   "salt": "cholecalciferol",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Ostocalcium",
+   "salt": "",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Orofer XT",
+   "salt": "ferrous ascorbate + folic acid",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Dexorange",
+   "salt": "",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Evion",
+   "salt": "vitamin E",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Supradyn",
+   "salt": "",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Lasix",
+   "salt": "furosemide",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Dytor",
+   "salt": "torsemide",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Aldactone",
+   "salt": "spironolactone",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Seroflo",
+   "salt": "salmeterol + fluticasone",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Foracort",
+   "salt": "formoterol + budesonide",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Levolin",
+   "salt": "levosalbutamol",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Wysolone",
+   "salt": "prednisolone",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Omnacortil",
+   "salt": "prednisolone",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Zyloric",
+   "salt": "allopurinol",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Febustat",
+   "salt": "febuxostat",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Nexito",
+   "salt": "escitalopram",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Restyl",
+   "salt": "alprazolam",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Lonazep",
+   "salt": "clonazepam",
+   "strength": "",
+   "aliases": []
+  },
+  {
+   "brand": "Tazloc",
+   "salt": "telmisartan",
+   "strength": "",
+   "aliases": []
+  }
+ ]
+}

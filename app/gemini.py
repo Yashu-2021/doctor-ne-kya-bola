@@ -44,7 +44,7 @@ PER_TRY_S = 8.0
 
 def api_keys() -> list[str]:
     """GEMINI_API_KEY plus optional backups in GEMINI_API_KEYS (comma-separated).
-    A free key runs out of daily quota quickly when many people try the demo; the next key takes over."""
+    A free key runs out of daily quota quickly when many people try the app; the next key takes over."""
     keys = [os.getenv("GEMINI_API_KEY", "").strip()]
     keys += [k.strip() for k in os.getenv("GEMINI_API_KEYS", "").split(",")]
     return list(dict.fromkeys(k for k in keys if k))

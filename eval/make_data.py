@@ -1,4 +1,4 @@
-"""Build the test inputs once: TTS doctor audio (with clinic noise) and handwritten prescription photos.
+"""Build the eval inputs once: TTS doctor audio (with clinic noise) and handwritten prescription photos.
 
 Needs: GEMINI_API_KEY in the environment (for text-to-speech), ffmpeg and google-chrome on PATH.
 Outputs go to eval/data/ and are reused by run_eval.py. Already-built files are skipped.
@@ -56,8 +56,8 @@ def make_audio(case: dict, key: str) -> None:
         if case.get("noise"):
             # Clinic noise: pink noise (fan/crowd hiss) + a low murmur, mixed under the voice.
             n = case["noise"]
-            graph = (f"anoisesrc=color=pink:amplitude={n}:sample_rate=24000[pink];"
-                     f"anoisesrc=color=brown:amplitude={n * 1.4}:sample_rate=24000,lowpass=f=600[mur];"
+            graph = (f"anoisesrc=color=pink:amplitude={n}:r=24000[pink];"
+                     f"anoisesrc=color=brown:amplitude={n * 1.4}:r=24000,lowpass=f=600[mur];"
                      "[0:a][pink][mur]amix=inputs=3:duration=first:normalize=0[out]")
             cmd = ["ffmpeg", "-loglevel", "error", "-y", *voice, "-filter_complex", graph, "-map", "[out]",
                    "-c:a", "libopus", "-b:a", "32k", str(out)]

@@ -32,14 +32,6 @@ STATIC = Path(__file__).resolve().parent.parent / "static"
 MAX_AUDIO_BYTES = 15 * 1024 * 1024
 MAX_IMAGE_BYTES = 8 * 1024 * 1024
 
-# Spelling hint for the model: common Indian medicine names. Speech models often mishear an English
-# drug name inside a Hindi sentence ("pan forty" -> "Tenpa"); knowing the real names fixes most of that.
-VOCAB_HINT = (
-    "\n\nCommon medicine names in Indian clinics. Use this list ONLY to fix the spelling of a name "
-    "you clearly heard or read. Never list a medicine from here that the doctor did not clearly say or "
-    "write; if unsure, set name_confidence to \"low\":\n"
-    + ", ".join(MEDICINES)
-)
 
 app = FastAPI(title="Doctor Ne Kya Bola")
 
@@ -160,6 +152,15 @@ def with_spoken_strength(heard: str, transcript: str) -> str:
     return f"{heard} {n}"
 
 
+_FORM_PREFIX = re.compile(r"^(?:(?:" + "|".join(sorted(dose.FORM_WORDS, key=len, reverse=True)) + r")\b[.:\-]*\s*)+", re.I)
+
+
+def without_form_word(name: str) -> str:
+    """'Tab. Montek LC' -> 'Montek LC': the form is not part of the name a patient sees or hears."""
+    rest = _FORM_PREFIX.sub("", name).strip()
+    return rest or name
+
+
 def postprocess_visit(raw: dict, keep: dict | None = None, from_audio: bool = False) -> dict:
     """Fix medicine names against the known list and add id/date.
     For audio, be stricter: a name that isn't in the transcript, or any name when the audio was noisy,
@@ -169,22 +170,26 @@ def postprocess_visit(raw: dict, keep: dict | None = None, from_audio: bool = Fa
         raw["audio_quality"] = "noisy"  # measured in code: too much background to trust any name blindly
     noisy = from_audio and (raw.get("audio_quality") == "noisy" or bool(raw.get("unclear_parts")))
     for m in raw.get("medicines", []):
-        heard = (m.get("heard_name") or "").strip()
+        heard = without_form_word((m.get("heard_name") or "").strip())
         heard = with_spoken_strength(heard, raw.get("transcript", ""))
         model_sure = m.get("name_confidence") != "low"
         in_tr = heard_in_transcript(heard, raw.get("transcript", "")) if from_audio else True
         sure = model_sure and not (from_audio and (noisy or not in_tr))
         match = match_medicine(heard, llm_confident=sure)
         why = ""
-        if match["needs_check"]:
+        if match["needs_check"]:  # not heard clearly
             why = ("noisy audio" if from_audio and noisy else "name not in the transcript" if not in_tr
-                   else "model unsure" if not model_sure else "not close to any known name")
+                   else "model unsure")
+        elif match["unverified"]:  # heard clearly, not in the list: shown as heard
+            why = "not in the list"
         meds.append({
             "name": match["name"],
             "heard_name": heard,
             "needs_check": match["needs_check"],
+            "unverified": match["unverified"],
             "options": match["options"],
-            "match": {"how": match["how"], "score": match["score"], "in_transcript": in_tr, "why": why},
+            "match": {"how": match["how"], "score": match["score"], "in_transcript": in_tr, "why": why,
+                      "salt": (match["entry"] or {}).get("salt", "")},
             "dose": "" if re.fullmatch(r"\s*(not[_ ]?said|none|null|n/?a|-+)\s*", m.get("dose") or "", re.I) else m.get("dose", ""),
             "timing": m.get("timing", []),
             "food": m.get("food", "not_said"),
@@ -260,8 +265,67 @@ def visit_for_model(v: dict) -> dict:
     }
 
 
+UNCONFIRMED_TOKEN = "UNCONFIRMED_"
+
+
+def visits_for_question(visits: list[dict]) -> list[dict]:
+    """Like visit_for_model, but a medicine still waiting for the patient's pick is sent as
+    UNCONFIRMED_1, UNCONFIRMED_2 ... with no name and no strength, so the model can't name it or hint
+    at it. Its timing stays, so "which tablet at night?" still finds it."""
+    out, k = [], 0
+    for v in visits:
+        trimmed = visit_for_model(v)
+        for m, src in zip(trimmed["medicines"], v.get("medicines", [])):
+            m["name_confirmed"] = not src.get("needs_check")
+            if src.get("needs_check"):
+                k += 1
+                m.update(heard_name=f"{UNCONFIRMED_TOKEN}{k}", dose="")
+        out.append(trimmed)
+    return out
+
+
+UNCONFIRMED_ANSWER = {
+    "hi": "इस दवाई का नाम अभी पक्का नहीं है। पहले पर्ची खोलकर सही नाम चुनिए, फिर पूछिए। शक हो तो डॉक्टर से पूछिए।",
+    "en": "The name of this medicine is not confirmed yet. Please open the prescription and pick the right name first, then ask again. If unsure, ask the doctor.",
+}
+UNCONFIRMED_ASK = {"hi": "पहले पर्ची खोलकर सही नाम चुनिए, शक हो तो डॉक्टर से पूछिए।",
+                   "en": "Please open the prescription and pick the right name first; if unsure, ask the doctor."}
+# One token, or several in a row ("UNCONFIRMED_1, UNCONFIRMED_2 और UNCONFIRMED_3").
+_UNCONFIRMED_RUN = re.compile(UNCONFIRMED_TOKEN + r"\d+(?:\s*(?:,|और|and|&)\s*" + UNCONFIRMED_TOKEN + r"\d+)*")
+
+
+def unconfirmed_phrase(n: int, lang: str) -> str:
+    if lang == "en":
+        return "a medicine whose name is not confirmed yet" if n == 1 else f"{n} medicines whose names are not confirmed yet"
+    return "एक दवाई (जिसका नाम अभी पक्का नहीं है)" if n == 1 else f"{n} दवाइयाँ (जिनके नाम अभी पक्के नहीं हैं)"
+
+
+def _brand_word(name: str) -> str:
+    """'Metformin 500' -> 'metformin': the name without its strength."""
+    return re.sub(r"\s+\d.*$", "", name or "").strip().lower()
+
+
+def names_unconfirmed(visits: list[dict]) -> set[str]:
+    """The brand words a waiting medicine could be (as heard, and the choices offered), minus any
+    brand the patient has confirmed somewhere else."""
+    waiting, sure = set(), set()
+    for v in visits:
+        for m in v.get("medicines", []):
+            if m.get("needs_check"):
+                waiting.update(_brand_word(n) for n in [m.get("name"), m.get("heard_name"), *(m.get("options") or [])] if n)
+            elif m.get("name"):
+                sure.add(_brand_word(m["name"]))
+    return {w for w in waiting if len(w) >= 3 and w not in sure}
+
+
+def names_an_unconfirmed(answer: str, unconfirmed: set[str]) -> bool:
+    """Does the answer name a medicine that is still waiting for confirmation?"""
+    text = (answer or "").lower()
+    return any(re.search(r"(?<![a-z])" + re.escape(w) + r"(?![a-z])", text) for w in unconfirmed)
+
+
 async def call_model(prompt, schema, audio=None, text=None, image=None, image_mime="image/jpeg", accurate=False):
-    """Call the model and attach meta = {model, ms, chain} so the demo can show what ran, how fast,
+    """Call the model and attach meta = {model, ms, chain} so "Under the hood" can show what ran, how fast,
     and which backups were tried. Failures come back as one plain sentence plus a code the app acts on."""
     started = time.perf_counter()
     try:
@@ -306,9 +370,8 @@ async def new_visit(audio: UploadFile = File(...)):
                                   "meta": {"model": "not called: no speech in the audio", "ms": 0, "chain": [],
                                            "speech_to_noise_db": snr, "names_known": len(MEDICINES)}},
                                  from_audio=True)
-    # No brand list for audio: given one, the model swaps a brand it heard for a listed brand with the
-    # same salt ("Crocin" -> "Dolo", "Tazloc" -> "Telma"). It writes what it hears; our matcher corrects
-    # spelling against the list or asks the patient.
+    # The model never gets the brand list, on any path: given one, it swaps a brand it heard for a listed
+    # brand with the same salt. It writes what it hears; our matcher checks that against the list.
     raw, e = await call_model(VISIT_PROMPT, VISIT_SCHEMA, audio=raw_audio, accurate=True)
     if e:
         return e
@@ -325,7 +388,7 @@ async def visit_from_photo(image: UploadFile = File(...)):
     if len(raw_image) > MAX_IMAGE_BYTES:
         return err("image_too_large", "Photo is too large.", 413)
     mime = image.content_type if (image.content_type or "").startswith("image/") else "image/jpeg"
-    raw, e = await call_model(PHOTO_VISIT_PROMPT + VOCAB_HINT, VISIT_SCHEMA, image=raw_image, image_mime=mime)
+    raw, e = await call_model(PHOTO_VISIT_PROMPT, VISIT_SCHEMA, image=raw_image, image_mime=mime)
     if e:
         return e
     visit = postprocess_visit(raw)
@@ -344,7 +407,7 @@ async def correct_visit(visit: str = Form(...), audio: UploadFile | None = File(
     if not raw_audio and not text:
         return err("empty_audio", "No audio received.", 400)
 
-    prompt = CORRECT_PROMPT.format(visit_json=json.dumps(visit_for_model(current), ensure_ascii=False)) + VOCAB_HINT
+    prompt = CORRECT_PROMPT.format(visit_json=json.dumps(visit_for_model(current), ensure_ascii=False))
     raw, e = await call_model(prompt, VISIT_SCHEMA, audio=raw_audio, text=text, accurate=bool(raw_audio))
     if e:
         return e
@@ -371,14 +434,25 @@ async def ask(visits: str = Form(...), lang: str = Form("hi"),
                              "speech_to_noise_db": snr}}
     saved = sorted(saved, key=lambda v: v.get("date", ""), reverse=True)[:5]
     prompt = ASK_PROMPT.format(
-        visits_json=json.dumps([visit_for_model(v) for v in saved], ensure_ascii=False),
+        visits_json=json.dumps(visits_for_question(saved), ensure_ascii=False),
         today=dt.date.today().isoformat(),
         lang_rule=lang_rule_for(text, lang),
     )
     raw, e = await call_model(prompt, ASK_SCHEMA, audio=raw_audio, text=text)
     if e:
         return e
-    raw["answer"] = clean_script(raw.get("answer", ""))
+    ans_lang = raw.get("lang") if raw.get("lang") in UNCONFIRMED_ANSWER else ("en" if lang == "en" else "hi")
+    answer = raw.get("answer", "")
+    # A medicine still waiting for the patient's pick: say so, and ask them to pick its name first.
+    if UNCONFIRMED_TOKEN in answer:
+        answer = re.sub(_UNCONFIRMED_RUN, lambda m: unconfirmed_phrase(len(re.findall(UNCONFIRMED_TOKEN, m.group(0))), ans_lang),
+                        answer).rstrip()
+        answer += " " + UNCONFIRMED_ASK[ans_lang]
+        raw["unconfirmed_name"] = True
+    raw["answer"] = clean_script(answer)
+    # Last check in code: an answer may never name a medicine still waiting for the patient's pick.
+    if names_an_unconfirmed(raw["answer"], names_unconfirmed(saved)):
+        raw.update(status="answered", answer=UNCONFIRMED_ANSWER[ans_lang], unconfirmed_name=True)
     return raw
 
 
