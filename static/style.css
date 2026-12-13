@@ -973,3 +973,30 @@ html:not(.app-only) body {
 .now-card.empty .home-mic { box-shadow: 0 0 0 14px var(--stamp-soft), 0 18px 36px -8px rgba(194, 59, 34, .55); }
 .feat-ic { background: linear-gradient(135deg, #FDE9E2 0%, #F8D3C6 100%); box-shadow: none; }
 .two-ways > div { background: linear-gradient(180deg, #FFFFFF 0%, #FFF8F3 100%); }
+
+/* ---------- Look, phase 1: a warm header band, softer cards, colour that means something ---------- */
+:root { --r: 20px; --shadow: 0 1px 2px rgba(29, 26, 21, .05), 0 12px 28px -16px rgba(29, 26, 21, .28); }
+.topbar {
+  margin-inline: -16px; padding: 14px 16px 16px; border-radius: 0 0 24px 24px; color: #fff;
+  background: linear-gradient(135deg, #B8341D 0%, #C23B22 45%, #DC5A36 100%);
+  box-shadow: 0 12px 26px -16px rgba(194, 59, 34, .7);
+}
+.topbar .rx-mark { background: #fff; color: var(--stamp); }
+.topbar .brand-hi { color: #fff; }
+.topbar .lang { background: rgba(255, 255, 255, .2); }
+.topbar .lang-opt { color: rgba(255, 255, 255, .88); }
+.topbar .lang-opt.on { background: #fff; color: var(--stamp); }
+.sky { padding-top: var(--s4); }
+/* every card that speaks gets a white button with a hairline ring */
+.speaker { background: var(--card); box-shadow: inset 0 0 0 1.5px var(--line-strong), 0 4px 10px -6px rgba(29, 26, 21, .25); }
+/* parchi sections: a small tinted tile says what kind of line it is */
+.px-sec h4 > .ic:first-child, .px-next > .ic {
+  width: 36px; height: 36px; padding: 8px; border-radius: 12px; flex: 0 0 36px; box-sizing: border-box;
+}
+.px-sec.avoid h4 > .ic:first-child { background: #FDE6DF; color: var(--stamp); }
+.px-sec.tests h4 > .ic:first-child { background: #E4ECF8; color: var(--pen); }
+.px-sec.other h4 > .ic:first-child { background: var(--green-soft); color: var(--green); }
+.px-next > .ic { background: #FBEBD3; color: var(--amber-dk); }
+/* the first-visit mic breathes, slowly (reduce motion turns it off) */
+@keyframes breathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.045); } }
+.now-card.empty .home-mic { animation: breathe 2.6s ease-in-out infinite; }
