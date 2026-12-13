@@ -123,7 +123,8 @@ parchis saved in the phone's local storage, not on the server
 A few choices worth explaining:
 
 - Gemini takes the audio directly and returns JSON in a fixed schema. No separate speech-to-text step to tune for Hinglish.
-- The prompt includes the list of common medicine names as a spelling hint, with a rule not to add a medicine just because it's on the list. This fixed most misheard names ("Tenpa" → Pan 40).
+- For photos, the prompt includes the list of common medicine names as a spelling hint, with a rule not to add a medicine just because it's on the list. This fixed most misread names ("Tenpa" → Pan 40).
+- When we passed the brand list to the model for voice, it substituted medicines. Crocin 650 came back as Dolo 650 in three runs out of five, and Tazloc 40 silently became Telma 40. We removed the list from the model's input for voice. The model now writes each name as it hears it. Our own matcher against 208 Indian brands corrects the name or asks the patient. After the change, six runs out of six kept Crocin, and Tazloc correctly triggered a question instead of a guess.
 - Temperature is 0 so the same recording gives the same parchi.
 - Parchis stay on the phone. Audio and photos go to the model only to be read.
 
