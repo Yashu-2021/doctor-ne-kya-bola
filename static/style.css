@@ -950,3 +950,26 @@ html.app-only .stage { width: 100%; padding: 0; display: block; }
   .device-screen { border: 0; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Warmth: soft gradients only where nothing has to be read on them (backgrounds, the mic, the
+   main buttons, icon tiles). Text and the parchi itself stay on flat colour. */
+html:not(.app-only) body {
+  background:
+    radial-gradient(1100px 620px at 8% 0%, #F8DED2 0%, rgba(248, 222, 210, 0) 62%),
+    radial-gradient(900px 700px at 100% 55%, #F6E9D4 0%, rgba(246, 233, 212, 0) 60%),
+    var(--paper);
+  background-attachment: fixed;
+}
+.hero-btn, a.hero-btn, .btn-primary, .btn-no, .tab-new-dot {
+  background-image: linear-gradient(135deg, #D9502F 0%, #C23B22 55%, #AB3019 100%);
+  box-shadow: 0 10px 22px -8px rgba(194, 59, 34, .55);
+}
+.hero-btn:hover, a.hero-btn:hover { background-image: linear-gradient(135deg, #C8452A, #9E2C17); }
+.btn-yes { background-image: linear-gradient(135deg, #25925F 0%, #1D7A52 55%, #155C3D 100%); box-shadow: 0 10px 22px -8px rgba(29, 122, 82, .55); }
+.mic-circle:not(.on) {
+  background: radial-gradient(circle at 35% 30%, #EA7356 0%, #C23B22 52%, #A42E18 100%);
+  box-shadow: 0 16px 34px -10px rgba(194, 59, 34, .6);
+}
+.now-card.empty .home-mic { box-shadow: 0 0 0 14px var(--stamp-soft), 0 18px 36px -8px rgba(194, 59, 34, .55); }
+.feat-ic { background: linear-gradient(135deg, #FDE9E2 0%, #F8D3C6 100%); box-shadow: none; }
+.two-ways > div { background: linear-gradient(180deg, #FFFFFF 0%, #FFF8F3 100%); }

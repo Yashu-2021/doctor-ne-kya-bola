@@ -1479,6 +1479,7 @@
 
   async function onYes() {
     stopListening();
+    if (!current) return;  // nothing on screen to confirm (for example after a failed request)
     if (current.medicines.some((m) => m.needs_check)) { await speak(t("say_pick_med")); return; }
     current.confirmed = true; mode = "saved";
     persistCurrent(); renderSummary();
