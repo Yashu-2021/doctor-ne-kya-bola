@@ -23,7 +23,7 @@ from fastapi import FastAPI, File, Form, UploadFile
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
-from . import gemini
+from . import dose, gemini
 from .medicines import MEDICINES, match_medicine
 from .prompts import (ASK_PROMPT, ASK_SCHEMA, CORRECT_PROMPT, LANG_RULES,
                       PHOTO_VISIT_PROMPT, SCAN_PROMPT, SCAN_SCHEMA, VISIT_PROMPT, VISIT_SCHEMA)
@@ -44,8 +44,8 @@ VOCAB_HINT = (
 app = FastAPI(title="Doctor Ne Kya Bola")
 
 
-def err(code: str, message: str, status: int) -> JSONResponse:
-    return JSONResponse({"error": code, "message": message}, status_code=status)
+def err(code: str, message: str, status: int, **extra) -> JSONResponse:
+    return JSONResponse({"error": code, "message": message, **extra}, status_code=status)
 
 
 async def read_audio(audio: UploadFile | None) -> bytes | None:
@@ -73,6 +73,24 @@ def mark_noise(raw: dict, audio: bytes | None) -> None:
         raw["meta"]["speech_to_noise_db"] = snr
 
 
+NO_SPEECH_BELOW_DB = 5  # silence or steady hiss: nothing to send to the model
+
+
+def speech_level(audio: bytes | None) -> float | None:
+    if not audio:
+        return None
+    try:
+        return gemini.speech_to_noise_db(gemini.to_wav(audio))
+    except gemini.GeminiError:
+        return None
+
+
+def no_speech(audio: bytes | None) -> tuple[bool, float | None]:
+    """Measured in code before any model call. A model given silence can invent words."""
+    snr = speech_level(audio)
+    return (snr is None or snr < NO_SPEECH_BELOW_DB), snr
+
+
 def _latin_words(text: str) -> list[str]:
     return re.findall(r"[a-z]+", (text or "").lower())
 
@@ -89,13 +107,57 @@ def heard_in_transcript(heard: str, transcript: str) -> bool:
     return any(SequenceMatcher(None, target, j).ratio() >= 0.8 for j in joined)
 
 
+# Strengths said as Hindi words ("Metformin paanch sau", "Telma चालीस"). 1-4 are left out on purpose:
+# "ek goli" / "do baar" are counts, not strengths.
+_NUM_WORDS = {
+    "paanch": 5, "panch": 5, "पांच": 5, "पाँच": 5, "das": 10, "दस": 10, "pandrah": 15, "पंद्रह": 15,
+    "bees": 20, "बीस": 20, "pachchees": 25, "pachees": 25, "पच्चीस": 25, "tees": 30, "तीस": 30,
+    "chalees": 40, "chalis": 40, "चालीस": 40, "pachaas": 50, "pachas": 50, "पचास": 50, "saath": 60, "साठ": 60,
+    "pachattar": 75, "पचहत्तर": 75, "assi": 80, "अस्सी": 80, "sau": 100, "सौ": 100,
+}
+_SMALL = {"ek": 1, "एक": 1, "do": 2, "दो": 2, "teen": 3, "तीन": 3, "chaar": 4, "char": 4, "चार": 4,
+          "chhe": 6, "che": 6, "छह": 6, "छः": 6, "dedh": 1.5, "डेढ़": 1.5, "dhai": 2.5, "ढाई": 2.5}
+# A number followed by one of these is a count or a dose pattern, not a strength.
+_NOT_STRENGTH = re.compile(r"^\s*(?:[-–—/]|x\b|tsp|ml|spoon|चम्मच|goli|गोली|tab|tablet|times|baar|बार)", re.I)
+
+
+def _spoken_number(words: list[str]) -> int | None:
+    """'paanch sau' -> 500, 'chhe sau pachaas' -> 650, 'चालीस' -> 40, 'dedh sau' -> 150."""
+    w = [x.lower() for x in words[:4]]
+    if not w:
+        return None
+    if len(w) >= 2 and w[0] in _SMALL | _NUM_WORDS and w[1] in ("sau", "सौ"):
+        base = (_SMALL | _NUM_WORDS)[w[0]] * 100
+        rest = _NUM_WORDS.get(w[2], 0) if len(w) > 2 and _NUM_WORDS.get(w[2], 0) < 100 else 0
+        return int(base + rest)
+    if w[0] in _NUM_WORDS:
+        return _NUM_WORDS[w[0]]
+    return None
+
+
 def with_spoken_strength(heard: str, transcript: str) -> str:
-    """The model sometimes drops the strength ("Telma") that the transcript has ("Telma 40 subah...").
-    Put it back when the number comes right after the same name in the transcript."""
+    """The model sometimes drops the strength ("Telma") that the transcript has ("Telma 40 subah...",
+    "Amlodipine पांच"). Put it back when a strength comes right after the same name."""
     if not heard or re.search(r"\d", heard) or not transcript:
         return heard
-    m = re.search(rf"(?<!\w){re.escape(heard)}\s+(\d+(?:\.\d+)?)(?!\w)", transcript, re.IGNORECASE)
-    return f"{heard} {m.group(1)}" if m else heard
+    m = re.search(rf"(?<!\w){re.escape(heard)}(?!\w)\s*", transcript, re.IGNORECASE)
+    if not m:
+        return heard
+    after = transcript[m.end():]
+    d = re.match(r"(\d+(?:\.\d+)?)\s*(?:mg\b)?", after, re.IGNORECASE)
+    if d:
+        if float(d.group(1)) == 0 or _NOT_STRENGTH.match(after[len(d.group(1)):]):
+            return heard
+        return f"{heard} {d.group(1)}"
+    words = re.findall(r"[\w\u0900-\u097F]+", after)[:4]
+    n = _spoken_number(words)
+    if n is None:
+        return heard
+    used = 2 if len(words) > 1 and words[1].lower() in ("sau", "सौ") else 1
+    used += 1 if used == 2 and len(words) > 2 and _NUM_WORDS.get(words[2].lower(), 100) < 100 else 0
+    if _NOT_STRENGTH.match(" ".join(words[used:used + 1])):
+        return heard
+    return f"{heard} {n}"
 
 
 def postprocess_visit(raw: dict, keep: dict | None = None, from_audio: bool = False) -> dict:
@@ -109,15 +171,20 @@ def postprocess_visit(raw: dict, keep: dict | None = None, from_audio: bool = Fa
     for m in raw.get("medicines", []):
         heard = (m.get("heard_name") or "").strip()
         heard = with_spoken_strength(heard, raw.get("transcript", ""))
-        sure = m.get("name_confidence") != "low"
-        if from_audio and (noisy or not heard_in_transcript(heard, raw.get("transcript", ""))):
-            sure = False
+        model_sure = m.get("name_confidence") != "low"
+        in_tr = heard_in_transcript(heard, raw.get("transcript", "")) if from_audio else True
+        sure = model_sure and not (from_audio and (noisy or not in_tr))
         match = match_medicine(heard, llm_confident=sure)
+        why = ""
+        if match["needs_check"]:
+            why = ("noisy audio" if from_audio and noisy else "name not in the transcript" if not in_tr
+                   else "model unsure" if not model_sure else "not close to any known name")
         meds.append({
             "name": match["name"],
             "heard_name": heard,
             "needs_check": match["needs_check"],
             "options": match["options"],
+            "match": {"how": match["how"], "score": match["score"], "in_transcript": in_tr, "why": why},
             "dose": "" if re.fullmatch(r"\s*(not[_ ]?said|none|null|n/?a|-+)\s*", m.get("dose") or "", re.I) else m.get("dose", ""),
             "timing": m.get("timing", []),
             "food": m.get("food", "not_said"),
@@ -125,6 +192,7 @@ def postprocess_visit(raw: dict, keep: dict | None = None, from_audio: bool = Fa
             "lifelong": bool(m.get("lifelong")),
             "purpose_hi": m.get("purpose_hi", ""),
         })
+    dose.check(meds, raw.get("transcript", ""))
     keep = keep or {}
     return {
         "id": keep.get("id") or uuid.uuid4().hex[:10],
@@ -193,18 +261,28 @@ def visit_for_model(v: dict) -> dict:
 
 
 async def call_model(prompt, schema, audio=None, text=None, image=None, image_mime="image/jpeg", accurate=False):
-    """Call the model and attach meta = {model, ms} so the demo can show what ran and how fast."""
+    """Call the model and attach meta = {model, ms, chain} so the demo can show what ran, how fast,
+    and which backups were tried. Failures come back as one plain sentence plus a code the app acts on."""
     started = time.perf_counter()
     try:
         raw = await gemini.generate_json(prompt, schema, audio=audio, text=text,
                                          image=image, image_mime=image_mime, accurate=accurate)
         raw["meta"] = {"model": raw.pop("_model", gemini.model_name(accurate)),
-                       "ms": round((time.perf_counter() - started) * 1000)}
+                       "ms": round((time.perf_counter() - started) * 1000),
+                       "chain": raw.pop("_chain", []), "budget_s": gemini.MODEL_BUDGET_S,
+                       "names_known": len(MEDICINES)}
         return raw, None
     except gemini.KeyNotSet:
         return None, err("key_not_set", "GEMINI_API_KEY is not set. Add it to .env and restart.", 503)
+    except gemini.GeminiTimeout as e:
+        return None, err("timeout", f"No answer within {gemini.MODEL_BUDGET_S:.0f} seconds.", 504, chain=e.chain)
+    except gemini.GeminiBadResponse as e:
+        return None, err("bad_response", "The answer could not be read.", 502, chain=e.chain,
+                         raw_text=getattr(e, "raw_text", ""))
     except gemini.GeminiError as e:
-        return None, err("model_error", str(e), 502)
+        if str(e).startswith("audio_convert_failed"):
+            return None, err("audio_unreadable", "This audio file could not be opened.", 422)
+        return None, err("model_busy", "The reading service is busy.", 502, chain=e.chain)
 
 
 @app.get("/api/health")
@@ -222,7 +300,16 @@ async def new_visit(audio: UploadFile = File(...)):
     if not raw_audio:
         return err("empty_audio", "No audio received.", 400)
 
-    raw, e = await call_model(VISIT_PROMPT + VOCAB_HINT, VISIT_SCHEMA, audio=raw_audio, accurate=True)
+    silent, snr = no_speech(raw_audio)
+    if silent and snr is not None:
+        return postprocess_visit({"transcript": "", "audio_quality": "empty", "medicines": [],
+                                  "meta": {"model": "not called: no speech in the audio", "ms": 0, "chain": [],
+                                           "speech_to_noise_db": snr, "names_known": len(MEDICINES)}},
+                                 from_audio=True)
+    # No brand list for audio: given one, the model swaps a brand it heard for a listed brand with the
+    # same salt ("Crocin" -> "Dolo", "Tazloc" -> "Telma"). It writes what it hears; our matcher corrects
+    # spelling against the list or asks the patient.
+    raw, e = await call_model(VISIT_PROMPT, VISIT_SCHEMA, audio=raw_audio, accurate=True)
     if e:
         return e
     mark_noise(raw, raw_audio)
@@ -276,6 +363,12 @@ async def ask(visits: str = Form(...), lang: str = Form("hi"),
     if not raw_audio and not text:
         return err("empty_audio", "No audio received.", 400)
 
+    if raw_audio and not text:
+        silent, snr = no_speech(raw_audio)
+        if silent and snr is not None:
+            return {"status": "unclear", "question_heard": "", "answer": "", "lang": lang, "no_speech": True,
+                    "meta": {"model": "not called: no speech in the audio", "ms": 0, "chain": [],
+                             "speech_to_noise_db": snr}}
     saved = sorted(saved, key=lambda v: v.get("date", ""), reverse=True)[:5]
     prompt = ASK_PROMPT.format(
         visits_json=json.dumps([visit_for_model(v) for v in saved], ensure_ascii=False),

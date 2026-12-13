@@ -25,11 +25,11 @@ MEDICINES = [
     # Thyroid
     "Thyroxine", "Levothyroxine", "Thyronorm", "Eltroxin", "Carbimazole",
     # Stomach
-    "Pantoprazole", "Pan 40", "Pan D", "Omeprazole", "Rabeprazole", "Esomeprazole",
+    "Pantoprazole", "Pan 40", "Pan D", "Pantop", "Omeprazole", "Rabeprazole", "Esomeprazole",
     "Famotidine", "Domperidone", "Ondansetron", "Sucralfate", "Lactulose", "Cremaffin",
     "Digene", "Rantac", "Razo D", "ORS",
     # Pain / fever
-    "Paracetamol", "Dolo 650", "Crocin", "Calpol", "Ibuprofen", "Combiflam",
+    "Paracetamol", "Dolo", "Crocin", "Calpol", "Ibuprofen", "Combiflam",
     "Diclofenac", "Aceclofenac", "Zerodol", "Zerodol SP", "Tramadol", "Etoricoxib",
     # Nerves / vitamins / supplements
     "Pregabalin", "Gabapentin", "Methylcobalamin", "Neurobion Forte", "Becosules",
@@ -62,16 +62,23 @@ AUTO_FIX = 0.88   # very close: correct the spelling without asking
 ASK_ABOVE = 0.55  # somewhat close: offer as an option
 
 
-NUMBER_WORDS = {"six fifty": "650", "five hundred": "500", "forty": "40", "twenty": "20",
-                "ten": "10", "five": "5", "fifty": "50", "hundred": "100", "chalis": "40",
-                "bees": "20", "das": "10", "paanch": "5"}
+# Spoken strengths inside a name ("Ecosprin seventy five", "Telma chalis"). Longer phrases first,
+# so "seventy five" becomes 75 before "five" is seen alone.
+NUMBER_WORDS = {
+    "six fifty": "650", "five hundred": "500", "two fifty": "250", "one fifty": "150", "two hundred": "200",
+    "one thousand": "1000", "seventy five": "75", "twelve point five": "12.5", "two point five": "2.5",
+    "paanch sau": "500", "chhe sau pachaas": "650", "pachattar": "75",
+    "hundred": "100", "eighty": "80", "sixty": "60", "fifty": "50", "forty": "40", "thirty": "30",
+    "twenty five": "25", "twenty": "20", "fifteen": "15", "ten": "10", "five": "5",
+    "chalis": "40", "chalees": "40", "pachaas": "50", "bees": "20", "das": "10", "paanch": "5",
+}
 
 
 def _norm(s: str) -> str:
     s = s.lower()
     for w, n in NUMBER_WORDS.items():
         s = re.sub(rf"\b{w}\b", n, s)
-    s = re.sub(r"\b(tab|tablet|tablets|cap|capsule|syrup|goli|dawai|inj|injection)\b", " ", s)
+    s = re.sub(r"\b(tab|tabs|tablet|tablets|cap|caps|capsule|syp|syr|syrup|susp|drops?|oint|goli|dawai|inj|injection)\b", " ", s)
     s = re.sub(r"\d+(\.\d+)?\s*(mg|mcg|ml|gm|g|iu)\b", " ", s)
     s = re.sub(r"[^a-z0-9 ]", " ", s)
     return re.sub(r"\s+", " ", s).strip()
@@ -89,7 +96,7 @@ def _score(a: str, b: str) -> float:
 def match_medicine(heard: str, llm_confident: bool = True) -> dict:
     """Return {name, needs_check, options} for a heard medicine name."""
     if not heard or not heard.strip():
-        return {"name": "", "needs_check": True, "options": []}
+        return {"name": "", "needs_check": True, "options": [], "score": 0.0, "how": "asked"}
 
     # Compare with and without a trailing strength: "cilidipine 10" should still match "Cilnidipine".
     m_str = re.match(r"^(.*\S)\s+(\d+(?:\.\d+)?)$", _norm(heard))
@@ -100,13 +107,15 @@ def match_medicine(heard: str, llm_confident: bool = True) -> dict:
     with_strength = f"{best} {strength}" if strength and not re.search(r"\d", best) else best
 
     if best_score >= 0.999:
-        return {"name": with_strength, "needs_check": not llm_confident,
+        return {"name": with_strength, "needs_check": not llm_confident, "score": round(best_score, 2),
+                "how": "exact" if llm_confident else "asked",
                 "options": [with_strength] if llm_confident
                 else [with_strength] + [f"{m} {strength}" if strength and not re.search(r"\d", m) else m
                                         for s, m in scored[1:3] if s >= ASK_ABOVE and m != best]}
 
     if best_score >= AUTO_FIX and llm_confident:
-        return {"name": with_strength, "needs_check": False, "options": [with_strength]}
+        return {"name": with_strength, "needs_check": False, "options": [with_strength],
+                "score": round(best_score, 2), "how": "corrected"}
 
     # Options carry the strength the doctor said, so picking one keeps it ("Rosuvastatin 10").
     options = [f"{m} {strength}" if strength and not re.search(r"\d", m) else m for s, m in scored[:3] if s >= ASK_ABOVE]
@@ -115,4 +124,4 @@ def match_medicine(heard: str, llm_confident: bool = True) -> dict:
         options = [heard_clean] + options
     return {"name": options[1] if len(options) > 1 and best_score >= AUTO_FIX else heard_clean,
             "needs_check": True,
-            "options": options[:3]}
+            "options": options[:3], "score": round(best_score, 2), "how": "asked"}

@@ -47,7 +47,10 @@ Rules:
   sure of the name, set name_confidence to "low".
 - Only list a medicine if you clearly heard the DOCTOR say it. If other people are talking, or
   noise or fast speech makes a name hard to catch, set name_confidence to "low". Never list a
-  medicine because it sounds like something in the spelling list below.
+  medicine because it sounds like a medicine you know.
+- Never swap one brand for another, even when they are the same salt: if the doctor says
+  "Crocin", write "Crocin", not "Dolo" or "Paracetamol". Write the brand as it sounds, even if you
+  do not know it. Same rule in "transcript".
 - In "transcript", write medicine names in English letters, even if the rest is in Devanagari.
 - "subah" = morning, "dopahar" = afternoon, "raat"/"sote waqt" = night,
   "khaane se pehle"/"khali pet" = before_food, "khaane ke baad" = after_food.

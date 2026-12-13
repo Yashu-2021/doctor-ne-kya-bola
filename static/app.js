@@ -81,6 +81,24 @@
       add_audio_sub: "WhatsApp या पुरानी रिकॉर्डिंग",
       from_photo: "फ़ोटो से पढ़ी",
       read_in: (s) => `${s} सेकंड में तैयार`,
+      listening: "सुन रहे हैं, बोलिए",
+      say_med_unsure: "एक दवाई का नाम साफ़ नहीं सुना, उसे अभी पूछते हैं।",
+      say_pick_numbered: (opts) => `कौन सी दवाई थी? ${opts.map((o, i) => `${["पहला", "दूसरा", "तीसरा"][i]}: ${o}`).join("। ")}। पहला, दूसरा बोलिए, या “पता नहीं”।`,
+      say_pick_tap: "समझ नहीं आया। स्क्रीन पर सही नाम दबा दीजिए।",
+      fail_timeout: "जवाब 12 सेकंड में नहीं आया। फिर से कोशिश कीजिए।",
+      fail_busy: "पढ़ने वाली सेवा अभी व्यस्त है। थोड़ी देर में फिर कोशिश कीजिए।",
+      fail_bad: "जवाब आया, पर उसे पढ़ा नहीं जा सका। फिर से कोशिश कीजिए।",
+      fail_audio: "ये ऑडियो फ़ाइल खुल नहीं पाई। कोई दूसरी फ़ाइल चुनिए।",
+      fail_network: "इंटरनेट नहीं मिला। कनेक्शन देखकर फिर कोशिश कीजिए।",
+      fail_no_meds_audio: "इसमें किसी दवाई का नाम नहीं मिला।",
+      fail_no_meds_photo: "इस फ़ोटो में किसी दवाई का नाम नहीं पढ़ा जा सका।",
+      fail_heard: "हमने ये सुना:",
+      fail_read: "हमने ये पढ़ा:",
+      fail_retry: "फिर से कोशिश",
+      fail_record_again: "फिर से रिकॉर्ड करें",
+      fail_retake: "फ़ोटो फिर से लें",
+      fail_sample: "सैंपल चलाइए",
+      fail_home: "होम",
       proc_steps_photo: ["पर्ची पढ़ रहे हैं", "डॉक्टर की लिखावट समझ रहे हैं", "दवाई के नाम जाँच रहे हैं"],
       say_reading_parchi: "पर्ची पढ़ रहे हैं, एक सेकंड।",
       say_parchi_said: "पर्ची में लिखा है:",
@@ -141,6 +159,7 @@
       say_pick_med: "पहले दवाई का नाम चुनिए।",
       say_key: "अभी ये सुविधा चालू नहीं है, key सेट नहीं है।",
       say_no_visits: "अभी कोई विज़िट सेव नहीं है। पहले डॉक्टर की बात रिकॉर्ड कीजिए।",
+      say_yesno_tap: "समझ नहीं आया। नीचे हाँ या ना दबाइए।",
       say_med_check: (opts) => `एक दवाई का नाम साफ़ नहीं सुना। क्या ये ${opts} थी?`,
       // labels
       avoid: "ये नहीं करना",
@@ -237,6 +256,24 @@
       add_audio_sub: "WhatsApp or an old recording",
       from_photo: "Read from photo",
       read_in: (s) => `ready in ${s} s`,
+      listening: "Listening, go ahead",
+      say_med_unsure: "I did not hear one medicine name clearly. I will ask about it now.",
+      say_pick_numbered: (opts) => `Which medicine was it? ${opts.map((o, i) => `${["First", "Second", "Third"][i]}: ${o}`).join(". ")}. Say first, second, or “don't know”.`,
+      say_pick_tap: "I did not catch that. Please tap the right name on the screen.",
+      fail_timeout: "No answer came within 12 seconds. Please try again.",
+      fail_busy: "The reading service is busy right now. Please try again in a moment.",
+      fail_bad: "An answer came back, but it could not be read. Please try again.",
+      fail_audio: "This audio file could not be opened. Please choose another file.",
+      fail_network: "No internet connection. Check it and try again.",
+      fail_no_meds_audio: "No medicine name was found in this.",
+      fail_no_meds_photo: "No medicine name could be read in this photo.",
+      fail_heard: "What we heard:",
+      fail_read: "What we read:",
+      fail_retry: "Try again",
+      fail_record_again: "Record again",
+      fail_retake: "Take the photo again",
+      fail_sample: "Use the sample",
+      fail_home: "Home",
       proc_steps_photo: ["Reading the prescription", "Understanding the handwriting", "Checking medicine names"],
       say_reading_parchi: "Reading the prescription, one second.",
       say_parchi_said: "The prescription says:",
@@ -296,6 +333,7 @@
       say_pick_med: "First choose the medicine name.",
       say_key: "This feature is not on yet. The key is not set.",
       say_no_visits: "No visit is saved yet. First record the doctor.",
+      say_yesno_tap: "I did not catch that. Please tap Yes or No below.",
       say_med_check: (opts) => `I did not hear one medicine name clearly. Was it ${opts}?`,
       avoid: "Avoid",
       tests: "Tests to do",
@@ -506,25 +544,45 @@
   // ---------- yes / no by voice ----------
   const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
   let activeRec = null;
-  function listenYesNo() {
+  // One short listen: returns what was heard (all alternatives, lower case), or "".
+  function listenOnce(ms = 7000) {
     return new Promise((resolve) => {
-      if (!SR) return resolve(null);
+      if (!SR) return resolve("");
       const r = new SR();
       activeRec = r;
       r.lang = lang === "hi" ? "hi-IN" : "en-IN";
       r.interimResults = false; r.maxAlternatives = 3;
-      let result = null;
-      r.onresult = (e) => {
-        const said = Array.from(e.results[0]).map((a) => a.transcript.toLowerCase()).join(" ");
-        const NO = /(नहीं|नही|ना\b|गलत|\bna\b|\bnahi|\bnahin|galat|\bno\b|wrong)/;
-        const YES = /(हाँ|हां|\bहा\b|जी|सही|ठीक|\bhaan?\b|\bha\b|\bji\b|sahi|theek|thik|\byes\b|\bok|correct)/;
-        if (NO.test(said)) result = "no"; else if (YES.test(said)) result = "yes";
-      };
+      let said = "";
+      r.onresult = (e) => { said = Array.from(e.results[0]).map((a) => a.transcript.toLowerCase()).join(" | "); };
       r.onerror = () => {};
-      r.onend = () => { activeRec = null; resolve(result); };
-      try { r.start(); } catch { resolve(null); }
-      setTimeout(() => { try { r.stop(); } catch { /* */ } }, 7000);
+      r.onend = () => { activeRec = null; resolve(said); };
+      try { r.start(); } catch { resolve(""); }
+      setTimeout(() => { try { r.stop(); } catch { /* */ } }, ms);
     });
+  }
+  async function listenYesNo() {
+    const said = await listenOnce();
+    const NO = /(नहीं|नही|ना\b|गलत|\bna\b|\bnahi|\bnahin|galat|\bno\b|wrong)/;
+    const YES = /(हाँ|हां|\bहा\b|जी|सही|ठीक|\bhaan?\b|\bha\b|\bji\b|sahi|theek|thik|\byes\b|\bok|correct)/;
+    if (DONT_KNOW.test(said)) return null;  // "pata nahi" is not a "nahi"
+    return NO.test(said) ? "no" : YES.test(said) ? "yes" : null;
+  }
+  // "Kya ye dawai thi?" answered by voice: "pehla" / "doosra" / the name itself / "pata nahi".
+  const ORDINALS = [
+    /(पहला|पहली|पहले|\bpehla|\bpahla|\bpehli|\bfirst|\bone\b|\bek\b|एक|^\s*1\b)/,
+    /(दूसरा|दूसरी|\bdoosra|\bdusra|\bdoosri|\bsecond|\btwo\b|\bdo\b|दो|^\s*2\b)/,
+    /(तीसरा|तीसरी|\bteesra|\btisra|\bthird|\bthree\b|\bteen\b|तीन|^\s*3\b)/,
+  ];
+  const DONT_KNOW = /(पता नहीं|पता नही|नहीं पता|नही पता|मालूम नहीं|नहीं मालूम|\bpata nahi|\bpata nahin|\bnahi pata|\bnahin pata|\bmaloom nahi|don'?t know|not sure|डॉक्टर से)/;
+  function pickFromSpeech(said, options) {
+    if (!said) return null;
+    if (DONT_KNOW.test(said)) return "__unknown";
+    const norm = (x) => x.toLowerCase().replace(/[^a-z0-9]/g, "");
+    const flat = norm(said);
+    const byName = options.find((o) => norm(o).length >= 5 && flat.includes(norm(o).slice(0, 6)));
+    if (byName) return byName;
+    const i = ORDINALS.findIndex((rx) => rx.test(said));
+    return i >= 0 && options[i] ? options[i] : null;
   }
   function stopListening() { if (activeRec) { try { activeRec.abort(); } catch { /* */ } activeRec = null; } }
 
@@ -532,25 +590,35 @@
   async function api(path, form) {
     const t0 = performance.now();
     const sample = demoSample; demoSample = null;  // a saved answer may stand in for this request only
+    if (sample && savedNow) {
+      savedNow = false;
+      const saved = await savedDemoAnswer(sample, "saved run, live service failed just before");
+      if (saved) return saved;
+    }
+    savedNow = false;
     let r, data = {};
-    // A sample on stage never waits more than SAMPLE_WAIT_MS: if Google is slow, the saved answer shows.
-    const ctl = sample ? new AbortController() : null;
-    const slow = ctl ? setTimeout(() => ctl.abort(), SAMPLE_WAIT_MS) : 0;
+    // Every request ends within REQUEST_WAIT_MS: the server gives the model 12 s, this adds upload time.
+    // A sample then shows its saved run; anything else shows a plain sentence and a retry button.
+    const ctl = new AbortController();
+    const slow = setTimeout(() => ctl.abort(), REQUEST_WAIT_MS);
     try {
-      r = await fetch(path, { method: "POST", body: form, signal: ctl ? ctl.signal : undefined });
+      r = await fetch(path, { method: "POST", body: form, signal: ctl.signal });
       try { data = await r.json(); } catch { /* */ }
       clearTimeout(slow);
     } catch (e) {
       clearTimeout(slow);
       const saved = await savedDemoAnswer(sample);
       if (saved) return saved;
-      logRun(path, null, performance.now() - t0, "network"); throw e;
+      const code = e && e.name === "AbortError" ? "timeout" : "network";
+      logRun(path, null, performance.now() - t0, code);
+      const err = new Error(code); err.code = code; throw err;
     }
     if (!r.ok) {
       const saved = data.error !== "key_not_set" ? await savedDemoAnswer(sample) : null;
       if (saved) return saved;
-      logRun(path, null, performance.now() - t0, data.error || "http_" + r.status);
-      const e = new Error(data.message || "error"); e.code = data.error || "http_" + r.status; throw e;
+      logRun(path, data, performance.now() - t0, data.error || "http_" + r.status);
+      const e = new Error(data.message || "error"); e.code = data.error || "http_" + r.status;
+      e.rawText = data.raw_text || ""; throw e;
     }
     logRun(path, data, performance.now() - t0);
     return data;
@@ -585,29 +653,69 @@
   // "Under the hood" shows the latest request only: what ran, which model, how long, and what the
   // name check did. Latency comes from the server's own timing (meta.ms), the same number the app
   // shows on the parchi, so the page never has two different figures.
-  function nameCheck(path, d) {
+  // Each line is what our own code did on this run, with its numbers.
+  const PAT = (tm) => (tm || []).includes("when_needed") ? "SOS"
+    : ["morning", "afternoon", "night"].map((x) => ((tm || []).includes(x) ? "1" : "0")).join("\u2011");
+  const short = (m) => String(m || "").replace(/^gemini-/, "");
+  function chainText(d, error) {
+    const c = (d && d.meta && d.meta.chain) || (d && d.chain) || [];
+    if (!c.length) return (d && d.meta && d.meta.model) ? short(d.meta.model) : "—";
+    const steps = c.map((x) => `${short(x.model)}${x.key > 1 ? ` (key ${x.key})` : ""} ${x.result === "ok" ? "✓" : x.result} ${(x.ms / 1000).toFixed(1)} s`);
+    const budget = (d.meta && d.meta.budget_s) || 12;
+    return `${steps.join(" → ")}   (one ${budget} s budget for 4 models; past it: retry, or the saved run for samples)`;
+  }
+  function namesText(path, d) {
     if (path !== "/api/visit" && path !== "/api/visit-photo" && path !== "/api/correct") return runSummary(path, d);
     const meds = d.medicines || [];
-    if (!meds.length) return "no medicines heard";
-    const out = meds.map((m) => {
-      if (m.needs_check) return `${m.heard_name || m.name} ? → patient asked`;
-      if (normName(m.heard_name) && normName(m.heard_name) !== normName(m.name)) return `${m.name} ✓ matched`; // same spelling as the parchi
-      return `${m.name} ✓`;
+    if (!meds.length) return "no medicine names found";
+    const known = (d.meta && d.meta.names_known) || 207;
+    return `${known} known · ` + meds.map((m) => {
+      const k = m.match || {};
+      if (m.needs_check) return `${m.heard_name || m.name} ? (${k.why || "unsure"})`;
+      if (k.how === "corrected") return `${m.name} ✓ corrected ${k.score} from “${m.heard_name}”`;
+      return `${m.name} ✓ ${k.how === "exact" ? "exact" : ""}`.trim();
+    }).join("  ·  ");
+  }
+  function doseText(d) {
+    const meds = (d && d.medicines) || [];
+    const lines = meds.filter((m) => m.dose_check).map((m) => {
+      const c = m.dose_check, food = FOOD.en[c.food] ? `, ${FOOD.en[c.food].toLowerCase()}` : "";
+      return c.from ? `${m.name}: “${c.from}” → ${PAT(c.timing)}${food} (${c.result})` : `${m.name}: no timing words (${c.result})`;
     });
-    if (d.audio_quality === "noisy") out.push("noisy audio: every name asked");
-    return out.join("  ·  ");
+    return lines.join("  ·  ") || "—";
+  }
+  function confirmText(d) {
+    const meds = (d && d.medicines) || [];
+    const ask = meds.filter((m) => m.needs_check);
+    if (!meds.length) return "—";
+    if (!ask.length) return "nothing: every name was heard in the transcript and matched";
+    return ask.map((m) => `“Kya ye dawai thi? ${m.options.map((o, i) => `${i + 1}) ${o}`).join(" ")}” because ${(m.match && m.match.why) || "unsure"}`).join("  ·  ");
   }
   function logRun(path, data, wallMs, error, label) {
     const box = $("evidence"); if (!box) return;
     const ms = (data && data.meta && data.meta.ms) || wallMs;
-    const set = (id, txt) => { $(id).textContent = txt; };
+    const set = (id, txt) => { const el = $(id); el.textContent = txt || "—"; el.parentElement.classList.toggle("hidden", !txt || txt === "—"); };
+    const snr = data && data.meta && data.meta.speech_to_noise_db;
     set("ev-what", (RUN_LABEL[path] || path) + (label ? ` · ${label}` : ""));
-    set("ev-model", (data && data.meta && data.meta.model) || "—");
-    set("ev-ms", error ? "failed" : `${(ms / 1000).toFixed(1)} s`);
-    set("ev-names", error ? String(error) : nameCheck(path, data));
+    const ERR_TEXT = { timeout: "no answer inside the budget → retry button shown", network: "no connection → retry button shown",
+      audio_unreadable: "ffmpeg could not open the file → no model call", bad_response: "answer was not valid JSON → retry button shown",
+      model_busy: "every model busy → retry button shown" };
+    set("ev-chain", error ? `${chainText(data, true) === "—" ? "" : chainText(data, true) + "  →  "}${ERR_TEXT[error] || error}` : chainText(data));
+    const skipped = !error && /^not called/.test((data && data.meta && data.meta.model) || "");
+    set("ev-ms", skipped ? "" : error ? `failed after ${(wallMs / 1000).toFixed(1)} s` : `${(ms / 1000).toFixed(1)} s`);
+    set("ev-noise", snr == null ? "" : snr < 5 ? `${snr} dB: no speech found, so the model was not called`
+      : `speech ${snr} dB above background (${snr < 12 ? "noisy: every name is asked" : "clear"})`);
+    set("ev-names", error || skipped ? "" : namesText(path, data));
+    set("ev-dose", error ? "" : doseText(data));
+    set("ev-confirm", error ? "" : confirmText(data));
     box.classList.toggle("err", !!error);
     // micro-motion: the lines type in one after another
     box.classList.remove("typing"); void box.offsetWidth; box.classList.add("typing");
+  }
+  // After the patient answers "Kya ye dawai thi?", the trace shows what they said and what it chose.
+  function traceAnswer(said, choice) {
+    const el = $("ev-confirm"); if (!el) return;
+    el.textContent += `  →  patient said “${said || "(tap)"}” → ${choice === "__unknown" ? "ask the doctor" : choice}`;
   }
 
   async function fileFrom(url, name, type) {
@@ -617,9 +725,9 @@
 
   // Stage safety net: while a sample demo runs, if the live request fails (no internet, Google
   // busy, quota used up) show the real answer saved earlier for that same sample, clearly marked.
-  let demoSample = null;
-  const SAMPLE_WAIT_MS = 20000;
-  async function savedDemoAnswer(sample) {
+  let demoSample = null, savedNow = false;
+  const REQUEST_WAIT_MS = 14000;
+  async function savedDemoAnswer(sample, why = "saved run") {
     if (!sample) return null;
     try {
       const r = await fetch(`/static/demo/fallback-${sample}.json`);
@@ -627,8 +735,8 @@
       const d = await r.json();
       if (d.medicines) { d.id = "demo" + Date.now(); d.date = todayISO(); d.confirmed = false; }
       const ran = d.meta || {};
-      d.meta = { model: `${ran.model || "?"} (saved answer: live request failed or took over 20 s)`, ms: ran.ms || 0 };
-      logRun({ photo: "/api/visit-photo", audio: "/api/visit", strip: "/api/scan", ask: "/api/ask" }[sample], d, 0, null, "saved run");
+      d.meta = { ...ran, model: `${ran.model || "?"} (saved answer: live request failed or took over 14 s)`, ms: ran.ms || 0 };
+      logRun({ photo: "/api/visit-photo", audio: "/api/visit", strip: "/api/scan", ask: "/api/ask" }[sample], d, 0, null, why);
       return d;
     } catch { return null; }
   }
@@ -661,6 +769,7 @@
     // On a laptop the app lives inside the phone frame: scroll only the phone, never the page.
     scrollAppTop();
     if (id === "screen-processing") {
+      $("screen-processing").classList.remove("failed"); $("proc-fail").classList.add("hidden");
       $("proc-photo-wrap").classList.add("hidden"); $("proc-writing").classList.remove("hidden");
       startProcSteps();
     } else stopProcSteps();
@@ -715,6 +824,32 @@
     if (r.top > window.innerHeight * 0.5 || r.bottom < 120) dev.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
+  // ---------- failures: one plain sentence (spoken too), what was heard or read, and a way on ----------
+  const FAIL_KEY = { timeout: "fail_timeout", model_busy: "fail_busy", bad_response: "fail_bad",
+    audio_unreadable: "fail_audio", network: "fail_network", empty_audio: "say_empty" };
+  const failText = (e) => t(FAIL_KEY[e && e.code] || "fail_busy");
+  function showFail(boxId, { msg, heard = "", heardLabel = "", retry = null, redo = null, redoLabel = "", sample = null, home = true }) {
+    const box = $(boxId);
+    box.innerHTML = `<p class="fail-msg">${ic("alert")}<span>${esc(msg)}</span></p>
+      ${heard ? `<p class="fail-label">${esc(heardLabel)}</p><blockquote class="fail-heard">${esc(heard)}</blockquote>` : ""}
+      <div class="fail-actions">
+        ${retry ? `<button class="btn btn-ask" data-fail="retry">${esc(t("fail_retry"))}</button>` : ""}
+        ${redo ? `<button class="btn ${retry ? "btn-ink" : "btn-ask"}" data-fail="redo">${esc(redoLabel || t("fail_retry"))}</button>` : ""}
+        ${sample ? `<button class="btn btn-ink" data-fail="sample">${esc(t("fail_sample"))}</button>` : ""}
+        ${home ? `<button class="btn btn-ink" data-fail="home">${esc(t("fail_home"))}</button>` : ""}
+      </div>`;
+    box.classList.remove("hidden");
+    const on = (k, fn) => { const b = box.querySelector(`[data-fail="${k}"]`); if (b) b.addEventListener("click", () => { box.classList.add("hidden"); fn(); }); };
+    // The live service just failed, so the sample goes straight to its saved run (no second wait).
+    on("retry", retry); on("redo", redo); on("sample", () => { savedNow = true; runDemo(sample); }); on("home", goHome);
+    speak(msg);
+  }
+  function procFail(opts) {
+    stopProcSteps();
+    $("screen-processing").classList.add("failed");
+    showFail("proc-fail", opts);
+  }
+
   function showError(msg) {
     const b = $("error-banner"); b.textContent = msg; b.classList.remove("hidden");
     setTimeout(() => b.classList.add("hidden"), 7000);
@@ -758,7 +893,7 @@
 
   function medSpoken(m) {
     const parts = [m.name];
-    if (realDose(m.dose)) parts.push(m.dose);
+    if (showDose(m.dose, m.name)) parts.push(m.dose);
     const tm = (m.timing || []).map((x) => TIMING[lang][x]).filter(Boolean);
     if (tm.length) parts.push(tm.join(lang === "hi" ? " और " : " and "));
     if (FOOD[lang][m.food]) parts.push(FOOD[lang][m.food]);
@@ -771,14 +906,15 @@
   function visitSpoken(v, withConfirm) {
     const out = [t(v.source === "photo" ? "say_parchi_said" : "say_doctor_said")];
     (v.medicines || []).forEach((m) => {
-      if (m.needs_check) out.push(t("say_med_check")(m.options.join(lang === "hi" ? " या " : " or ")));
+      if (m.needs_check) out.push(withConfirm && SR ? t("say_med_unsure") : t("say_med_check")(m.options.join(lang === "hi" ? " या " : " or ")));
       else out.push(medSpoken(m));
     });
     out.push(listSpoken(t("avoid"), v.avoid_hi));
     out.push(listSpoken(t("tests"), v.tests_hi));
     out.push(listSpoken(t("other"), v.other_advice_hi));
     if (v.next_visit_hi) out.push(`${t("next_visit")}: ${v.next_visit_hi}.`);
-    if (withConfirm) out.push(t("say_confirm"));
+    // With an unsure name the yes/no question comes after it is picked (see askPicksByVoice).
+    if (withConfirm && !(SR && (v.medicines || []).some((m) => m.needs_check))) out.push(t("say_confirm"));
     return out.filter(Boolean).join(" ");
   }
 
@@ -1197,7 +1333,7 @@
   }
 
   function resetScanView() {
-    $("scan-result").classList.add("hidden"); $("scan-result").innerHTML = "";
+    $("scan-result").classList.add("hidden"); $("scan-result").innerHTML = ""; $("scan-fail").classList.add("hidden");
     $("scan-photo").classList.add("hidden"); $("scan-video").classList.remove("hidden");
     $("viewfinder").classList.remove("scanning", "frozen");
     $("vf-msg").classList.add("hidden");
@@ -1252,7 +1388,7 @@
     $("viewfinder").classList.add("scanning", "frozen");
     $("vf-msg").textContent = t("scan_looking"); $("vf-msg").classList.remove("hidden");
     $("btn-shutter").classList.add("hidden");
-    $("scan-result").classList.add("hidden");
+    $("scan-result").classList.add("hidden"); $("scan-fail").classList.add("hidden");
 
     const fd = new FormData();
     fd.append("names", JSON.stringify(scanNames()));
@@ -1261,8 +1397,10 @@
       const r = await api("/api/scan", fd);
       showScanResult(r);
     } catch (e) {
-      handleApiError(e);
-      resetScanView(); startScanCamera();
+      $("vf-msg").classList.add("hidden"); $("viewfinder").classList.remove("scanning");
+      if (e.code === "key_not_set") { handleApiError(e); resetScanView(); startScanCamera(); }
+      else showFail("scan-fail", { msg: failText(e), retry: () => { scanBusy = false; sendScan(blob); }, sample: "strip",
+        redo: () => { resetScanView(); startScanCamera(); }, redoLabel: t("fail_retake") });
     } finally {
       scanBusy = false;
       $("viewfinder").classList.remove("scanning");
@@ -1428,8 +1566,9 @@
     $("saved-actions").classList.toggle("hidden", mode !== "saved");
   }
 
-  function pickMedicine(i, choice) {
+  function pickMedicine(i, choice, said = "") {
     const m = current.medicines[i];
+    traceAnswer(said, choice);
     if (choice !== "__unknown") m.name = choice;
     else m.name = (m.heard_name || m.name) + (lang === "hi" ? " (डॉक्टर से पूछें)" : " (ask doctor)");
     m.needs_check = false;
@@ -1454,13 +1593,49 @@
     }
   }
 
+  const stillConfirming = () => mode === "confirm" && !$("screen-summary").classList.contains("hidden");
+  // Names we were not sure of are asked one by one, by voice; tapping a name still works any time.
+  async function askPicksByVoice() {
+    let asked = false;
+    const v = current;
+    const here = () => stillConfirming() && current === v;  // the patient may leave or open another parchi
+    for (let guard = 0; guard < 6; guard++) {
+      if (!here()) return false;
+      const i = v.medicines.findIndex((m) => m.needs_check);
+      if (i < 0) break;
+      const opts = (v.medicines[i].options || []).slice(0, 3);
+      asked = true;
+      await speak(t("say_pick_numbered")(opts));
+      if (!here()) return false;
+      if (!v.medicines[i].needs_check) continue;  // tapped while we spoke
+      $("yesno-text").textContent = t("listening");
+      $("yesno-listening").classList.remove("hidden");
+      const said = await listenOnce();
+      $("yesno-listening").classList.add("hidden");
+      if (!here()) return false;
+      if (!v.medicines[i].needs_check) continue;
+      const choice = pickFromSpeech(said, opts);
+      if (!choice) { await speak(t("say_pick_tap")); return false; }
+      pickMedicine(i, choice, said.split(" | ")[0]);
+    }
+    if (asked && here()) await speak(t("say_confirm"));
+    return here();
+  }
+
   async function askYesNo() {
     if (mode !== "confirm" || !SR) return;
+    if (!(await askPicksByVoice())) return;
+    $("yesno-text").textContent = t("listening_yesno");
     $("yesno-listening").classList.remove("hidden");
     const ans = await listenYesNo();
     $("yesno-listening").classList.add("hidden");
     if (mode !== "confirm" || $("screen-summary").classList.contains("hidden")) return;
     if (ans === "yes") onYes(); else if (ans === "no") onNo();
+    else {
+      $("yesno-text").textContent = t("say_yesno_tap");
+      $("yesno-listening").classList.remove("hidden");
+      await speak(t("say_yesno_tap"));
+    }
   }
 
   async function onYes() {
@@ -1498,22 +1673,39 @@
       res = await record({ vad: false, waveEl: $("rec-wave"), timerEl: $("rec-timer"), onStart: startLiveCaptions });
     } catch { stopLiveCaptions(); showError(t("mic_denied")); return goHome(); }
     stopLiveCaptions();
-    if (!res.heardSpeech || res.ms < 1500) { await speak(t("say_empty")); return goHome(); }
+    if (!res.heardSpeech || res.ms < 1500) {
+      show("screen-processing");
+      logRun("/api/visit", { meta: { model: "not called: the mic level meter heard no speech", ms: 0 } }, 0, null, "nothing sent");
+      return procFail({ msg: t("say_empty"), redo: startDoctorRecording, redoLabel: t("fail_record_again"), sample: "audio" });
+    }
     show("screen-processing"); speak(t("say_processing"));
     const fd = new FormData(); fd.append("audio", res.blob, "visit.webm");
-    await createVisit("/api/visit", fd, "say_empty");
+    await createVisit("/api/visit", fd, "audio", startDoctorRecording);
   }
 
   // Send audio or a photo, then show the new parchi for the patient to confirm.
-  async function createVisit(path, fd, emptyKey) {
+  // Every outcome is a visible end state: the parchi, or a plain failure with what was heard or read.
+  async function createVisit(path, fd, sample, redo = null) {
+    const photo = path === "/api/visit-photo";
+    const again = () => {
+      show("screen-processing");
+      if (photo) { $("proc-photo-wrap").classList.remove("hidden"); $("proc-writing").classList.add("hidden"); }
+      speak(t("say_processing")); createVisit(path, fd, sample, redo);
+    };
     try {
       const v = await api(path, fd);
-      if (v.audio_quality === "empty" || (!v.medicines.length && !v.avoid_hi.length && !v.next_visit_hi && !v.tests_hi.length)) {
-        await speak(t(emptyKey)); return goHome();
+      if (v.audio_quality === "empty" || (!v.medicines.length && !v.avoid_hi.length && !v.next_visit_hi && !v.tests_hi.length && !v.other_advice_hi.length)) {
+        return procFail({ msg: t(photo ? "fail_no_meds_photo" : (v.transcript ? "fail_no_meds_audio" : "say_empty")),
+          heard: v.transcript, heardLabel: t(photo ? "fail_read" : "fail_heard"),
+          redo, redoLabel: redo ? t("fail_record_again") : "", sample });
       }
       visits.push(v); saveVisits();
       openVisit(v, "confirm");
-    } catch (e) { handleApiError(e); goHome(); }
+    } catch (e) {
+      if (e.code === "key_not_set") { handleApiError(e); return goHome(); }
+      procFail({ msg: failText(e), heard: e.rawText, heardLabel: t("fail_read"),
+        retry: e.code === "audio_unreadable" ? null : again, sample });
+    }
   }
 
   // A WhatsApp voice note from the doctor, or a recording made earlier.
@@ -1523,7 +1715,7 @@
     if (file.size > 15 * 1024 * 1024) { showError(t("file_too_big")); speak(t("file_too_big")); return; }
     show("screen-processing"); speak(t("say_processing"));
     const fd = new FormData(); fd.append("audio", file, file.name || "voice-note");
-    await createVisit("/api/visit", fd, "say_empty");
+    await createVisit("/api/visit", fd, "audio");
   }
 
   // A photo of the paper prescription: shown being "read" while the model works.
@@ -1538,7 +1730,7 @@
     startProcSteps(t("proc_steps_photo"));
     speak(t("say_reading_parchi"));
     const fd = new FormData(); fd.append("image", blob, "prescription.jpg");
-    await createVisit("/api/visit-photo", fd, "say_not_parchi");
+    await createVisit("/api/visit-photo", fd, "photo");
   }
 
   // Phone photos can be 5-10 MB; scale to ~1600 px so upload is quick and handwriting stays readable.
@@ -1622,7 +1814,7 @@
 
   async function askByVoice() {
     if (askBusy) { if (record.stop) record.stop(); return; }
-    if (!visits.length) { await speak(t("say_no_visits")); return; }
+    if (!visits.length) { $("ask-status").textContent = t("say_no_visits"); await speak(t("say_no_visits")); return; }
     if (!(await needKey())) return;
     stopSpeaking();
     askBusy = true;
@@ -1634,13 +1826,17 @@
     $("btn-ask-mic").classList.remove("on"); $("ask-mic-icon").innerHTML = '<use href="#i-mic"/>';
     askBusy = false;
     if (!res) { $("ask-status").textContent = ""; return; }
-    if (!res.heardSpeech) { $("ask-status").textContent = ""; await speak(t("say_empty")); return; }
+    if (!res.heardSpeech) {
+      logRun("/api/ask", { meta: { model: "not called: the mic level meter heard no speech", ms: 0 } }, 0, null, "nothing sent");
+      $("ask-status").textContent = t("say_empty"); await speak(t("say_empty")); return;
+    }
     await sendQuestion({ audio: res.blob });
   }
 
   async function sendQuestion({ audio = null, text = null }) {
-    if (!visits.length) { await speak(t("say_no_visits")); return; }
+    if (!visits.length) { $("ask-status").textContent = t("say_no_visits"); await speak(t("say_no_visits")); return; }
     if (!(await needKey())) return;
+    $("ask-fail").classList.add("hidden");
     $("ask-status").textContent = t("ask_thinking");
     speak(t("say_processing"));
     const fd = new FormData();
@@ -1652,7 +1848,11 @@
       const r = await api("/api/ask", fd);
       $("ask-status").textContent = "";
       showAnswer(r, text);
-    } catch (e) { $("ask-status").textContent = ""; handleApiError(e); }
+    } catch (e) {
+      $("ask-status").textContent = "";
+      if (e.code === "key_not_set") return handleApiError(e);
+      showFail("ask-fail", { msg: failText(e), retry: () => sendQuestion({ audio, text }), sample: "ask", home: false });
+    }
   }
 
   async function showAnswer(r, typed) {
@@ -1672,6 +1872,10 @@
     } else if (r.status === "emergency") {
       say = r.answer || tl("say_emergency"); label = tl("label_emergency"); box.classList.add("emergency");
       try { navigator.vibrate && navigator.vibrate([200, 100, 200]); } catch { /* */ }
+    } else if (r.no_speech) {
+      // Measured in code: the recording had no speech, so nothing was sent to the model.
+      $("ask-question").textContent = "";
+      say = tl("say_empty"); box.classList.add("not-found");
     } else if (r.status === "unclear") {
       say = tl("say_unclear"); $("clarify-box").classList.remove("hidden"); box.classList.add("not-found");
     } else {
@@ -1691,7 +1895,7 @@
     else {
       // Technical details go to the console, not to an elderly user's screen.
       if (e.message) console.warn("API error:", e.message);
-      showError(t("server_error")); speak(t("server_error"));
+      showError(failText(e)); speak(failText(e));
     }
   }
 
@@ -1700,7 +1904,7 @@
     const lines = [`${t("share_head")} – ${prettyDate(v.date)}`, "", `💊 ${t("medicines")}:`];
     v.medicines.forEach((m) => {
       const tm = (m.timing || []).map((x) => TIMING[lang][x]).join(", ");
-      lines.push(`• ${m.name}${realDose(m.dose) ? " " + m.dose : ""} – ${[tm, FOOD[lang][m.food], durationText(m)].filter(Boolean).join(", ")}`);
+      lines.push(`• ${m.name}${showDose(m.dose, m.name) ? " " + m.dose : ""} – ${[tm, FOOD[lang][m.food], durationText(m)].filter(Boolean).join(", ")}`);
     });
     if (v.avoid_hi.length) lines.push("", `🚫 ${t("avoid")}: ${v.avoid_hi.join(", ")}`);
     if (v.tests_hi.length) lines.push(`🧪 ${t("tests")}: ${v.tests_hi.join(", ")}`);

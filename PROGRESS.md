@@ -48,3 +48,32 @@ Stack: FastAPI in Docker serving a plain HTML, CSS and JS page (no build step, n
 Screenshots: `~/Downloads/dnkb-step3-screens/` (first paint and full page at each width), `~/Downloads/dnkb-step4-screens/` (hero at 1280 and 390, full page at 390).
 
 Not checked (skipped on purpose for now): a real iPhone and Firefox.
+
+## 13 Dec: off-script reliability, visible build depth, voice pick
+
+- **12 s budget on every model call.** One deadline across all models and keys (8 s per try at most). Past it, the app shows one sentence and a retry button. Samples go to their saved run. ffmpeg has a 10 s cap. Every request in the browser aborts at 14 s.
+- **Honest failures.** Failures show a plain panel, never a spinner or a raw error. Cases: timeout, no internet, model busy, bad answer, unreadable file, no speech, and no medicine found (with what was heard or read). Buttons: retry, record again, sample, home.
+- **No speech, no model call.** Silence or steady hiss measures under 5 dB, so nothing is sent. A model given silence once made up a question.
+- **Dose parser (`app/dose.py`).** Reads 1-0-1, ½-0-½, OD/BD/TDS/HS/SOS, subah/dopahar/raat, "bukhar ho to", and khali pet / khane ke baad. It works on the stretch of the transcript that belongs to each medicine. It checks the model's timing and fills in gaps. An explicit 1-0-1 pattern always wins.
+- **Strength said in words** ("Metformin paanch sau", "Ecosprin seventy five") is kept as 500 / 75.
+- **No brand list for voice.** Given the list, the model swapped brands with the same salt: "Crocin 650" → "Dolo 650" (3 of 5 runs), "Tazloc 40" → "Telma 40". Now it writes what it hears, and our matcher (208 names) corrects the spelling or asks. Photos still get the list.
+- **Pick by voice.** "Kya ye dawai thi? 1) … 2) … 3) …" is spoken. The patient answers "pehli", "doosri", the name, or "pata nahi". "Pata nahi" / "nahi pata" is never taken as a "nahi" for yes/no.
+- **Under the hood** shows the latest run: the model chain with times, noise in dB, each name (exact / corrected with score / asked and why), each dose (source words → 1-0-1), what was asked and what the patient said.
+
+### Tested with new input (local Docker, live Gemini, muted headless Chrome)
+
+| Input | Result |
+|---|---|
+| My own Hindi doctor recording, 23 s, 4 medicines, through Chrome's mic (fake capture device) | Parchi 3.7 s after stop: Amlodipine 5, Metformin 500, Pantop 40, Crocin 650 (SOS), sugar test, 2 हफ्ते बाद |
+| Same with heavy pink noise | 3.1 s, 12 dB. Noise turned Pantop into Pantocid, and an unclear name was asked |
+| Second recording with a brand not in the list (Tazloc 40) | Asked "1) Tazloc 40 2) Betaloc 40 3) Stamlo 40". Voice answers "pehli", "pata nahi" and a mumble each did the right thing |
+| Advice only, no medicine | Parchi with the advice only |
+| 4 s of silence (upload and mic) | "कुछ सुनाई नहीं दिया" in 0.2 s, model not called |
+| Random bytes named .ogg | "ये ऑडियो फ़ाइल खुल नहीं पाई" in 0.2 s |
+| Typed prescription with Azithral, Montair LC, Ascoril syrup TDS, Pantocid AC | All four right in 2.0 s, next visit 5 दिन |
+| Landscape photo as a prescription | "इस फ़ोटो में किसी दवाई का नाम नहीं पढ़ा जा सका" with the sample button, 1.2 s |
+| Landscape photo as a tablet strip | "नाम साफ़ नहीं दिखा…", 1.2 s |
+| Spoken questions (my recordings) through the mic | Answered from the parchi in 9.8 s, including recording time |
+| Typed: French capital, gibberish, chest pain, Dolo while on Ecosprin | Not my job / unclear → follow-up / 108 / general advice that warns about Ecosprin |
+| Model never answers (server pointed at a dead address) | Fail panel at 12.2 s for audio and for questions. Retry ends again at 12.2 s. Sample after a failure: saved parchi in 0.6 s |
+| Network blocked | "इंटरनेट नहीं मिला" right away; sample photo from the saved run in 0.6 s |

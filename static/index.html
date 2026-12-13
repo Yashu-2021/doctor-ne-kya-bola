@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Mukta:wght@400;600;800&family=Tiro+Devanagari+Hindi&display=swap" />
   <!-- Bump ?v= whenever style.css or app.js changes, so browsers don't use an old cached copy. -->
-  <link rel="stylesheet" href="/static/style.css?v=76" />
+  <link rel="stylesheet" href="/static/style.css?v=77" />
   <script>
     // Entrances are an enhancement: only hide-then-reveal when JS runs and motion is allowed.
     // If app.js never takes over within 3 s, show everything.
@@ -227,6 +227,7 @@
       </svg>
       <p class="hint big" data-t="processing"></p>
       <ol class="proc-steps" id="proc-steps"></ol>
+      <div class="fail-box hidden" id="proc-fail" role="alert"></div>
     </section>
 
     <!-- SUMMARY: the visit as a clean parchi -->
@@ -236,7 +237,7 @@
 
       <div id="confirm-box" class="confirm-box hidden">
         <p class="confirm-q" data-t="is_it_right"></p>
-        <p class="listen-note hidden" id="yesno-listening"><span class="live-dot"></span> <span data-t="listening_yesno"></span></p>
+        <p class="listen-note hidden" id="yesno-listening"><span class="live-dot"></span> <span id="yesno-text" data-t="listening_yesno"></span></p>
         <div class="row">
           <button class="btn btn-yes" id="btn-yes"><svg class="ic"><use href="#i-check"/></svg> <span data-t="yes"></span></button>
           <button class="btn btn-no" id="btn-no"><svg class="ic"><use href="#i-x"/></svg> <span data-t="no"></span></button>
@@ -284,6 +285,7 @@
       </label>
 
       <div id="scan-result" class="scan-result hidden"></div>
+      <div class="fail-box hidden" id="scan-fail" role="alert"></div>
     </section>
 
     <!-- ASK -->
@@ -294,6 +296,7 @@
         <svg class="ic" id="ask-mic-icon"><use href="#i-mic"/></svg>
       </button>
       <p class="hint" id="ask-status"></p>
+      <div class="fail-box hidden" id="ask-fail" role="alert"></div>
       <canvas class="wave" id="ask-wave" width="440" height="70" aria-hidden="true"></canvas>
 
       <div id="ask-result" class="answer hidden">
@@ -407,17 +410,22 @@
     <h2 class="hood-h">Under the hood <span class="live-pill"><span class="live-dot"></span> live</span></h2>
     <ol class="pipe">
       <li><b>audio</b><span>ffmpeg → 16 kHz wav</span></li>
-      <li><b>noise</b><span>speech vs background, dB</span></li>
-      <li><b>model</b><span>Gemini, JSON schema, temp 0</span></li>
-      <li><b>names</b><span>matched to 207 Indian medicines</span></li>
+      <li><b>noise</b><span>speech vs background, in dB</span></li>
+      <li><b>model</b><span>Gemini, JSON schema, temp 0, 12 s budget</span></li>
+      <li><b>names</b><span>fuzzy match to <span id="names-known">208</span> Indian brands</span></li>
+      <li><b>dose</b><span>1-0-1 · BD · HS · subah/raat parsed</span></li>
       <li><b>heard</b><span>name must be in the transcript</span></li>
       <li><b>parchi</b><span>not sure → patient is asked</span></li>
     </ol>
+    <p class="built">Built here, not by the model: the noise meter, the name matcher, the dose parser, the transcript check, the ask-the-patient step and the 12 s fallback chain. The model gives the transcript and a first draft. For voice it gets no brand list, so every name fix comes from our matcher.</p>
     <dl class="evidence" id="evidence">
       <div><dt>request</dt><dd id="ev-what">—</dd></div>
-      <div><dt>model</dt><dd id="ev-model">—</dd></div>
+      <div><dt>chain</dt><dd id="ev-chain">—</dd></div>
       <div><dt>latency</dt><dd id="ev-ms">—</dd></div>
+      <div><dt>noise</dt><dd id="ev-noise">—</dd></div>
       <div><dt>names</dt><dd id="ev-names">—</dd></div>
+      <div><dt>dose</dt><dd id="ev-dose">—</dd></div>
+      <div><dt>asked</dt><dd id="ev-confirm">—</dd></div>
     </dl>
   </section>
   </div><!-- /stage -->
@@ -430,6 +438,6 @@
     <a href="https://github.com/Yashu-2021/doctor-ne-kya-bola" target="_blank" rel="noopener">Source on GitHub →</a>
   </footer>
 
-  <script src="/static/app.js?v=73"></script>
+  <script src="/static/app.js?v=82"></script>
 </body>
 </html>

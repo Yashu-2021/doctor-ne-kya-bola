@@ -13,7 +13,7 @@ import time
 
 import httpx
 
-API_BASE = "https://generativelanguage.googleapis.com/v1beta"
+API_BASE = os.getenv("GEMINI_API_BASE", "").strip() or "https://generativelanguage.googleapis.com/v1beta"
 log = logging.getLogger("gemini")
 
 
@@ -22,7 +22,24 @@ class KeyNotSet(Exception):
 
 
 class GeminiError(Exception):
-    pass
+    def __init__(self, msg: str, chain: list | None = None):
+        super().__init__(msg)
+        self.chain = chain or []
+
+
+class GeminiTimeout(GeminiError):
+    """No model answered inside the time budget."""
+
+
+class GeminiBadResponse(GeminiError):
+    """A model answered, but not with usable JSON."""
+
+
+# Hard limit for all model work on one request: every model and key in the chain shares it.
+# The browser adds ~2 s for upload and drawing, so a person always sees an end state within 15 s.
+MODEL_BUDGET_S = float(os.getenv("MODEL_BUDGET_S", "12"))
+# One try may use up to 8 s, so a slow model still leaves room for a backup inside the budget.
+PER_TRY_S = 8.0
 
 
 def api_keys() -> list[str]:
@@ -83,7 +100,7 @@ def to_wav(raw: bytes) -> bytes:
         proc = subprocess.run(
             ["ffmpeg", "-hide_banner", "-loglevel", "error", "-y", "-i", src,
              "-ac", "1", "-ar", "16000", dst],
-            capture_output=True, timeout=120,
+            capture_output=True, timeout=10,
         )
         if proc.returncode != 0:
             raise GeminiError("audio_convert_failed: " + proc.stderr.decode(errors="ignore")[:300])
@@ -136,7 +153,16 @@ async def generate_json(prompt: str, schema: dict, audio: bytes | None = None, t
         },
     }
     r = None
-    async with httpx.AsyncClient(timeout=30) as client:
+    model = ""
+    chain_log: list[dict] = []  # every attempt, shown in "Under the hood": model, key, result, ms
+    deadline = time.monotonic() + MODEL_BUDGET_S
+    out_of_time = False
+
+    def note(model_: str, ki: int, result: str, t0: float) -> None:
+        chain_log.append({"model": model_, "key": ki + 1, "result": result,
+                          "ms": round((time.monotonic() - t0) * 1000)})
+
+    async with httpx.AsyncClient() as client:
         chain = model_chain(accurate)
         # Every model on the first key, then every model on the next key, and so on.
         # Skip pairs whose quota ran out recently (but never skip all of them).
@@ -147,28 +173,38 @@ async def generate_json(prompt: str, schema: dict, audio: bytes | None = None, t
                 continue  # marked bad during this request (e.g. key rejected)
             url = f"{API_BASE}/models/{model}:generateContent"
             for attempt in range(TRIES_PER_MODEL):
+                left = deadline - time.monotonic()
+                if left < 1:
+                    out_of_time = True
+                    break
+                t0 = time.monotonic()
                 try:
-                    r = await client.post(url, json=body, headers={"x-goog-api-key": key})
+                    r = await client.post(url, json=body, headers={"x-goog-api-key": key},
+                                          timeout=httpx.Timeout(min(left, PER_TRY_S), connect=min(left, 5)))
                 except httpx.TimeoutException:
                     log.warning("gemini timeout on %s, moving to next model", model)
+                    note(model, ki, "timeout", t0)
                     r = None
                     break  # a hung model rarely recovers quickly; try the next one
                 except httpx.TransportError as e:  # connection reset / DNS / TLS hiccup
                     log.warning("gemini network error on %s (%s), retrying", model, type(e).__name__)
+                    note(model, ki, "network error", t0)
                     r = None
-                    await asyncio.sleep(1)
+                    await asyncio.sleep(min(1, max(0, deadline - time.monotonic() - 1)))
                     continue
+                note(model, ki, "ok" if r.status_code == 200 else f"http {r.status_code}", t0)
                 if r.status_code not in RETRYABLE:
                     break
                 if _quota_exhausted(r):
                     wait = QUOTA_COOLDOWN_S if "perday" in r.text.lower() else MINUTE_COOLDOWN_S
                     _cooldown[(ki, model)] = time.monotonic() + wait
+                    chain_log[-1]["result"] = "quota used up"
                     log.warning("gemini %s on key %d: quota hit, skipping it for %d s", model, ki + 1, wait)
                     break  # retrying this model won't help right now
                 log.warning("gemini %s busy (%d), try %d", model, r.status_code, attempt + 1)
                 if attempt + 1 < TRIES_PER_MODEL:
-                    await asyncio.sleep(1.5)
-            if r is not None and r.status_code == 200:
+                    await asyncio.sleep(min(1.5, max(0, deadline - time.monotonic() - 1)))
+            if out_of_time or (r is not None and r.status_code == 200):
                 break
             if r is not None and r.status_code in (400, 401, 403) and "api key" in r.text.lower():
                 log.warning("key %d rejected, trying the next key", ki + 1)
@@ -179,15 +215,29 @@ async def generate_json(prompt: str, schema: dict, audio: bytes | None = None, t
                 break  # a real error (bad request): backups won't help
             if r is not None:
                 log.warning("gemini %s failed (%d), trying next model", model, r.status_code)
+            if time.monotonic() > deadline - 1:
+                out_of_time = True
+                break
+    ok = r is not None and r.status_code == 200
+    if not ok and (out_of_time or time.monotonic() > deadline - 1 or (chain_log and chain_log[-1]["result"] == "timeout")):
+        raise GeminiTimeout("model_timeout", chain_log)
     if r is None:
-        raise GeminiError("gemini_unreachable")
+        raise GeminiError("gemini_unreachable", chain_log)
     if r.status_code != 200:
-        raise GeminiError(f"gemini_http_{r.status_code}: {r.text[:300]}")
+        raise GeminiError(f"gemini_http_{r.status_code}: {r.text[:300]}", chain_log)
     data = r.json()
     try:
-        out = json.loads(data["candidates"][0]["content"]["parts"][0]["text"])
-        if isinstance(out, dict):
-            out["_model"] = model  # which model in the chain actually answered
-        return out
-    except (KeyError, IndexError, json.JSONDecodeError) as e:
-        raise GeminiError(f"gemini_bad_response: {e}: {str(data)[:300]}")
+        text_out = data["candidates"][0]["content"]["parts"][0]["text"]
+    except (KeyError, IndexError):
+        raise GeminiBadResponse(f"gemini_bad_response: {str(data)[:300]}", chain_log)
+    try:
+        out = json.loads(text_out)
+    except json.JSONDecodeError:
+        e = GeminiBadResponse("gemini_bad_json", chain_log)
+        e.raw_text = text_out[:400]
+        raise e
+    if not isinstance(out, dict):
+        raise GeminiBadResponse("gemini_not_an_object", chain_log)
+    out["_model"] = model  # which model in the chain actually answered
+    out["_chain"] = chain_log
+    return out

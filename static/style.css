@@ -722,6 +722,18 @@ a.btn { text-decoration: none; }
 .examples .chip.med .ic { font-size: 18px; color: var(--stamp); }
 .my-meds { margin-top: 16px; }
 
+/* a failure is an end state too: one sentence, what was heard or read, and a way on */
+.fail-box { margin: 16px 0; padding: 16px; background: var(--card); border-radius: var(--r); box-shadow: var(--shadow); text-align: left; }
+.fail-msg { display: flex; gap: 12px; align-items: flex-start; margin: 0; font-size: var(--t-title); font-weight: 800; line-height: 1.3; color: var(--ink); }
+.fail-msg .ic { flex: none; font-size: 26px; color: var(--stamp); margin-top: 2px; }
+.fail-label { margin: 12px 0 4px; font-size: var(--t-label); color: var(--ink-3); font-weight: 600; }
+.fail-heard { margin: 0; padding: 8px 12px; border-left: 3px solid var(--line-strong); background: var(--sunken); border-radius: 0 var(--r-paper) var(--r-paper) 0;
+  font-size: var(--t-label); color: var(--ink-2); max-height: 9em; overflow: auto; white-space: pre-wrap; }
+.fail-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+.fail-actions .btn { flex: 1 1 auto; }
+#screen-processing.failed .writing, #screen-processing.failed .proc-steps, #screen-processing.failed .hint.big,
+#screen-processing.failed .vf-laser { display: none; }
+
 /* ==========================================================================
    Page layout (DESIGN.md §6). Mobile first, the same order at every width:
    nav → hero → sticker band → how it works → demo (try buttons, app, under the hood)
@@ -887,6 +899,11 @@ html { scroll-behavior: smooth; }
 .evidence dt { color: rgba(247, 243, 234, .45); }
 .evidence dd { margin: 0; color: var(--paper); overflow-wrap: anywhere; }
 .evidence.err #ev-ms { color: var(--stamp-soft); }
+.evidence { font-size: 13px; }
+.evidence > div { padding: 2px 0; }
+.evidence > div + div { border-top: 1px dashed rgba(247, 243, 234, .08); }
+.pipe span span { color: inherit; }
+.built { margin: 0 0 var(--s4); padding: var(--s3) 0 0; border-top: 1px solid rgba(247, 243, 234, .14); color: rgba(247, 243, 234, .75); font-size: 13px; }
 .evidence.typing > div { animation: type-in .3s ease-out both; }
 .evidence.typing > div:nth-child(2) { animation-delay: .08s; } .evidence.typing > div:nth-child(3) { animation-delay: .16s; } .evidence.typing > div:nth-child(4) { animation-delay: .24s; }
 @keyframes type-in { from { opacity: 0; transform: translateX(-4px); } }

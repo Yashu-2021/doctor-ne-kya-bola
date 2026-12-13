@@ -1,7 +1,7 @@
 {
-  "id": "e80a554b31",
-  "date": "2026-12-12",
-  "transcript": "Telma 40 subah ek goli, Ecosprin 75 dopahar ko khane ke baad, Rosuvas Statine 10 raat ko. Yeh teeno lagataar chalengi, band nahi karni. Ek mahine baad dikhana.",
+  "id": "12b80a8eba",
+  "date": "2026-12-13",
+  "transcript": "Telma 40 subah ek goli, Ecosprin 75 dopahar ko khane ke baad, Rosuvas Staton 10 raat ko. Yeh teeno lagataar chalengi, band nahi karni. Ek mahine baad dikhana.",
   "audio_quality": "clear",
   "medicines": [
     {
@@ -11,6 +11,12 @@
       "options": [
         "Telma 40"
       ],
+      "match": {
+        "how": "exact",
+        "score": 1.0,
+        "in_transcript": true,
+        "why": ""
+      },
       "dose": "1 goli",
       "timing": [
         "morning"
@@ -18,7 +24,15 @@
       "food": "not_said",
       "duration_days": null,
       "lifelong": true,
-      "purpose_hi": ""
+      "purpose_hi": "",
+      "dose_check": {
+        "from": "subah",
+        "timing": [
+          "morning"
+        ],
+        "food": "not_said",
+        "result": "agrees"
+      }
     },
     {
       "name": "Ecosprin 75",
@@ -27,6 +41,12 @@
       "options": [
         "Ecosprin 75"
       ],
+      "match": {
+        "how": "exact",
+        "score": 1.0,
+        "in_transcript": true,
+        "why": ""
+      },
       "dose": "1 goli",
       "timing": [
         "afternoon"
@@ -34,15 +54,29 @@
       "food": "after_food",
       "duration_days": null,
       "lifelong": true,
-      "purpose_hi": ""
+      "purpose_hi": "",
+      "dose_check": {
+        "from": "dopahar · khane ke baad",
+        "timing": [
+          "afternoon"
+        ],
+        "food": "after_food",
+        "result": "agrees"
+      }
     },
     {
       "name": "Rosuvastatin 10",
-      "heard_name": "Rosuvas Statine 10",
+      "heard_name": "Rosuvas Staton 10",
       "needs_check": false,
       "options": [
         "Rosuvastatin 10"
       ],
+      "match": {
+        "how": "corrected",
+        "score": 0.88,
+        "in_transcript": true,
+        "why": ""
+      },
       "dose": "1 goli",
       "timing": [
         "night"
@@ -50,7 +84,15 @@
       "food": "not_said",
       "duration_days": null,
       "lifelong": true,
-      "purpose_hi": ""
+      "purpose_hi": "",
+      "dose_check": {
+        "from": "raat",
+        "timing": [
+          "night"
+        ],
+        "food": "not_said",
+        "result": "agrees"
+      }
     }
   ],
   "avoid_hi": [],
@@ -64,7 +106,17 @@
   "confirmed": false,
   "meta": {
     "model": "gemini-3.5-flash-lite",
-    "ms": 2229,
+    "ms": 3194,
+    "chain": [
+      {
+        "model": "gemini-3.5-flash-lite",
+        "key": 1,
+        "result": "ok",
+        "ms": 2718
+      }
+    ],
+    "budget_s": 12.0,
+    "names_known": 208,
     "speech_to_noise_db": 13.3
   }
 }
