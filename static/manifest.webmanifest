@@ -3,7 +3,7 @@
   "short_name": "Doctor Ne Kya Bola",
   "description": "डॉक्टर की बात और पर्ची, साफ़ हिंदी में सुनिए।",
   "lang": "hi",
-  "start_url": "/?source=app",
+  "start_url": "/app",
   "scope": "/",
   "display": "standalone",
   "orientation": "portrait",

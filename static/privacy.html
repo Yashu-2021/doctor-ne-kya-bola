@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#c23b22" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/static/icons/apple-180.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Doctor Ne Kya Bola" />
+  <title>Privacy and safety · Doctor Ne Kya Bola</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23c23b22'/><text x='50' y='74' font-size='66' text-anchor='middle' fill='white' font-family='serif'>℞</text></svg>" />
+  <!-- Mukta: clear Devanagari + Latin. Tiro Devanagari: printed letterhead. Kalam: the doctor's handwriting. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Mukta:wght@400;600;800&family=Tiro+Devanagari+Hindi&display=swap" />
+  <!-- Bump ?v= whenever style.css or app.js changes, so browsers don't use an old cached copy. -->
+  <link rel="stylesheet" href="/static/style.css?v=84" />
+</head>
+<body class="site">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4M8 22h8"/></symbol>
+      <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+    </defs>
+  </svg>
+  <header class="ld-nav">
+    <a class="ld-brand" href="/"><span class="rx-mark sm" aria-hidden="true">℞</span> Doctor Ne Kya Bola</a>
+    <nav class="ld-links" aria-label="Site">
+      <a href="/how">How it works</a>
+      <a href="/privacy" aria-current="page">Privacy and safety</a>
+      <a href="/app" class="ld-cta-sm">Open the app</a>
+    </nav>
+  </header>
+  <main class="page">
+    <p class="page-kicker">Privacy and safety</p>
+    <h1>Your parchis stay with you. The doctor's plan stays the doctor's.</h1>
+    <p class="lede">What happens to a recording or a photo, and the lines the app does not cross.</p>
+
+    <section class="block text">
+      <div>
+        <h2>Your data</h2>
+        <ul>
+          <li><b>Parchis are saved on your phone</b>, in the browser. There is no account and nothing to sign up for.</li>
+          <li>A recording or photo is sent to our server and to Google's Gemini model only to be read. Our server does not keep it.</li>
+          <li>You can delete a parchi any time. Clearing the browser's data removes all of them.</li>
+          <li>Before recording in the clinic, the app reminds you to ask the doctor.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block text">
+      <div>
+        <h2>Safety</h2>
+        <ul>
+          <li><b>It never changes the doctor's plan.</b> Asked “BP ki goli double kar doon?”, it says only the doctor can decide that.</li>
+          <li>When a medicine name is unclear, it asks you instead of guessing, and it never swaps one medicine for another.</li>
+          <li>General answers are marked as not from your doctor, and end with “check with the doctor or chemist first”.</li>
+          <li>Chest pain, breathlessness or fainting: it tells you to call 108 or go to hospital now, with a call button.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="block text">
+      <div>
+        <h2>What it does not do yet</h2>
+        <ul>
+          <li>Only Hindi and English. Spoken in another language, it says so.</li>
+          <li>It has not yet been used in real clinics. Real noise and real handwriting will be harder than what it has seen so far.</li>
+          <li>It can hear one real brand as another. If both are in our list, it cannot tell, so read the names on the parchi.</li>
+          <li>Reminders work while the app is open or in the background, not when it is fully closed.</li>
+          <li>It does not replace the doctor or the chemist.</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="page-cta">
+      <a href="/app" class="hero-btn">Open the app</a>
+      <span class="hero-sub" style="margin:0">On your phone, open it in Chrome and tap “Add to Home screen”. Saved parchis and reminders then work without internet.</span>
+    </div>
+  </main>
+  <footer class="ld-foot">
+    <span><span class="rx-mark sm" aria-hidden="true">℞</span> Doctor Ne Kya Bola</span>
+    <span class="foot-links"><a href="/how">How it works</a><a href="/privacy">Privacy and safety</a><a href="https://github.com/Yashu-2021/doctor-ne-kya-bola" target="_blank" rel="noopener">Source on GitHub</a></span>
+  </footer>
+</body>
+</html>

@@ -4,7 +4,7 @@ The parchi is something every patient already knows, so the app keeps that look 
 
 Everything else is kept quiet so the parchi stands out: big text, big buttons, a bottom bar like the apps people already use (WhatsApp, PhonePe), and one main thing per screen.
 
-On a laptop, the page shows a short intro and one-click try buttons next to the phone, so someone on a laptop can try it without a microphone.
+The website and the app are separate pages. A phone opens straight into the app. On a laptop, the site explains the product in three pages (home, how it works, privacy and safety), and "Open the app" shows the app on its own, inside a phone frame.
 
 ## Direction (Dec 2026)
 
@@ -26,7 +26,7 @@ One palette for the site and the app. Red is the only accent. Blue, green and am
 | Sunken | `#F1EBDF` | Chips, table headers, input fields, an empty tick circle |
 | Line | `#E8E0CF` | Hairlines, ruled lines on the parchi, card borders |
 | Line strong | `#D9CFBA` | Input borders, the faded 0 in 1-0-1. Never used for text that has to be read |
-| Ink | `#1D1A15` | Main text. Also the only dark surface: the phone frame and the "under the hood" panel on laptop |
+| Ink | `#1D1A15` | Main text. Also the only dark surface: the phone frame on laptop |
 | Ink 2 | `#4B4439` | Secondary text |
 | Ink 3 | `#6F6658` | Labels, hints, dates. Replaces `#7C7364`, which is 4.2:1 on Paper and too faint for older eyes. This one is 5.1:1 |
 | Stamp red | `#C23B22` | The one accent: main buttons, ℞, the जाँचा stamp, the active tab, the kicker text on the site. White text on it is 5.3:1 |
@@ -69,7 +69,7 @@ That takes the CSS from about 70 hex values and 59 rgba values down to the 20 ab
 | Label, meta, button text | Mukta 600 (buttons 800) | 15px | 15px |
 | Kicker (Latin only, caps) | Mukta 800, 1.5px tracking | 13px | not used |
 
-Nothing in the app goes below 15px. Now 26 rules in the stylesheet use 11 to 13px (stamp text, tags, tab labels, the laptop panel). The app ones move up to 15, and the laptop panel keeps 13 as its floor. One exception: the date inside the round जाँचा stamp stays at 13px, because it's part of the stamp drawing and a bigger date runs out of the circle. There are 34 different font sizes now, and this table has 9.
+Nothing in the app goes below 15px. Now 26 rules in the stylesheet use 11 to 13px (stamp text, tags, tab labels). They move up to 15. One exception: the date inside the round जाँचा stamp stays at 13px, because it's part of the stamp drawing and a bigger date runs out of the circle. There are 34 different font sizes now, and this table has 9.
 
 ### 4. Spacing, shape, shadow
 
@@ -103,48 +103,29 @@ All four are white cards: radius 16, the one shadow, the same size in a 2×2 gri
 
 ### 6. Page structure
 
-The order after trimming:
+Four addresses, one job each:
 
-1. **Nav.** The brand on the left, one quiet "Try it" outline button (Ink) on the right.
-2. **Hero, on Paper.** No dark block.
-   - The headline "पर्ची पढ़ नहीं पाते? अब सुन लीजिए।" in Tiro, `clamp(40px, 6.4vw, 84px)`, line-height 1.0. The second line is Ink 2, not red.
-   - One sentence in English.
-   - The visit: the waveform of a real 10-second doctor's voice note (`/static/media/doctor-voice.ogg`), and beside or under it the parchi that clip becomes.
-   - One red "Hear it" button with a play triangle, and one quiet underlined link, "Try it on your own prescription →".
-3. **How it works.** Three numbered steps (1, 2, 3 in Tiro, Ink 3), one line each, hairlines between, no cards, no icons.
-4. **The sticker band stays**, as a static printed strip between two hairlines: each phrase a small chip (Paper, 1px Ink hairline at 20%, round, 13px), 8px apart. The chips wrap onto a new line when they run out of room, so nothing is ever cut and no separator can start a line. No dark fill, no scrolling, no marquee.
-5. **Try it.**
-   - Left: the four "try it" buttons, and under them "Under the hood".
-   - Right: the phone, sticky. Its tab bar is the last strip of the phone's own screen. The app scrolls above it, with bottom padding of the bar height plus 16px, so the bar never covers a tile or a card and never floats over the page.
-   - **Under the hood** is one card in Ink `#1D1A15`, radius 20, as wide as the try column (not full-bleed). The text is mono, 13–14px. It has one red hairline under its heading and one red live dot. It shows the 6 pipeline steps, then the latest request only: what ran, the model, the latency and what the name check did. On load it shows the saved run of the hero clip.
-   - **One safety line under the try section**, in body type (Mukta 19px, Ink 2, with a small shield icon in Ink): *"It never replaces the doctor, and it never changes the doctor's plan."*
-6. **Footer.** One line: name, one sentence, GitHub link.
+- **`/` Home.** Nav (brand; "How it works", "Privacy and safety"; an "Open the app" outline button). The hero: headline in Tiro, one English sentence, the 10-second voice note and the parchi it becomes, a red "Hear it" button and an "Open the app →" link. Three numbered steps between hairlines. "What it does": six features, each an icon in a white circle, a bold line and one sentence, three across on a laptop. An "Open the app" button. The safety line. Footer with the same links.
+- **`/how` How it works.** One idea per block, each next to a real screen from the app at phone size: the two ways in (photo: what to take; recording: why and how), the parchi and the yes/no check, the name question, the day after, asking in your own words. Text and screen swap sides from block to block; on a phone the screen comes under its text.
+- **`/privacy` Privacy and safety.** Your data, safety, and what it does not do yet, as plain lists.
+- **`/app` The app.** Only the app. On a laptop it sits centred in the phone frame, with "← Doctor Ne Kya Bola" at the top left to go back.
 
-**Red, outside the phone.** At most three places on a screen: the "Hear it" button, the waveform as it plays, and the जाँचा stamp on the parchi. The live dot in "Under the hood" is the only other red. Inside the phone mockup the app keeps its own colours (Pen blue, Green, Amber), because there they mean something.
+**Red, outside the phone.** At most three places on a screen: the "Hear it" or "Open the app" button, the waveform as it plays, and the जाँचा stamp on the parchi. Inside the phone the app keeps its own colours (Pen blue, Green, Amber), because there they mean something.
 
-**One latency figure.** The page shows one latency number, in "Under the hood". It is the `meta.ms` the server measured for that request, the same number the app shows on an unconfirmed parchi ("ready in N s"). If a live request fails and the saved answer is used, it shows the time the saved run really took and says "saved run".
+**Widths.** Every page holds at 390, 820, 1000 and 1280 with no sideways scrollbar.
 
-What goes:
+- **Below 760px**, `/` is the app itself, full screen with no frame, the same as the installed app. `/how` and `/privacy` still open as pages, with only "Open the app" in the nav.
+- **760px and up**, `/app` shows the phone frame. The app column and its tab bar are the same width, and the tab bar is the last strip of the phone's own screen.
+- **Installed on a phone**, only the app shows.
 
-- The Accuracy section, already hidden: I don't show numbers on the page. They stay in the README.
-- The Safety section's three cards. They become the one line under the try section. The app also shows them live: "BP ki goli double kar doon?" is refused on the spot, and an unsure name brings up the "Kya ye dawai thi?" picker. The full list stays in the README under "When things go wrong".
-
-The result: the phone moves from about 2,460px down the page now to about 720px, so its top is visible on the first screen at 1440×900.
-
-**Widths.** It has to hold at 390, 820, 1000 and 1280 (and everything in between), with no sideways scrollbar at any width.
-
-- **The landing part never disappears.** Now it is hidden below 1024px, so someone who opens the link on a phone or tablet never sees what the product is. At every width the order is the same: nav, hero, band, how it works, try it, safety line, footer.
-- **1000px and up:** try buttons and the panel on the left, the phone frame on the right.
-- **Below 1000px:** everything stacks. The phone frame is shown centred down to 760px. Below that there's no frame and the app itself is the try section, full width.
-- **The app column and its tab bar are the same width.** Now, on a tablet, the app is 480px wide while its tab bar stretches across the whole screen. The tab bar belongs to the app column, and it only shows while the app is on screen, not over the hero.
-- **Installed on a phone (opened from the home screen), only the app shows.** The patient never sees the landing part.
+**Inside the app.** The home screen holds what the patient needs today and nothing that repeats the tab bar. With no parchi yet, it shows two buttons, "डॉक्टर की बात रिकॉर्ड करें" and "पर्ची की फ़ोटो लें", and a link for a voice note. After that: what to take now, reminders, the latest parchi, today's chart. Every Hindi label uses the respectful form (करें, भेजें, पूछें), the same on every screen.
 
 ### 7. The first ten seconds (laptop, 1440×900)
 
 - **0 s, first paint.** The headline, the sentence, the waveform and the **finished parchi** are all there. The parchi is plain HTML and says exactly what the clip says, the same as the app's own result for that clip: Telma 40 1-0-0, Ecosprin 75 0-1-0 after food, Rosuvastatin 10 0-0-1, all लगातार, the जाँचा stamp and "दोबारा दिखाना: 1 महीने बाद". With no JavaScript, no audio or no network, this is what stays.
 - **When the hero is on screen,** after 2 s on the finished parchi, the visit replays **silently**: it resets in one frame to the pencil state (rows not reached yet at 50%, never lower), builds in about 4 s (rows, then the stamp pressing in, then the next visit) while the waveform fills red, then holds the finished parchi fully for 6 s, and again. So the finished card is what a visitor sees most of the time. The times are a pace, not word timing, and the copy never claims they line up with words. When the hero scrolls away it stops on the finished parchi.
 - **"Hear it".** Sound starts only inside this button's click, never on load and never from anything else: if the audio element is ever started some other way, it is paused at once. One press restarts the sequence on the audio's own clock (rows at about 1.2, 3.4 and 5.6 s, stamp 7.8 s, next visit 9.0 s), followed by the same 6 s hold, and the button shows "Playing · tap to stop"; a second press stops it. If the sound can't load, one line says so and the parchi stays filled. The waveform is decoded with an OfflineAudioContext, which cannot make a sound.
-- **Entrances.** Each section below the hero comes in once as it enters view: a 12px rise and fade over 560ms, 60ms apart. Only transform and opacity move. There is no scroll-jacking, parallax, 3D or cursor effect.
+- **Entrances.** On the home page, each section below the hero comes in once as it enters view: a 12px rise and fade over 560ms, 60ms apart. Only transform and opacity move. There is no scroll-jacking, parallax, 3D or cursor effect.
 - **Reduce motion.** Nothing moves: the finished parchi, a still waveform and every section visible. "Hear it" still plays the sound.
 - The waveform bars are in the HTML, from the clip's own peaks, so they show at once. When JavaScript can, it decodes the clip once with Web Audio and redraws the same 72 peaks.
 

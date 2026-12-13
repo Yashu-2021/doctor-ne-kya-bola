@@ -25,11 +25,12 @@ Photo shrunk to 1600 px if large; over 8 MB refused → `/api/visit-photo` → m
 **There is none.** The only typing: edit mode on a parchi (overwrite a name or dose by hand), and typed questions. The server's correction step accepts text, but the app never sends any.
 
 ## 4. A question, spoken or typed
-Spoken: recording stops after 3 s of quiet once speech starts, after 10 s if no speech, or at 40 s. If the mic never got loud, nothing is sent. Server: under 5 dB → "no speech", no model call. Typed: the reply language is decided in code. Devanagari means Hindi, and 2+ common Hinglish words also mean Hindi; anything else is English. The model gets the **last 5 saved visits** and picks one: answered / general / not your decision / emergency / unclear. Any letters that are not Hindi or English are removed from the answer. The app shows it and reads it out. On emergency the phone vibrates and a call button appears. On "unclear" it shows two buttons. Fail: plain sentence and a retry button. Files: app.js `askByVoice`, `sendQuestion`; main.py `ask`, `lang_rule_for`, `clean_script`; prompts.py `ASK_PROMPT`.
+Spoken: recording stops after 3 s of quiet once speech starts, after 10 s if no speech, or at 40 s. If the mic never got loud, nothing is sent. Server: under 5 dB → "no speech", no model call. Typed: the reply language is decided in code. Bengali to Malayalam scripts or Urdu mean another language; Devanagari means Hindi, and 2+ common Hinglish words also mean Hindi; anything else is English. Spoken: the model decides from how it sounds: only English gets English, Hindi, Hinglish or a mix gets Hindi, and the app's language is used only when it can't tell. Another language gets one fixed line: only Hindi and English for now (status `unsupported_lang`). Until the person has picked a language with हिं / EN, the app switches its screens to the language of the answer. The model gets the **last 5 saved visits** and picks one: answered / general / not your decision / emergency / unclear. Any letters that are not Hindi or English are removed from the answer. If the question is about one time of day (सुबह/subah/morning, दोपहर/dopahar/afternoon, रात/raat/night), every saved medicine named in the answer must be taken at that time; if one is not, the answer is rebuilt from the saved parchis (`slot_asked`, `wrong_for_slot`, `slot_answer`). The app shows it and reads it out. On emergency the phone vibrates and a call button appears. On "unclear" it shows two buttons. Fail: plain sentence and a retry button. Files: app.js `askByVoice`, `sendQuestion`; main.py `ask`, `lang_rule_for`, `clean_script`; prompts.py `ASK_PROMPT`.
 
-**Strip photo (पहचानो):** camera frame → `/api/scan` with the saved names → the model says matched / not in your parchi / unreadable. The server accepts "matched" only if the name is exactly one of the saved names. The timing shown comes from the saved parchi, never from the model.
+**Strip photo (पहचानें):** camera frame → `/api/scan` with the saved names → the model says matched / not in your parchi / unreadable. The server accepts "matched" only if the name is exactly one of the saved names. The timing shown comes from the saved parchi, never from the model.
 
 ## Rules and checks the UI does not show
+- **Both languages:** the model writes purpose, what to avoid, tests, other advice and next visit in Hindi and in English (`*_hi`, `*_en`). The screen, the read-aloud and the WhatsApp text use the one that matches हिं / EN; parchis saved before this have Hindi only, which is used for both.
 **Names**
 - The model marks each name "high" or "low" confidence.
 - **The name must be in the transcript.** The name's English-letter words are compared with every 1–3 word stretch of the transcript. 80% similar counts as found. **If the transcript has no English-letter words, the check passes.** (main.py `heard_in_transcript`)
@@ -43,7 +44,7 @@ Spoken: recording stops after 3 s of quiet once speech starts, after 10 s if no 
 - **Form words dropped from names:** "Tab", "Cap", "Syp", "Inj", "Gel", "Oint", "Drops" at the start of a name are removed before it is shown or checked.
 - **Dose parser:**
   - It cuts the transcript per medicine, using the first 5 letters of the name (form words skipped).
-  - If two names start the same, or a name is missing from the text or appears twice, it changes nothing on that parchi and marks every timing "not checked" (Under the hood only).
+  - If two names start the same, or a name is missing from the text or appears twice, it changes nothing on that parchi and marks every timing "not checked" in the data (not shown on screen).
   - An explicit 1-0-1 / OD / BD / TDS / QID / HS / SOS **overrides the model's timing**.
   - Words like subah or raat only fill timing when the model left it empty. Otherwise the model is kept.
   - Food words fill an empty food field.
@@ -73,13 +74,13 @@ Spoken: recording stops after 3 s of quiet once speech starts, after 10 s if no 
 - **Prompts:** fixed text, with no brand names.
 - **Data files:**
   - The name list (data file, salt filled for 193 of 209).
-  - The hero parchi in `index.html` and the run it was copied from (`static/media/hero-run.json`, run on 13 Dec).
+  - The hero parchi on the home page, copied from a run of the same clip.
+  - The app screens on `/how` (`static/media/screens/`), captured from the app.
 - **Defaults on the phone:**
   - Reminder times are 08:00, 14:00 and 21:00.
-- **Page text:** the "Under the hood" step text and the name count are typed into `index.html`.
 
 ## Fallbacks that hide a failure
-- **Backups used silently:** a backup model or a second key answers; it is visible only in Under the hood.
+- **Backups used silently:** a backup model or a second key answers; nothing on screen says so.
 - **Noise check skipped:** if noise measuring fails, it is skipped, so names are not forced to "ask".
 - **Transcript check passes** when the transcript has no English letters.
 - **Read-aloud:**
@@ -92,13 +93,13 @@ Spoken: recording stops after 3 s of quiet once speech starts, after 10 s if no 
 - **App files:** the stored copy of app files can be one version old for one load.
 
 ## Where a wrong answer would not be visible
-- **Another real brand:** the model hears one brand as a different one that is in the list. It is shown as certain, and the transcript has the same wrong name. Measured: Pantop → Pantocid, 5 of 5; Rosuvastatin → Rosuvas, 2 of 5.
+- **Another real brand:** the model hears one brand as a different one that is in the list. It is shown as certain, and the transcript has the same wrong name.
 - **Timing:**
-  - When the parser can't place a line, or differs and keeps the model, that shows only in Under the hood. The model's timing is then not checked by code.
+  - When the parser can't place a line, or differs and keeps the model, nothing on screen says so. The model's timing is then not checked by code.
 - **Questions:**
   - Unconfirmed parchis are used too, but a medicine whose name is still waiting for the patient's pick is sent without its name or strength. The answer then says "एक दवाई (जिसका नाम अभी पक्का नहीं है)" and asks them to pick the name first. A last check in code replaces any answer that still names such a medicine.
   - Only the last 5 visits are used.
-  - Nothing in code checks the general-advice answers.
+  - Nothing in code checks the general-advice answers, or answers about food, days or anything other than the time of day.
 - **Photos:** no transcript check.
 - **Spoken correction:** it returns a whole new parchi, so the model can change parts nobody asked about.
 - **Strip scan:** "same medicine" (same salt) is decided by the model alone.

@@ -1,9 +1,9 @@
 // Lets the app open without internet (the screens and saved prescriptions),
 // and shows medicine reminders as phone notifications. Requests to /api always go to the server.
-const CACHE = "dnkb-v1";
+const CACHE = "dnkb-v2";
 
 self.addEventListener("install", (e) => {
-  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["/", "/static/icons/icon-192.png"])).then(() => self.skipWaiting()));
+  e.waitUntil(caches.open(CACHE).then((c) => c.addAll(["/", "/app", "/static/icons/icon-192.png"])).then(() => self.skipWaiting()));
 });
 
 self.addEventListener("activate", (e) => {
@@ -18,11 +18,13 @@ self.addEventListener("fetch", (e) => {
   if (req.method !== "GET" || url.pathname.startsWith("/api/")) return;
 
   // Pages: try the network first so updates show up, fall back to the saved copy offline.
+  // Each page is kept under its own path; with no copy of a page, the app opens.
   if (req.mode === "navigate") {
+    const path = url.pathname.replace(/\/+$/, "") || "/";
     e.respondWith(fetch(req).then((res) => {
-      caches.open(CACHE).then((c) => c.put("/", res.clone()));
+      if (res.ok) { const copy = res.clone(); caches.open(CACHE).then((c) => c.put(path, copy)); }
       return res;
-    }).catch(() => caches.match("/")));
+    }).catch(async () => (await caches.match(path)) || (await caches.match("/app")) || caches.match("/")));
     return;
   }
 
@@ -42,6 +44,6 @@ self.addEventListener("notificationclick", (e) => {
   e.notification.close();
   e.waitUntil(self.clients.matchAll({ type: "window", includeUncontrolled: true }).then((list) => {
     for (const c of list) { if ("focus" in c) { c.postMessage({ type: "reminder-open" }); return c.focus(); } }
-    return self.clients.openWindow("/");
+    return self.clients.openWindow("/app");
   }));
 });

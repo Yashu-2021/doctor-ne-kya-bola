@@ -18,6 +18,7 @@ VISIT_SCHEMA = {
                     "duration_days": {"type": "INTEGER", "nullable": True, "description": "Number of days. 1 month = 30. null if not said or 'lifelong'."},
                     "lifelong": {"type": "BOOLEAN"},
                     "purpose_hi": {"type": "STRING", "description": "What it is for, in simple Devanagari Hindi, ONLY if the doctor said it (e.g. 'बीपी के लिए'). Else empty."},
+                    "purpose_en": {"type": "STRING", "description": "The same as purpose_hi, in simple English (e.g. 'for BP'). Empty when purpose_hi is empty."},
                 },
                 "required": ["heard_name", "name_confidence", "dose", "timing", "food", "lifelong"],
             },
@@ -26,11 +27,16 @@ VISIT_SCHEMA = {
         "tests_hi": {"type": "ARRAY", "items": {"type": "STRING"}, "description": "Tests to get done, short Devanagari Hindi (test names can stay in English)."},
         "other_advice_hi": {"type": "ARRAY", "items": {"type": "STRING"}, "description": "Other instructions (walk, rest, diet), short Devanagari Hindi."},
         "next_visit_hi": {"type": "STRING", "description": "When to come back, Devanagari Hindi, e.g. '15 दिन बाद'. Empty if not said."},
+        "avoid_en": {"type": "ARRAY", "items": {"type": "STRING"}, "description": "avoid_hi in simple English, same items, same order."},
+        "tests_en": {"type": "ARRAY", "items": {"type": "STRING"}, "description": "tests_hi in simple English, same items, same order."},
+        "other_advice_en": {"type": "ARRAY", "items": {"type": "STRING"}, "description": "other_advice_hi in simple English, same items, same order."},
+        "next_visit_en": {"type": "STRING", "description": "next_visit_hi in simple English, e.g. 'after 15 days'. Empty if not said."},
         "next_visit_days": {"type": "INTEGER", "nullable": True},
         "unclear_parts": {"type": "ARRAY", "items": {"type": "STRING"}, "description": "Short notes on parts of the doctor's speech that could not be heard clearly."},
     },
     "required": ["transcript", "audio_quality", "medicines", "avoid_hi", "tests_hi",
-                 "other_advice_hi", "next_visit_hi", "unclear_parts"],
+                 "other_advice_hi", "next_visit_hi", "avoid_en", "tests_en", "other_advice_en",
+                 "next_visit_en", "unclear_parts"],
 }
 
 VISIT_PROMPT = """You are listening to a recording made in a small-town Indian clinic.
@@ -59,7 +65,8 @@ Rules:
   next_visit_days = 30, not the medicine's duration. "lagataar", "band nahi karni", "chalti rahegi"
   mean lifelong = true. Only set duration_days when the doctor says how long that medicine is for.
 - Write avoid_hi, tests_hi, other_advice_hi, next_visit_hi and purpose_hi in simple,
-  short Devanagari Hindi that an elderly person understands.
+  short Devanagari Hindi that an elderly person understands. Write the same things in simple
+  English in avoid_en, tests_en, other_advice_en, next_visit_en and purpose_en.
 - audio_quality: "empty" if there is no real speech. "noisy" if other voices, a crowd or noise
   are loud enough that any of the doctor's words were hard to hear, even if you think you got
   them. Otherwise "clear". List parts that were hard to hear in unclear_parts.
@@ -79,7 +86,8 @@ Rules:
   "TDS" = three times, "SOS" = when_needed. "AC" = before_food, "PC" = after_food.
   "x 5 days", "x 1 month" = duration (1 month = 30 days). "cont." = lifelong.
 - Write avoid_hi, tests_hi, other_advice_hi, next_visit_hi and purpose_hi in simple, short
-  Devanagari Hindi. Test names can stay in English.
+  Devanagari Hindi. Test names can stay in English. Write the same things in simple English in
+  avoid_en, tests_en, other_advice_en, next_visit_en and purpose_en.
 - In "transcript", write what is on the paper line by line, as you read it.
 - audio_quality: "clear" if the prescription is readable, "noisy" if parts could not be read
   (list them in unclear_parts), "empty" if this is not a prescription at all.
@@ -102,7 +110,7 @@ ASK_SCHEMA = {
     "type": "OBJECT",
     "properties": {
         "question_heard": {"type": "STRING", "description": "The question as heard, in the language spoken."},
-        "lang": {"type": "STRING", "enum": ["hi", "en"], "description": "Language the person spoke: 'hi' for Hindi or Hinglish, 'en' for English."},
+        "lang": {"type": "STRING", "enum": ["hi", "en", "other"], "description": "Language the person spoke: 'hi' for Hindi, Hinglish or a mix, 'en' for English only, 'other' for any other language."},
         "status": {"type": "STRING", "enum": ["answered", "general", "not_in_visit", "emergency", "unclear"]},
         "answer": {"type": "STRING", "description": "What to say back, 1-3 short sentences, in the person's language. Empty only for 'unclear'."},
         "visit_date_used": {"type": "STRING", "description": "Date of the visit the answer came from, or empty."},
@@ -152,6 +160,8 @@ Always:
 - Reply in the SAME language they used. Hindi or Hinglish -> simple spoken Hindi in Devanagari
   script (medicine names in English letters). English -> simple English. Set "lang" to match.
   Language for this question: {lang_rule}
+- If they spoke a language other than Hindi or English (Tamil, Bengali, Marathi, Gujarati and so
+  on), set "lang" to "other", "status" to "unclear" and "answer" to "".
 - Hindi answers must be in Devanagari script only (not Roman/Hinglish letters), because they are
   read aloud by a Hindi voice. Use only Devanagari, English letters for medicine names, digits and
   normal punctuation: no characters from any other script.

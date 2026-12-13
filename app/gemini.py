@@ -154,7 +154,7 @@ async def generate_json(prompt: str, schema: dict, audio: bytes | None = None, t
     }
     r = None
     model = ""
-    chain_log: list[dict] = []  # every attempt, shown in "Under the hood": model, key, result, ms
+    chain_log: list[dict] = []  # every attempt, returned in meta: model, key, result, ms
     deadline = time.monotonic() + MODEL_BUDGET_S
     out_of_time = False
 

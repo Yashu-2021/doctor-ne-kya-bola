@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#c23b22" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="apple-touch-icon" href="/static/icons/apple-180.png" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Doctor Ne Kya Bola" />
+  <title>How it works · Doctor Ne Kya Bola</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='22' fill='%23c23b22'/><text x='50' y='74' font-size='66' text-anchor='middle' fill='white' font-family='serif'>℞</text></svg>" />
+  <!-- Mukta: clear Devanagari + Latin. Tiro Devanagari: printed letterhead. Kalam: the doctor's handwriting. -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@400;700&family=Mukta:wght@400;600;800&family=Tiro+Devanagari+Hindi&display=swap" />
+  <!-- Bump ?v= whenever style.css or app.js changes, so browsers don't use an old cached copy. -->
+  <link rel="stylesheet" href="/static/style.css?v=84" />
+</head>
+<body class="site">
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-mic" viewBox="0 0 24 24"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4M8 22h8"/></symbol>
+      <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h5"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></symbol>
+      <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+      <symbol id="i-alert" viewBox="0 0 24 24"><path d="M10.3 3.9L1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4M12 17h.01"/></symbol>
+    </defs>
+  </svg>
+  <header class="ld-nav">
+    <a class="ld-brand" href="/"><span class="rx-mark sm" aria-hidden="true">℞</span> Doctor Ne Kya Bola</a>
+    <nav class="ld-links" aria-label="Site">
+      <a href="/how" aria-current="page">How it works</a>
+      <a href="/privacy">Privacy and safety</a>
+      <a href="/app" class="ld-cta-sm">Open the app</a>
+    </nav>
+  </header>
+  <main class="page">
+    <p class="page-kicker">How it works</p>
+    <h1>Two ways in, one parchi you can hear.</h1>
+    <p class="lede">Add what the doctor said or wrote. The app turns it into a clear Hindi parchi, reads it out, and helps every day until the next visit.</p>
+
+    <section class="block">
+      <div>
+        <h2>Two ways in, and they are different things</h2>
+        <div class="two-ways">
+          <div><h3><svg class="ic"><use href="#i-doc"/></svg> Photo of the prescription</h3><p><b>What to take.</b> The paper as the doctor wrote it. It reads handwriting and the usual shorthand: 1-0-1, OD, BD, HS, before or after food, SOS, “x 5 days”.</p></div>
+          <div><h3><svg class="ic"><use href="#i-mic"/></svg> Recording of the doctor</h3><p><b>Why and how.</b> What the doctor says while you are there, in their own words: what each medicine is for, what to avoid, when to come back. A voice note the doctor sent on WhatsApp works too.</p></div>
+        </div>
+        <p style="margin-top:var(--s4)">Before recording, the app reminds you to ask the doctor.</p>
+      </div>
+      <figure class="shot"><img src="/static/media/screens/add.jpg" alt="Screen with the two ways to add a prescription" width="390" height="844" loading="lazy" /><figcaption>Adding a prescription</figcaption></figure>
+    </section>
+
+    <section class="block flip">
+      <div>
+        <h2>A parchi you can hear and check</h2>
+        <ul>
+          <li>Each medicine with its timing the way doctors write it: <b>1 — 0 — 1</b> for morning, afternoon and night.</li>
+          <li>Before or after food, for how long, and what it is for when the doctor said so.</li>
+          <li>What to avoid, tests to get done, and when to come back.</li>
+        </ul>
+        <p style="margin-top:var(--s4)">It reads the parchi out and asks <b>“क्या ये सही है?”</b> Say haan or na. If something is wrong, say what, and only that part changes.</p>
+      </div>
+      <figure class="shot"><img src="/static/media/screens/parchi.jpg" alt="A Hindi parchi with medicine names and 1-0-1 timings" width="390" height="844" loading="lazy" /><figcaption>The parchi, checked</figcaption></figure>
+    </section>
+
+    <section class="block">
+      <div>
+        <h2>When it isn't sure, it asks</h2>
+        <p>A noisy clinic or a fast doctor can blur a medicine name. The app does not guess. It asks <b>“क्या ये दवाई थी?”</b> with the name it heard and up to two close names, and you tap one or say “पहला”.</p>
+        <p>A name that is not in our medicine list is shown exactly as heard, with a note that it is not checked. It never turns one medicine into another.</p>
+      </div>
+      <figure class="shot"><img src="/static/media/screens/asks.jpg" alt="The app asking which medicine name was meant" width="390" height="844" loading="lazy" /><figcaption>Asking about a name it did not hear clearly</figcaption></figure>
+    </section>
+
+    <section class="block flip">
+      <div>
+        <h2>Every day after the visit</h2>
+        <ul>
+          <li><b>Today:</b> what to take now, with a tick once it's taken, and the whole day as a chart.</li>
+          <li><b>Reminders:</b> at each dose time the phone says it out loud.</li>
+          <li><b>Show a strip:</b> hold a tablet strip to the camera and it tells you which of your medicines it is and when to take it.</li>
+          <li><b>Share:</b> send the parchi to family on WhatsApp.</li>
+        </ul>
+      </div>
+      <figure class="shot"><img src="/static/media/screens/home.jpg" alt="Home screen showing the afternoon medicine to take now" width="390" height="844" loading="lazy" /><figcaption>What to take now</figcaption></figure>
+    </section>
+
+    <section class="block">
+      <div>
+        <h2>Ask in your own words</h2>
+        <p>“खाने से पहले कौन सी गोली है?” gets a short spoken answer from your own parchis. Ask in Hindi and it answers in Hindi; ask in English and it answers in English.</p>
+        <p>For an everyday question the doctor didn't cover, it gives general information marked as not from your doctor. It never tells you to change a dose. Chest pain or breathlessness gets one answer: call 108 now.</p>
+      </div>
+      <figure class="shot"><img src="/static/media/screens/answer.jpg" alt="An answer to a spoken question about which tablet to take" width="390" height="844" loading="lazy" /><figcaption>An answer from the parchi</figcaption></figure>
+    </section>
+
+    <div class="page-cta">
+      <a href="/app" class="hero-btn">Open the app</a>
+      <span class="hero-sub" style="margin:0">On your phone, open it in Chrome and tap “Add to Home screen”. Saved parchis and reminders then work without internet.</span>
+    </div>
+  </main>
+  <footer class="ld-foot">
+    <span><span class="rx-mark sm" aria-hidden="true">℞</span> Doctor Ne Kya Bola</span>
+    <span class="foot-links"><a href="/how">How it works</a><a href="/privacy">Privacy and safety</a><a href="https://github.com/Yashu-2021/doctor-ne-kya-bola" target="_blank" rel="noopener">Source on GitHub</a></span>
+  </footer>
+</body>
+</html>

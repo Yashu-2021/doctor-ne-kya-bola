@@ -5,7 +5,7 @@ Run the app first (docker compose up), then:
     python3 eval/run_eval.py                 # app on http://localhost:8000
     python3 eval/run_eval.py http://localhost:8001
 
-Writes eval/results.json (every case) and static/benchmark.json (summary shown in Under the hood).
+Writes eval/results.json (every case) and static/benchmark.json (summary).
 Only the Python standard library is used.
 """
 

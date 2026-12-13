@@ -196,6 +196,7 @@ def postprocess_visit(raw: dict, keep: dict | None = None, from_audio: bool = Fa
             "duration_days": m.get("duration_days"),
             "lifelong": bool(m.get("lifelong")),
             "purpose_hi": m.get("purpose_hi", ""),
+            "purpose_en": m.get("purpose_en", ""),
         })
     dose.check(meds, raw.get("transcript", ""))
     keep = keep or {}
@@ -209,6 +210,10 @@ def postprocess_visit(raw: dict, keep: dict | None = None, from_audio: bool = Fa
         "tests_hi": raw.get("tests_hi", []),
         "other_advice_hi": raw.get("other_advice_hi", []),
         "next_visit_hi": raw.get("next_visit_hi", ""),
+        "avoid_en": raw.get("avoid_en", []),
+        "tests_en": raw.get("tests_en", []),
+        "other_advice_en": raw.get("other_advice_en", []),
+        "next_visit_en": raw.get("next_visit_en", ""),
         "next_visit_days": raw.get("next_visit_days"),
         "unclear_parts": raw.get("unclear_parts", []),
         "confirmed": False,
@@ -221,9 +226,20 @@ def postprocess_visit(raw: dict, keep: dict | None = None, from_audio: bool = Fa
 _ALLOWED = re.compile(r"[\u0900-\u097F\u0020-\u007E\u00A0-\u00FF\u2010-\u2027\u20B9\n]")
 
 
+_DEVA_DIGITS = str.maketrans("०१२३४५६७८९", "0123456789")
+_HI_MONTHS = dict(zip("जनवरी फ़रवरी फरवरी मार्च अप्रैल मई जून जुलाई अगस्त सितंबर सितम्बर अक्टूबर अक्तूबर नवंबर नवम्बर दिसंबर दिसम्बर".split(),
+                      "January February February March April May June July August September September October October November November December December".split()))
+
+
+def english_months(text: str) -> str:
+    """An English answer sometimes writes the date the Hindi way ("13 दिसंबर")."""
+    return re.sub("|".join(_HI_MONTHS), lambda m: _HI_MONTHS[m.group(0)], text)
+
+
 def clean_script(text: str) -> str:
     # The one word it reliably gets wrong: "पर्ची" written as "पर्чи" / "पर्চি".
     text = re.sub(r"(प[र]्?)(?:[^\u0900-\u097F\sA-Za-z0-9.,!?।]+)", "पर्ची", text)
+    text = text.translate(_DEVA_DIGITS)  # "१०८" -> "108": the screen and the call button use 108
     return re.sub(r"\s{2,}", " ", "".join(ch for ch in text if _ALLOWED.match(ch))).strip()
 
 
@@ -236,15 +252,21 @@ _HINGLISH = set("hai hain kya main mein mai ki ka ke ko se aur nahi nahin raha r
 
 def lang_rule_for(text: str | None, app_lang: str) -> str:
     """Typed questions: decide the reply language in code (models guess it inconsistently).
-    Spoken questions: let the model hear it, with the app's language as the fallback."""
+    Spoken questions: the model hears it. English only gets English; Hindi, Hinglish or a mix
+    gets Hindi. The app's language switch is used only when it really can't tell."""
     if text:
+        if re.search(r"[\u0980-\u0DFF\u0600-\u06FF]", text):  # Bengali to Malayalam scripts, Urdu
+            return "The person wrote in a language other than Hindi or English, so set lang to \"other\"."
         if re.search(r"[\u0900-\u097F]", text):
             return "The person wrote in Hindi. " + LANG_RULES["hi"]
         words = re.findall(r"[a-z]+", text.lower())
         if words and sum(w in _HINGLISH for w in words) >= max(2, len(words) // 5):
             return "The person wrote Hinglish (Hindi in English letters), so reply in Hindi. " + LANG_RULES["hi"]
         return "The person wrote in English, so reply in English. " + LANG_RULES["en"]
-    return LANG_RULES.get(app_lang, LANG_RULES["hi"])
+    fallback = "English" if app_lang == "en" else "Hindi"
+    return ("Decide from how the person speaks. Only English -> reply in English: " + LANG_RULES["en"]
+            + " Hindi, Hinglish or a mix of Hindi and English -> reply in Hindi: " + LANG_RULES["hi"]
+            + f" If you really cannot tell, reply in {fallback}.")
 
 
 def visit_for_model(v: dict) -> dict:
@@ -255,12 +277,16 @@ def visit_for_model(v: dict) -> dict:
             "heard_name": m.get("name"), "name_confidence": "high", "dose": m.get("dose", ""),
             "timing": m.get("timing", []), "food": m.get("food", "not_said"),
             "duration_days": m.get("duration_days"), "lifelong": m.get("lifelong", False),
-            "purpose_hi": m.get("purpose_hi", ""),
+            "purpose_hi": m.get("purpose_hi", ""), "purpose_en": m.get("purpose_en", ""),
         } for m in v.get("medicines", [])],
         "avoid_hi": v.get("avoid_hi", []),
         "tests_hi": v.get("tests_hi", []),
         "other_advice_hi": v.get("other_advice_hi", []),
         "next_visit_hi": v.get("next_visit_hi", ""),
+        "avoid_en": v.get("avoid_en", []),
+        "tests_en": v.get("tests_en", []),
+        "other_advice_en": v.get("other_advice_en", []),
+        "next_visit_en": v.get("next_visit_en", ""),
         "next_visit_days": v.get("next_visit_days"),
     }
 
@@ -284,6 +310,72 @@ def visits_for_question(visits: list[dict]) -> list[dict]:
     return out
 
 
+# "Which tablet at night?" is answered by the model, but which medicine belongs to which time of day
+# is in the saved parchi, so it is checked here. If the answer names a medicine that is not taken at
+# the time asked about, or leaves one out, the answer is rebuilt from the parchi instead.
+_SLOT_WORDS = {
+    "morning": r"subah|subha|सुबह|morning|nashte|nashta|नाश्ते",
+    "afternoon": r"dopahar|dopehar|dophar|दोपहर|afternoon|lunch",
+    "night": r"raat|rat ko|रात|night|sote|सोते|bedtime",
+}
+SLOT_NAME = {"hi": {"morning": "सुबह", "afternoon": "दोपहर को", "night": "रात को"},
+             "en": {"morning": "In the morning", "afternoon": "In the afternoon", "night": "At night"}}
+
+
+def slot_asked(question: str) -> str | None:
+    q = (question or "").lower()
+    hits = [s for s, pat in _SLOT_WORDS.items() if re.search(rf"(?<![a-z])(?:{pat})", q)]
+    return hits[0] if len(hits) == 1 else None
+
+
+def slot_meds(visits: list[dict], slot: str) -> tuple[list[dict], dict[str, set]]:
+    """Medicines taken at this time of day (newest parchi first, names waiting for a pick left out),
+    and every saved medicine's times of day."""
+    times: dict[str, set] = {}
+    at_slot: list[dict] = []
+    for v in visits:
+        for m in v.get("medicines", []):
+            name = (m.get("name") or "").strip()
+            if not name:
+                continue
+            times.setdefault(name.lower(), set()).update(m.get("timing", []))
+            if slot in m.get("timing", []) and not m.get("needs_check") and all(x["name"] != name for x in at_slot):
+                at_slot.append({"name": name, "food": m.get("food", "")})
+    return at_slot, times
+
+
+def _named(answer: str, name: str) -> bool:
+    return bool(re.search(rf"(?<![a-z0-9]){re.escape(name.lower())}(?![a-z0-9])", answer.lower()))
+
+
+def wrong_for_slot(answer: str, slot: str, times: dict[str, set], at_slot: list[str]) -> bool:
+    """Names a medicine that isn't taken then, or leaves out one that is."""
+    return (any(_named(answer, n) and slot not in t for n, t in times.items())
+            or any(not _named(answer, n) for n in at_slot))
+
+
+_FOOD_WORDS = {"hi": {"before_food": "खाने से पहले", "after_food": "खाने के बाद"},
+               "en": {"before_food": "before food", "after_food": "after food"}}
+
+
+def slot_answer(slot: str, meds: list[dict], lang: str) -> str:
+    def one(m):
+        food = _FOOD_WORDS[lang].get(m.get("food", ""))
+        return f"{m['name']} ({food})" if food else m["name"]
+    names = [one(m) for m in meds]
+    if lang == "en":
+        if not names:
+            return f"Your prescription has no medicine for the {slot}."
+        listed = names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+        return f"{SLOT_NAME['en'][slot]}, take {listed}."
+    when = SLOT_NAME["hi"][slot]
+    if not names:
+        return f"पर्ची में {when.removesuffix(' को')} की कोई दवाई नहीं है।"
+    listed = names[0] if len(names) == 1 else ", ".join(names[:-1]) + " और " + names[-1]
+    return f"{when} {listed} लेनी {'है' if len(names) == 1 else 'हैं'}।"
+
+
+UNSUPPORTED_LANG = "अभी हम सिर्फ़ हिंदी और अंग्रेज़ी समझते हैं। Right now we understand only Hindi and English."
 UNCONFIRMED_ANSWER = {
     "hi": "इस दवाई का नाम अभी पक्का नहीं है। पहले पर्ची खोलकर सही नाम चुनिए, फिर पूछिए। शक हो तो डॉक्टर से पूछिए।",
     "en": "The name of this medicine is not confirmed yet. Please open the prescription and pick the right name first, then ask again. If unsure, ask the doctor.",
@@ -325,7 +417,7 @@ def names_an_unconfirmed(answer: str, unconfirmed: set[str]) -> bool:
 
 
 async def call_model(prompt, schema, audio=None, text=None, image=None, image_mime="image/jpeg", accurate=False):
-    """Call the model and attach meta = {model, ms, chain} so "Under the hood" can show what ran, how fast,
+    """Call the model and attach meta = {model, ms, chain} so a request can be traced: what ran, how fast,
     and which backups were tried. Failures come back as one plain sentence plus a code the app acts on."""
     started = time.perf_counter()
     try:
@@ -441,6 +533,8 @@ async def ask(visits: str = Form(...), lang: str = Form("hi"),
     raw, e = await call_model(prompt, ASK_SCHEMA, audio=raw_audio, text=text)
     if e:
         return e
+    if raw.get("lang") == "other":
+        return {**raw, "status": "unsupported_lang", "answer": UNSUPPORTED_LANG}
     ans_lang = raw.get("lang") if raw.get("lang") in UNCONFIRMED_ANSWER else ("en" if lang == "en" else "hi")
     answer = raw.get("answer", "")
     # A medicine still waiting for the patient's pick: say so, and ask them to pick its name first.
@@ -453,6 +547,14 @@ async def ask(visits: str = Form(...), lang: str = Form("hi"),
     # Last check in code: an answer may never name a medicine still waiting for the patient's pick.
     if names_an_unconfirmed(raw["answer"], names_unconfirmed(saved)):
         raw.update(status="answered", answer=UNCONFIRMED_ANSWER[ans_lang], unconfirmed_name=True)
+    # A medicine named for the wrong time of day: answer from the parchi instead.
+    slot = slot_asked(text or raw.get("question_heard", ""))
+    if slot and raw.get("status") == "answered" and not raw.get("unconfirmed_name"):
+        meds, times = slot_meds(saved, slot)
+        if wrong_for_slot(raw["answer"], slot, times, [m["name"] for m in meds]):
+            raw.update(answer=slot_answer(slot, meds, ans_lang), fixed_by_parchi=True)
+    if ans_lang == "en":
+        raw["answer"] = english_months(raw["answer"])
     return raw
 
 
@@ -505,6 +607,19 @@ def manifest():
 app.mount("/static", StaticFiles(directory=STATIC), name="static")
 
 
+# The website (/, /how, /privacy) and the app (/app). index.html holds both the home page and the
+# app; it shows the app on /app, on a phone, and when installed.
 @app.get("/")
+@app.get("/app")
 def index():
     return FileResponse(STATIC / "index.html")
+
+
+@app.get("/how")
+def how_page():
+    return FileResponse(STATIC / "how.html")
+
+
+@app.get("/privacy")
+def privacy_page():
+    return FileResponse(STATIC / "privacy.html")
