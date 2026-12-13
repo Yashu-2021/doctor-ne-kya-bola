@@ -197,6 +197,8 @@ def postprocess_visit(raw: dict, keep: dict | None = None, from_audio: bool = Fa
             "lifelong": bool(m.get("lifelong")),
             "purpose_hi": m.get("purpose_hi", ""),
             "purpose_en": m.get("purpose_en", ""),
+            # The model's own guess at the salt, shown only for names not on our list, marked as a guess.
+            "salt_guess": (m.get("salt_guess") or "").strip()[:60],
         })
     dose.check(meds, raw.get("transcript", ""))
     keep = keep or {}

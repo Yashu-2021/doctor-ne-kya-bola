@@ -154,7 +154,7 @@
       say_pick_med: "पहले दवाई का नाम चुनिए।",
       say_key: "अभी ये सुविधा चालू नहीं है, key सेट नहीं है।",
       say_no_visits: "अभी कोई पर्ची नहीं है। पहले डॉक्टर की बात रिकॉर्ड कीजिए, या पर्ची की फ़ोटो लीजिए।",
-      unverified_note: "ये नाम हमारी दवाई सूची में नहीं है, जाँचा नहीं गया",
+      unverified_note: "ये नाम हमारी सूची में नहीं मिला। केमिस्ट से एक बार नाम मिला लीजिए।", salt_maybe: (s) => `शायद इसमें ${s} है (पक्का नहीं)।`,
       say_yesno_tap: "समझ नहीं आया। नीचे हाँ या ना दबाइए।",
       say_med_check: (opts) => `एक दवाई का नाम साफ़ नहीं सुना। क्या ये ${opts} थी?`,
       // labels
@@ -323,7 +323,7 @@
       say_pick_med: "First choose the medicine name.",
       say_key: "This feature is not on yet. The key is not set.",
       say_no_visits: "No prescription yet. First record the doctor, or take a photo of the prescription.",
-      unverified_note: "Not in our medicine list: unverified",
+      unverified_note: "Not in our medicine list yet. Check the name with your chemist.", salt_maybe: (s) => `It may contain ${s} (not confirmed).`,
       say_yesno_tap: "I did not catch that. Please tap Yes or No below.",
       say_med_check: (opts) => `I did not hear one medicine name clearly. Was it ${opts}?`,
       avoid: "Avoid",
@@ -1361,7 +1361,7 @@
           ${showDose(m.dose, m.name) || editing ? `<span class="rx-dose" ${ce} data-med="${i}" data-field="dose">${esc(m.dose)}</span>` : ""}
           ${speakerBtn(say)}
         </div>
-        ${m.unverified ? `<p class="rx-note">${esc(t("unverified_note"))}</p>` : ""}
+        ${m.unverified ? `<p class="rx-note">${m.salt_guess ? esc(t("salt_maybe")(m.salt_guess)) + " " : ""}${esc(t("unverified_note"))}</p>` : ""}
         ${inLang(m, "purpose") ? `<p class="purpose">${esc(inLang(m, "purpose"))}</p>` : ""}
         ${dosePatternHTML(m)}
         ${medNoteHTML(m)}

@@ -43,7 +43,7 @@ A wrong medicine is worse than no app, so names get the most care.
 - The model never sees our medicine list, and no prompt contains a brand name. Given a list, a model tends to swap a brand it heard for a listed brand with the same salt.
 - The model writes each name as it hears or reads it. Our matcher then checks it against `app/data/medicines.json` (common Indian medicines and brands, with salt, strength and aliases):
   - on the list and heard clearly: shown as is;
-  - heard clearly but not on the list: shown exactly as heard, with the note *"ये नाम हमारी दवाई सूची में नहीं है, जाँचा नहीं गया"* (not in our list, unverified);
+  - heard clearly but not on the list: shown exactly as heard, with the note *"ये नाम हमारी सूची में नहीं मिला। केमिस्ट से एक बार नाम मिला लीजिए।"* (not in our list, check with your chemist). If the model is sure which salt the brand contains, that is shown too, marked as a guess ("शायद इसमें … है"); the name itself is never changed;
   - not heard clearly (noisy audio, the model unsure, or the name missing from its own transcript): the patient is asked *"Kya ye dawai thi?"* with the heard name and up to two close names from the list.
 - The matcher never replaces one name with another.
 - Editing a parchi by hand does not clear these questions. Only the patient's pick does.

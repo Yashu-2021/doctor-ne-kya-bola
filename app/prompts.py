@@ -19,6 +19,7 @@ VISIT_SCHEMA = {
                     "lifelong": {"type": "BOOLEAN"},
                     "purpose_hi": {"type": "STRING", "description": "What it is for, in simple Devanagari Hindi, ONLY if the doctor said it (e.g. 'बीपी के लिए'). Else empty."},
                     "purpose_en": {"type": "STRING", "description": "The same as purpose_hi, in simple English (e.g. 'for BP'). Empty when purpose_hi is empty."},
+                    "salt_guess": {"type": "STRING", "description": "Only if you are sure: the generic salt and strength this brand contains, e.g. 'Gliclazide 80 mg'. Empty if not sure. This never changes heard_name: heard_name stays exactly as heard or written."},
                 },
                 "required": ["heard_name", "name_confidence", "dose", "timing", "food", "lifelong"],
             },
